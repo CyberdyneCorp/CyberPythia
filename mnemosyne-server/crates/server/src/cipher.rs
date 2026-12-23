@@ -1,8 +1,12 @@
 //! Encryption of GitHub credentials at rest. Compatible with values the Python release stored.
 
 use anyhow::Context;
+use base64::Engine;
+use base64::engine::general_purpose::URL_SAFE;
 use fernet::Fernet;
+use hkdf::Hkdf;
 use mnemosyne_core::ports::{Cipher, PortResult};
+use sha2::Sha256;
 
 pub struct TokenCipher {
     /// `None` when no key is configured, which only development allows.
@@ -17,6 +21,17 @@ impl TokenCipher {
         }
         let fernet = Fernet::new(key).context("TOKEN_ENCRYPTION_KEY is not a valid Fernet key")?;
         Ok(Self { fernet: Some(fernet) })
+    }
+
+    /// A cipher whose key is derived from `key`, so that values of one purpose cannot be used
+    /// for another.
+    pub fn derived(key: &str, purpose: &str) -> anyhow::Result<Self> {
+        anyhow::ensure!(!key.is_empty(), "TOKEN_ENCRYPTION_KEY is not configured");
+        let mut derived = [0_u8; 32];
+        Hkdf::<Sha256>::new(None, key.as_bytes())
+            .expand(purpose.as_bytes(), &mut derived)
+            .map_err(|error| anyhow::anyhow!("cannot derive a key: {error}"))?;
+        Self::new(&URL_SAFE.encode(derived))
     }
 
     fn fernet(&self) -> PortResult<&Fernet> {
@@ -67,6 +82,18 @@ mod tests {
             let plaintext = cipher.decrypt(ciphertext.as_bytes()).unwrap();
             assert_eq!(plaintext, case["plaintext"].as_str().unwrap());
         }
+    }
+
+    #[test]
+    fn derived_keys_differ_by_purpose() {
+        let key = Fernet::generate_key();
+        let one = TokenCipher::derived(&key, "one").unwrap();
+        let encrypted = one.encrypt("secret").unwrap();
+        let same = TokenCipher::derived(&key, "one").unwrap();
+        assert_eq!(same.decrypt(&encrypted).unwrap(), "secret");
+        assert!(TokenCipher::derived(&key, "two").unwrap().decrypt(&encrypted).is_err());
+        assert!(TokenCipher::new(&key).unwrap().decrypt(&encrypted).is_err());
+        assert!(TokenCipher::derived("", "one").is_err());
     }
 
     #[test]

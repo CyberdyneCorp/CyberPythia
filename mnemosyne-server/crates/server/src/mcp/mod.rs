@@ -4,6 +4,7 @@
 
 mod access;
 mod arguments;
+mod oauth;
 mod tool;
 mod tools;
 
@@ -11,6 +12,7 @@ use std::sync::{Arc, LazyLock};
 
 use axum::Router;
 use axum::http::request::Parts;
+use axum::middleware;
 use mnemosyne_core::App;
 use mnemosyne_core::ports::Authenticator;
 use rmcp::model::{
@@ -22,7 +24,8 @@ use rmcp::transport::streamable_http_server::session::never::NeverSessionManager
 use rmcp::transport::streamable_http_server::{StreamableHttpServerConfig, StreamableHttpService};
 use rmcp::{ErrorData, RoleServer, ServerHandler};
 
-use self::access::Access;
+use self::access::{Access, Gate};
+pub use self::oauth::OAuth;
 use self::tool::{Call, Tool, failed};
 use crate::config::Settings;
 
@@ -34,16 +37,29 @@ const INSTRUCTIONS: &str = "GitHub context & memory layer. Tools answer question
 
 static TOOLS: LazyLock<Vec<Tool>> = LazyLock::new(tools::all);
 
-/// The MCP server as an HTTP service.
-pub fn router(app: Arc<App>, authenticator: Arc<dyn Authenticator>, settings: &Settings) -> Router {
-    let server =
-        Server { access: Arc::new(Access::new(app.clone(), authenticator, &settings.auth)), app };
+/// The MCP server as an HTTP service. With `oauth`, clients can sign in, and all requests need a
+/// token. Without it, only calls do.
+pub fn router(
+    app: Arc<App>,
+    authenticator: Arc<dyn Authenticator>,
+    oauth: Option<&OAuth>,
+    settings: &Settings,
+) -> Router {
+    let authenticator = match oauth {
+        Some(oauth) => oauth.authenticator(authenticator),
+        None => authenticator,
+    };
+    let access = Arc::new(Access::new(app.clone(), authenticator, &settings.auth));
+    let server = Server { access: access.clone(), app };
     let service = StreamableHttpService::new(
         move || Ok(server.clone()),
         Arc::new(NeverSessionManager::default()),
         transport(settings),
     );
-    Router::new().route_service("/mcp", service)
+    let router = Router::new().route_service("/mcp", service);
+    let Some(oauth) = oauth else { return router };
+    let gate = Gate { access, resource_metadata_url: oauth.resource_metadata_url() };
+    router.layer(middleware::from_fn_with_state(gate, access::require_token)).merge(oauth.router())
 }
 
 fn transport(settings: &Settings) -> StreamableHttpServerConfig {
@@ -94,8 +110,8 @@ impl ServerHandler for Server {
         let Some(tool) = TOOLS.iter().find(|tool| tool.definition.name == name) else {
             return Ok(failed(format!("Unknown tool: '{name}'")).into());
         };
-        let headers = context.extensions.get::<Parts>().map(|request| &request.headers);
-        let caller = match self.access.admit(headers, tool.writes).await {
+        let http_request = context.extensions.get::<Parts>();
+        let caller = match self.access.admit(http_request, tool.writes).await {
             Ok(caller) => caller,
             Err(refusal) => return Ok(failed(refusal).into()),
         };

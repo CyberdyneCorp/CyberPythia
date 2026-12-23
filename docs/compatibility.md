@@ -54,6 +54,22 @@ The names, descriptions, arguments and results of the tools are the same.
 - Messages about invalid arguments have a new wording.
 - An internal failure is reported without its cause, which is only in the log.
 
+### Sign-in with OAuth
+
+- **Clients that signed in with the Python release must connect again once.** Their registrations
+  and tokens are not taken over. API keys and other tokens keep working.
+- Registrations and sessions are stored in PostgreSQL and survive a restart.
+- A signed-in user without the entitlement can connect, and each call answers
+  `missing_entitlement`. Connecting used to fail with 401, which made clients sign in again.
+- `/mcp` answers 503 instead of 401 while the identity provider cannot be reached.
+- Redirect URIs with `http` are accepted for `localhost` and loopback addresses only.
+- Clients have no secret: the registration answers `token_endpoint_auth_method: none`.
+- Clients must register. The client id of Mnemosyne at the identity provider, and URLs as client
+  ids, are not accepted.
+- Using a refresh token again more than a minute after its first use ends the session.
+- `POST /revoke` ends a session. `/.well-known/oauth-protected-resource` works without `/mcp` too.
+- Refused codes and refresh tokens answer 400 instead of 401, as RFC 6749 requires.
+
 ## Behavior
 
 - When GitHub still limits requests after three waits, the sync step fails as rate limited.

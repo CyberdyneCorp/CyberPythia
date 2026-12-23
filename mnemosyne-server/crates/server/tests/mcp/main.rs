@@ -3,6 +3,7 @@
 
 mod access;
 mod contract;
+mod oauth;
 mod tools;
 mod transport;
 
@@ -20,7 +21,7 @@ use mnemosyne_core::domain::entities::Repository;
 use mnemosyne_core::testing::TestApp;
 use mnemosyne_server::auth::ApiKeyAuthenticator;
 use mnemosyne_server::config::Settings;
-use mnemosyne_server::mcp;
+use mnemosyne_server::mcp::{self, OAuth};
 use serde_json::{Value, json};
 use tower::ServiceExt;
 
@@ -46,6 +47,10 @@ impl Mcp {
 
     /// With these environment variables.
     fn with(variables: &[(&str, &str)]) -> Self {
+        Self::build(variables, |_| None)
+    }
+
+    fn build(variables: &[(&str, &str)], oauth: impl FnOnce(&Settings) -> Option<OAuth>) -> Self {
         let variables = variables.iter().map(|(name, value)| ((*name).into(), (*value).into()));
         let settings = Settings::from_values(variables.collect()).unwrap();
         let test = TestApp::default();
@@ -54,7 +59,12 @@ impl Mcp {
             Arc::new(Tokens),
             "mnemosyne".to_owned(),
         ));
-        let router = mcp::router(Arc::new(test.app.clone()), authenticator, &settings);
+        let router = mcp::router(
+            Arc::new(test.app.clone()),
+            authenticator,
+            oauth(&settings).as_ref(),
+            &settings,
+        );
         Self { test, router }
     }
 

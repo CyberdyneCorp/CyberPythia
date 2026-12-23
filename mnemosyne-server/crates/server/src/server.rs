@@ -44,7 +44,8 @@ pub async fn run(
         tasks.spawn(serve(router, settings.rest.port, stop.clone()));
     }
     if roles.contains(&Role::Mcp) {
-        let router = mcp::router(services.app, services.authenticator, &settings);
+        let router =
+            mcp::router(services.app, services.authenticator, services.oauth.as_ref(), &settings);
         tasks.spawn(serve(router, settings.mcp.port, stop.clone()));
     }
     let result = first_failure(&mut tasks).await;

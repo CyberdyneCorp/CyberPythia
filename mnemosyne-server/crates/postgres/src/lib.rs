@@ -7,6 +7,7 @@ mod documents;
 mod embeddings;
 mod files;
 mod history;
+mod oauth;
 mod queue;
 mod repositories;
 mod rows;
@@ -19,6 +20,7 @@ use std::time::Duration;
 use sqlx::postgres::{PgPool, PgPoolOptions};
 
 pub use embeddings::PgEmbeddingStore;
+pub use oauth::{Grant, NewToken, OAuthClient, PgOAuthStore, SignIn, SignInKey, TokenKind};
 pub use queue::{ClaimedJob, PgJobQueue};
 pub use schema::{MIGRATOR, SchemaError, prepare_schema};
 

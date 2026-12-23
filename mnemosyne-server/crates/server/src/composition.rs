@@ -7,13 +7,14 @@ use anyhow::Context;
 use async_trait::async_trait;
 use mnemosyne_core::App;
 use mnemosyne_core::ports::{Authenticator, Ports};
-use mnemosyne_postgres::{PgEmbeddingStore, PgJobQueue, PgStore};
+use mnemosyne_postgres::{PgEmbeddingStore, PgJobQueue, PgOAuthStore, PgStore};
 use sqlx::PgPool;
 
 use crate::auth::{ApiKeyAuthenticator, TokenAuthenticator};
 use crate::cipher::TokenCipher;
 use crate::config::Settings;
 use crate::github::{AppAuthenticator, GitHubClient};
+use crate::mcp::OAuth;
 use crate::notifier::WebhookNotifier;
 use crate::object_storage::{ObjectStorage, StorageSettings};
 use crate::openai::{self, OpenAi};
@@ -27,6 +28,7 @@ const JOB_LEASE: Duration = Duration::from_secs(120);
 pub struct Services {
     pub app: Arc<App>,
     pub authenticator: Arc<dyn Authenticator>,
+    pub oauth: Option<OAuth>,
     pub queue: Arc<PgJobQueue>,
     pub components: Vec<Component>,
 }
@@ -44,6 +46,7 @@ pub async fn build(settings: &Settings) -> anyhow::Result<Services> {
     let queue = Arc::new(PgJobQueue::new(pool.clone(), JOB_LEASE));
     let store = Arc::new(PgStore::new(pool.clone()));
     let ports = ports(settings, http.clone(), &pool, &store, &storage, &queue)?;
+    let oauth = OAuth::new(PgOAuthStore::new(pool.clone()), http.clone(), settings)?;
     let authenticator = ApiKeyAuthenticator::new(
         store,
         Arc::new(TokenAuthenticator::new(http, &settings.auth)),
@@ -52,6 +55,7 @@ pub async fn build(settings: &Settings) -> anyhow::Result<Services> {
     Ok(Services {
         app: Arc::new(App::new(ports, settings.app())),
         authenticator: Arc::new(authenticator),
+        oauth,
         queue,
         components: vec![
             Component {

@@ -284,8 +284,29 @@ impl Settings {
         })
     }
 
+    fn validate_oauth(&self) -> Result<(), ConfigError> {
+        for (name, value) in [
+            ("MCP_OAUTH_PUBLIC_BASE_URL", &self.mcp.public_base_url),
+            ("MCP_OAUTH_CLIENT_ID", &self.mcp.client_id),
+            ("MCP_OAUTH_CLIENT_SECRET", &self.mcp.client_secret),
+            ("TOKEN_ENCRYPTION_KEY", &self.token_encryption_key),
+        ] {
+            if value.trim().is_empty() {
+                return Err(invalid(name, "required when MCP_OAUTH_ENABLED is true"));
+            }
+        }
+        let is_secure = self.mcp.public_base_url.starts_with("https://");
+        if !is_secure && !self.environment.is_local() {
+            return Err(invalid("MCP_OAUTH_PUBLIC_BASE_URL", "must start with https://"));
+        }
+        Ok(())
+    }
+
     /// Refuse settings that are missing or unsafe in this environment.
     pub fn validate(&self) -> Result<(), ConfigError> {
+        if self.mcp.oauth_enabled {
+            self.validate_oauth()?;
+        }
         if self.environment.is_local() {
             return Ok(());
         }
