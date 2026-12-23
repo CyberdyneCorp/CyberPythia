@@ -387,7 +387,7 @@ fn incomplete_settings_are_refused_at_startup() {
         });
         Settings::from_values(values.collect()).unwrap().validate()
     };
-    assert!(validate("", "").is_ok());
+    validate("", "").unwrap();
     for (name, _) in &complete[2..] {
         assert!(validate(name, " ").unwrap_err().to_string().contains(name), "{name}");
     }
