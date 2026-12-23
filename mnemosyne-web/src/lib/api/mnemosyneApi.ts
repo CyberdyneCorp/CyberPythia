@@ -27,7 +27,6 @@ import type {
   OpenSpecCoverage,
   Organization,
   OrganizationCapabilities,
-  OrganizationIntelligence,
   OrganizationReadiness,
   OrganizationRegressions,
   OrganizationVulnerabilities,
@@ -189,8 +188,8 @@ export class RepositoriesApi {
   summary(id: string): Promise<RepositorySummary> {
     return this.http.get(`/api/v1/repos/${id}/summary`);
   }
-  docs(id: string): Promise<Page<DocumentSummary>> {
-    return this.http.get(`/api/v1/repos/${id}/docs?page_size=100`);
+  docs(id: string, page = 1): Promise<Page<DocumentSummary>> {
+    return this.http.get(`/api/v1/repos/${id}/docs?page_size=100&page=${page}`);
   }
   doc(id: string, docId: string): Promise<Document> {
     return this.http.get(`/api/v1/repos/${id}/docs/${docId}`);
@@ -198,16 +197,14 @@ export class RepositoriesApi {
   openspec(id: string): Promise<OpenSpecChange[]> {
     return this.http.get(`/api/v1/repos/${id}/openspec`);
   }
-  issues(id: string, state?: string): Promise<Page<Issue>> {
-    const query = state ? `&state=${state}` : '';
-    return this.http.get(`/api/v1/repos/${id}/issues?page_size=100${query}`);
+  issues(id: string, page = 1): Promise<Page<Issue>> {
+    return this.http.get(`/api/v1/repos/${id}/issues?page_size=100&page=${page}`);
   }
-  pullRequests(id: string, state?: string): Promise<Page<PullRequest>> {
-    const query = state ? `&state=${state}` : '';
-    return this.http.get(`/api/v1/repos/${id}/pull-requests?page_size=100${query}`);
+  pullRequests(id: string, page = 1): Promise<Page<PullRequest>> {
+    return this.http.get(`/api/v1/repos/${id}/pull-requests?page_size=100&page=${page}`);
   }
-  files(id: string): Promise<Page<SourceFile>> {
-    return this.http.get(`/api/v1/repos/${id}/files?page_size=100`);
+  files(id: string, page = 1): Promise<Page<SourceFile>> {
+    return this.http.get(`/api/v1/repos/${id}/files?page_size=100&page=${page}`);
   }
   metrics(id: string): Promise<Metrics> {
     return this.http.get(`/api/v1/repos/${id}/metrics`);
@@ -289,11 +286,6 @@ export class IntelligenceApi {
   }
   milestones(repoId: string): Promise<{ milestones: MilestoneProgress[] }> {
     return this.http.get(`/api/v1/intelligence/repositories/${repoId}/milestones`);
-  }
-  organizationIntelligence(org: string): Promise<OrganizationIntelligence> {
-    return this.http.get(
-      `/api/v1/intelligence/organizations/${encodeURIComponent(org)}/intelligence`
-    );
   }
   search(
     query: string,

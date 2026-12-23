@@ -4,7 +4,7 @@
  */
 import type { CyberdyneAuthService } from '$lib/auth/cyberdyneAuthService';
 import { ApiError } from '$lib/api/http';
-import type { RepositoriesApi } from '$lib/api/mnemosyneApi';
+import type { GitHubApi, RepositoriesApi } from '$lib/api/mnemosyneApi';
 
 export type EntitlementState = 'unknown' | 'entitled' | 'denied';
 
@@ -14,10 +14,13 @@ export class AuthViewModel {
   entitlement = $state<EntitlementState>('unknown');
   loading = $state(true);
   signInError = $state<string | null>(null);
+  /** Only administrators see settings and what changes repositories. The API decides. */
+  isAdmin = $state(false);
 
   constructor(
     private auth: CyberdyneAuthService,
-    private repositoriesApi: RepositoriesApi
+    private repositoriesApi: RepositoriesApi,
+    private githubApi?: GitHubApi
   ) {}
 
   async initialize(): Promise<void> {
@@ -36,6 +39,7 @@ export class AuthViewModel {
     try {
       await this.repositoriesApi.list(1, 1);
       this.entitlement = 'entitled';
+      await this.probeAdmin();
     } catch (error) {
       if (error instanceof ApiError && error.status === 403) {
         this.entitlement = 'denied';
@@ -44,6 +48,16 @@ export class AuthViewModel {
       } else {
         this.entitlement = 'unknown';
       }
+    }
+  }
+
+  private async probeAdmin(): Promise<void> {
+    try {
+      await this.githubApi?.listConnections();
+      this.isAdmin = this.githubApi !== undefined;
+    } catch (error) {
+      // An outage must not hide the settings; a refusal does.
+      this.isAdmin = !(error instanceof ApiError && error.status === 403);
     }
   }
 

@@ -119,7 +119,7 @@ export interface SyncJob {
   id: string;
   repository_id: string;
   mode: IndexingMode;
-  status: 'pending' | 'running' | 'succeeded' | 'failed';
+  status: 'pending' | 'running' | 'succeeded' | 'degraded' | 'failed';
   steps: SyncStep[];
   started_at: string | null;
   finished_at: string | null;
@@ -358,21 +358,6 @@ export interface DeliveryScorecardEntry {
   throughput_direction: string | null;
   backlog_shrinking: boolean | null;
   at_risk_milestones: number;
-}
-
-export interface OrganizationIntelligence {
-  organization: string;
-  total_repositories: number;
-  scored: number;
-  average_health: number | null;
-  median_health: number | null;
-  grade_distribution: Record<string, number>;
-  at_risk_milestones: number;
-  throughput_directions: Record<string, number>;
-  backlog_shrinking_repos: number;
-  most_active: string[];
-  abandoned: string[];
-  bug_heavy: string[];
 }
 
 export type ReadinessGate = 'MVP' | 'READY' | 'DONE';

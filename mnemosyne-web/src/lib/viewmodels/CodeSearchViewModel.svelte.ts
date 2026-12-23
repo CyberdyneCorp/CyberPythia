@@ -9,6 +9,7 @@ export class CodeSearchViewModel {
   busy = $state(false);
   error = $state<string | null>(null);
   notIndexed = $state(false);
+  searched = $state(false);
 
   constructor(
     private api: CodeApi,
@@ -21,6 +22,7 @@ export class CodeSearchViewModel {
     this.busy = true;
     this.error = null;
     this.notIndexed = false;
+    this.results = [];
     try {
       this.results = await this.api.search(this.repoId, q);
     } catch (error) {
@@ -32,6 +34,7 @@ export class CodeSearchViewModel {
         this.error = error instanceof ApiError ? error.message : 'code search failed';
       }
     } finally {
+      this.searched = true;
       this.busy = false;
     }
   }

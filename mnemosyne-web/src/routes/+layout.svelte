@@ -3,16 +3,18 @@
   import { page } from '$app/state';
   import { appContext } from '$lib/appContext';
   import { AuthViewModel } from '$lib/viewmodels/AuthViewModel.svelte';
+  import QuickSearch from '$lib/components/QuickSearch.svelte';
   import { setContext } from 'svelte';
 
   let { children } = $props();
 
   const ctx = appContext();
-  const authVm = new AuthViewModel(ctx.auth, ctx.repositoriesApi);
+  const authVm = new AuthViewModel(ctx.auth, ctx.repositoriesApi, ctx.githubApi);
   setContext('app', ctx);
   setContext('authVm', authVm);
 
   let light = $state(false);
+  let quickSearch: QuickSearch | undefined = $state();
 
   $effect(() => {
     void authVm.initialize();
@@ -31,24 +33,26 @@
 
   const isCallback = $derived(page.url.pathname.startsWith('/auth/'));
 
-  const NAV = [
+  const NAV = $derived([
     { href: '/', label: 'Repositories', match: (p: string) => p === '/' || p.startsWith('/repos') },
     { href: '/intelligence', label: 'Intelligence', match: (p: string) => p.startsWith('/intelligence') },
     { href: '/search', label: 'Search', match: (p: string) => p.startsWith('/search') },
-    { href: '/connections', label: 'GitHub Connection', match: (p: string) => p.startsWith('/connections') }
-  ];
+    ...(authVm.isAdmin
+      ? [{ href: '/connections', label: 'Settings', match: (p: string) => p.startsWith('/connections') }]
+      : [])
+  ]);
 </script>
 
 <div class="app">
   <header>
     <a href="/" class="brand">
-      <span class="mark">🧠</span>
+      <img src="/favicon.svg" alt="" width="24" height="24" />
       <span>Mnemosyne</span>
     </a>
     {#if authVm.signedIn}
       <nav>
         {#each NAV as item (item.href)}
-          <a href={item.href} class="pill" class:active={item.match(page.url.pathname)}>
+          <a href={item.href} class="pill" aria-current={item.match(page.url.pathname) ? 'page' : undefined}>
             {item.label}
           </a>
         {/each}
@@ -57,9 +61,14 @@
       <div class="spacer"></div>
     {/if}
     <div class="session">
-      <button class="theme" title="Toggle theme" onclick={toggleTheme}>{light ? '☀' : '☾'}</button>
       {#if authVm.signedIn}
-        <span class="muted who">{authVm.displayName}</span>
+        <button class="secondary quick" onclick={() => quickSearch?.open()} aria-label="Quick search">
+          <span>Go to…</span><kbd>⌘K</kbd>
+        </button>
+      {/if}
+      <button class="theme" title="Toggle theme" aria-label="Toggle theme" onclick={toggleTheme}>{light ? '☀' : '☾'}</button>
+      {#if authVm.signedIn}
+        <span class="muted who wide-only">{authVm.displayName ?? ''}</span>
         <button class="signout" onclick={() => authVm.signOut()}>Sign out</button>
       {/if}
     </div>
@@ -72,18 +81,17 @@
       <div class="center muted">Loading session…</div>
     {:else if !authVm.signedIn}
       <div class="gate">
-        <div class="gate-mark">🧠</div>
+        <img class="gate-logo" src="/favicon.svg" alt="" width="58" height="58" />
         <h1>Mnemosyne</h1>
         <p class="eyebrow">Engineering Memory</p>
         <p class="muted lede">
-          Everything your organization knows about its code — indexed, scored, and answerable.
+          Search your organization's code, docs and issues, and ask questions about them.
         </p>
         <div class="card gate-card">
           <button onclick={() => authVm.signIn(page.url.pathname)}>Connect with Cyberdyne</button>
           {#if authVm.signInError}
             <p class="error">Sign-in failed: {authVm.signInError}</p>
           {/if}
-          <p class="sso muted">SSO via Cyberdyne OIDC</p>
         </div>
       </div>
     {:else if authVm.entitlement === 'denied'}
@@ -100,6 +108,7 @@
     {/if}
   </main>
 </div>
+{#if authVm.signedIn}<QuickSearch bind:this={quickSearch} api={ctx.repositoriesApi} />{/if}
 
 <style>
   header {
@@ -123,9 +132,6 @@
     font-size: 0.95rem;
     letter-spacing: -0.01em;
   }
-  .brand .mark {
-    font-size: 1.1rem;
-  }
   nav {
     display: flex;
     gap: 0.25rem;
@@ -144,7 +150,7 @@
   .pill:hover {
     color: var(--tx);
   }
-  .pill.active {
+  .pill[aria-current] {
     background: var(--acb);
     color: var(--ac);
   }
@@ -180,7 +186,7 @@
     opacity: 1;
   }
   main {
-    max-width: 1180px;
+    max-width: 1240px;
     margin: 0 auto;
     padding: 1.6rem 1.4rem 4rem;
   }
@@ -234,8 +240,45 @@
   .gate-card button {
     width: 100%;
   }
-  .sso {
-    font-size: 0.72rem;
-    margin: 0.9rem 0 0;
+  .gate-logo {
+    display: block;
+    margin: 0 auto 1rem;
+  }
+  .quick {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 0.3rem 0.4rem 0.3rem 0.7rem;
+    font-size: 0.8rem;
+  }
+  kbd {
+    font-family: inherit;
+    font-size: 0.7rem;
+    border: 1px solid var(--line2);
+    border-radius: 4px;
+    padding: 0.05rem 0.3rem;
+  }
+  @media (max-width: 760px) {
+    header {
+      height: auto;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.8rem;
+      padding: 0.6rem 1rem;
+    }
+    nav {
+      order: 3;
+      flex-basis: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .session {
+      margin-left: auto;
+    }
+    kbd {
+      display: none;
+    }
+    main {
+      padding: 1.1rem 1rem 3rem;
+    }
   }
 </style>

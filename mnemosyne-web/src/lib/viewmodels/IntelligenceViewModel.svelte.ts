@@ -4,7 +4,6 @@ import type { IntelligenceApi } from '$lib/api/mnemosyneApi';
 import type {
   OpenSpecCoverage,
   OrganizationCapabilities,
-  OrganizationIntelligence,
   OrganizationReadiness,
   OrganizationRegressions,
   OrganizationVulnerabilities,
@@ -17,7 +16,6 @@ import type {
 export class IntelligenceViewModel {
   overview = $state<PortfolioOverview | null>(null);
   organizations = $state<string[]>([]); // stable full list (from the unscoped load)
-  orgIntel = $state<OrganizationIntelligence | null>(null);
   readiness = $state<OrganizationReadiness | null>(null);
   regressions = $state<OrganizationRegressions | null>(null);
   vulnerabilities = $state<OrganizationVulnerabilities | null>(null);
@@ -38,15 +36,26 @@ export class IntelligenceViewModel {
     this.error = null;
     try {
       this.overview = await this.api.portfolio(organization);
-      if (!organization && this.overview) {
-        this.organizations = Array.from(
-          new Set(this.overview.leaderboard.map((e) => e.full_name.split('/')[0]))
-        ).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-      }
+      if (!organization) this.organizations = this.ownersIn(this.overview);
     } catch (error) {
       this.error = error instanceof ApiError ? error.message : 'failed to load portfolio';
     } finally {
       this.busy = false;
+    }
+  }
+
+  private ownersIn(overview: PortfolioOverview): string[] {
+    const owners = new Set(overview.leaderboard.map((e) => e.full_name.split('/')[0]));
+    return [...owners].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+  }
+
+  /** For a page that opens with one organization, which knows nothing of the others. */
+  async loadOrganizations(): Promise<void> {
+    if (this.organizations.length) return;
+    try {
+      this.organizations = this.ownersIn(await this.api.portfolio());
+    } catch {
+      // the choice of organizations is a convenience; ignore load failures
     }
   }
 
@@ -62,12 +71,20 @@ export class IntelligenceViewModel {
       this.activity = activity;
       this.staleIssues = issues.stale;
       this.stalePrs = prs.stale;
-      this.orgIntel = org ? await this.api.organizationIntelligence(org) : null;
-      this.readiness = org ? await this.api.organizationReadiness(org) : null;
-      this.regressions = org ? await this.api.organizationRegressions(org) : null;
-      this.vulnerabilities = org ? await this.api.organizationVulnerabilities(org) : null;
-      this.capabilities = org ? await this.api.organizationCapabilities(org) : null;
-      this.openspec = org ? await this.api.openspecCoverage(org) : null;
+      const only = <T>(load: (org: string) => Promise<T>) => (org ? load(org) : null);
+      [
+        this.readiness,
+        this.regressions,
+        this.vulnerabilities,
+        this.capabilities,
+        this.openspec
+      ] = await Promise.all([
+        only((o) => this.api.organizationReadiness(o)),
+        only((o) => this.api.organizationRegressions(o)),
+        only((o) => this.api.organizationVulnerabilities(o)),
+        only((o) => this.api.organizationCapabilities(o)),
+        only((o) => this.api.openspecCoverage(o))
+      ]);
     } catch {
       // supplementary panels are best-effort; ignore load failures
     }

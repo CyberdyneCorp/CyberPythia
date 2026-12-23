@@ -778,11 +778,6 @@ describe('IntelligenceViewModel org detail', () => {
       recentActivity: async () => ({ recently_synced: [], recent_issues: [], recent_pull_requests: [] }),
       staleIssues: async () => ({ stale: [{ repository_id: 'r1', full_name: 'org/a', number: 1, title: 't', updated_at: 'x', stale_days: 40 }] }),
       stalePrs: async () => ({ stale: [] }),
-      organizationIntelligence: async (org: string) => ({
-        organization: org, total_repositories: 3, scored: 2, average_health: 80,
-        median_health: 82, grade_distribution: { A: 2 }, at_risk_milestones: 1,
-        throughput_directions: {}, backlog_shrinking_repos: 0, most_active: [], abandoned: [], bug_heavy: []
-      }),
       organizationReadiness: async (org: string) => ({
         organization: org, total: 2,
         distribution: { MVP: 1, READY: 0, DONE: 1 },
@@ -810,7 +805,6 @@ describe('IntelligenceViewModel org detail', () => {
     };
     const vm = new IntelligenceViewModel(api as never);
     await vm.loadOrgDetail('CyberdyneCorp');
-    expect(vm.orgIntel?.organization).toBe('CyberdyneCorp');
     expect(vm.staleIssues.length).toBe(1);
     expect(vm.readiness?.distribution.DONE).toBe(1);
     expect(vm.readiness?.repositories[1].missing_for_ready).toEqual(['ci', 'tests']);
@@ -826,21 +820,20 @@ describe('IntelligenceViewModel org detail', () => {
       recentActivity: async () => ({ recently_synced: [], recent_issues: [], recent_pull_requests: [] }),
       staleIssues: async () => ({ stale: [] }),
       stalePrs: async () => ({ stale: [] }),
-      organizationIntelligence: async () => { throw new Error('should not be called'); },
       organizationReadiness: async () => { throw new Error('should not be called'); },
       openspecCoverage: async () => { throw new Error('should not be called'); }
     };
     const vm = new IntelligenceViewModel(api as never);
     await vm.loadOrgDetail('');
-    expect(vm.orgIntel).toBeNull();
     expect(vm.readiness).toBeNull();
     expect(vm.openspec).toBeNull();
   });
 });
 
 describe('RepositoryDetailViewModel capabilities', () => {
-  it('loads capabilities on the capabilities tab', async () => {
+  it('loads capabilities in the overview', async () => {
     const api = {
+      metrics: async () => ({ issue_metrics: {}, pr_metrics: {} }),
       capabilities: async () => ({
         full_name: 'org/a', description: 'd', primary_language: 'Go',
         capabilities: ['auth'], openspec_changes: 1, documentation_topics: ['Readme'],
@@ -849,7 +842,7 @@ describe('RepositoryDetailViewModel capabilities', () => {
     };
     const { RepositoryDetailViewModel } = await import('./RepositoryDetailViewModel.svelte');
     const vm = new RepositoryDetailViewModel(api as never, 'r1');
-    await vm.open('capabilities');
+    await vm.open('overview');
     expect(vm.capabilities?.capabilities).toEqual(['auth']);
     expect(vm.capabilities?.issues.bugs).toBe(1);
   });

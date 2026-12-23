@@ -26,6 +26,7 @@ export class ConnectionsViewModel {
   newKey = $state<ApiKeyCreated | null>(null);
   keyBusy = $state(false);
   busy = $state(false);
+  loaded = $state(false);
   error = $state<string | null>(null);
 
   constructor(
@@ -36,6 +37,7 @@ export class ConnectionsViewModel {
 
   async load(): Promise<void> {
     this.connections = await this.githubApi.listConnections();
+    this.loaded = true;
   }
 
   async connect(token: string): Promise<boolean> {
@@ -112,8 +114,13 @@ export class ConnectionsViewModel {
   }
 
   async toggleOrganization(login: string, syncEnabled: boolean): Promise<void> {
-    const updated = await this.githubApi.setOrganizationSync(login, syncEnabled);
-    this.organizations = this.organizations.map((o) => (o.login === login ? updated : o));
+    this.error = null;
+    try {
+      const updated = await this.githubApi.setOrganizationSync(login, syncEnabled);
+      this.organizations = this.organizations.map((o) => (o.login === login ? updated : o));
+    } catch (error) {
+      this.error = error instanceof ApiError ? error.message : 'could not change the organization';
+    }
   }
 
   orgBusy = $state<string | null>(null);
@@ -154,10 +161,13 @@ export class ConnectionsViewModel {
   }
 
   async test(connectionId: string): Promise<void> {
-    this.testResults = {
-      ...this.testResults,
-      [connectionId]: await this.githubApi.testConnection(connectionId)
-    };
+    this.error = null;
+    try {
+      const result = await this.githubApi.testConnection(connectionId);
+      this.testResults = { ...this.testResults, [connectionId]: result };
+    } catch (error) {
+      this.error = error instanceof ApiError ? error.message : 'test failed';
+    }
   }
 
   async remove(connectionId: string): Promise<void> {
