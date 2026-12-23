@@ -18,7 +18,7 @@ enum Command {
     /// Run the server. Settings come from environment variables.
     Serve {
         /// What this process does.
-        #[arg(long = "role", value_enum, value_delimiter = ',', default_values = ["api", "mcp", "worker"])]
+        #[arg(long = "role", value_enum, value_delimiter = ',', default_values = ["api", "mcp", "worker", "web"])]
         roles: Vec<Role>,
     },
 }

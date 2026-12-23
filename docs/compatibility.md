@@ -70,6 +70,15 @@ The names, descriptions, arguments and results of the tools are the same.
 - `POST /revoke` ends a session. `/.well-known/oauth-protected-resource` works without `/mcp` too.
 - Refused codes and refresh tokens answer 400 instead of 401, as RFC 6749 requires.
 
+## Web app
+
+- The app is a static build inside the server and listens on port 3000 (`WEB_PORT`).
+- Scripts in the page are allowed by their hash instead of a nonce for each response.
+- Paths that are not a page answer 200 with the app, which shows its own "not found". Missing files
+  below `/_app/` answer 404.
+- The app gets only the four `PUBLIC_*` settings it uses. `PUBLIC_AUTH_ISSUER` and
+  `PUBLIC_REQUIRED_ENTITLEMENT` follow the settings of the server when they are not set.
+
 ## Behavior
 
 - When GitHub still limits requests after three waits, the sync step fails as rate limited.

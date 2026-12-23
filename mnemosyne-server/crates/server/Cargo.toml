@@ -15,6 +15,7 @@ async-trait.workspace = true
 axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "matched-path", "query", "tokio", "tower-log"] }
 base64.workspace = true
 bytes = "1.12.2"
+hex.workspace = true
 chrono.workspace = true
 clap = { version = "4", default-features = false, features = ["derive", "error-context", "help", "std", "usage"] }
 dotenvy = "0.15.7"
@@ -28,6 +29,7 @@ percent-encoding = "2.3.2"
 rand.workspace = true
 rmcp = { version = "3.17.0", default-features = false, features = ["server", "transport-streamable-http-server"] }
 reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "form", "http2", "stream"] }
+rust-embed = "8"
 rusty-s3 = { version = "0.12.0", default-features = false, features = ["aws-lc-rs"] }
 schemars = "1.2"
 serde.workspace = true
@@ -38,7 +40,7 @@ subtle.workspace = true
 thiserror.workspace = true
 tokio = { workspace = true, features = ["net", "signal"] }
 tokio-util = { version = "0.7", default-features = false }
-tower-http = { version = "0.7.1", features = ["cors"] }
+tower-http = { version = "0.7.1", features = ["compression-br", "compression-gzip", "cors"] }
 tracing.workspace = true
 tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt"] }
 url.workspace = true

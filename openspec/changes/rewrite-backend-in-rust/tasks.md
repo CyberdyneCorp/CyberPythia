@@ -50,7 +50,7 @@
 ## 8. Worker and web app
 
 - [x] 8.1 Port sync, webhook, discovery, daily run, digest and retention jobs; verify the ported tests and the BDD sync feature pass
-- [ ] 8.2 Switch the web app to `adapter-static` and serve it with runtime settings and security headers; verify the Playwright suite passes against the binary and the CSP has no `'unsafe-inline'` in `script-src`
+- [x] 8.2 Switch the web app to `adapter-static` and serve it with runtime settings and security headers; verify the Playwright suite passes against the binary and the CSP has no `'unsafe-inline'` in `script-src`
 
 ## 9. Packaging and full checks
 

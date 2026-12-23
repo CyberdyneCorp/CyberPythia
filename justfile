@@ -36,6 +36,12 @@ test-bdd-rust:
     cd mnemosyne-server && cargo build
     cd {{backend}} && uv run pytest tests/bdd -m bdd --server-binary ../mnemosyne-server/target/debug/mnemosyne
 
+# Browser tests against the Rust server, with invented data
+test-web-rust *options:
+    cd {{web}} && npm run build
+    cd mnemosyne-server && cargo build
+    cd {{backend}} && uv run python ../mnemosyne-server/parity/browser.py {{options}}
+
 test-bdd-staging:
     cd {{backend}} && uv run pytest tests/bdd -m bdd --server-url=$STAGING_SERVER_URL
 

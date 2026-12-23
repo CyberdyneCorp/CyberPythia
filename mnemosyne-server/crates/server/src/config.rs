@@ -113,6 +113,7 @@ pub struct Settings {
     pub auth: Auth,
     pub rest: Rest,
     pub mcp: Mcp,
+    pub web: Web,
     pub github: GitHub,
     pub openai: OpenAi,
     pub schedule: Schedule,
@@ -188,6 +189,16 @@ pub struct Mcp {
     pub scopes: Vec<String>,
     pub authorize_url: String,
     pub token_url: String,
+}
+
+/// What the web app needs to know. All of it is public.
+#[derive(Clone, PartialEq)]
+pub struct Web {
+    pub port: u16,
+    pub api_base_url: String,
+    pub auth_issuer: String,
+    pub auth_client_id: String,
+    pub required_entitlement: String,
 }
 
 #[derive(Clone, PartialEq)]
@@ -275,6 +286,7 @@ impl Settings {
             storage: Storage::read(&env)?,
             rest: Rest::read(&env)?,
             mcp: Mcp::read(&env, &auth)?,
+            web: Web::read(&env, &auth)?,
             auth,
             github: GitHub::read(&env)?,
             openai: OpenAi::read(&env)?,
@@ -433,6 +445,20 @@ impl Mcp {
             scopes: scopes.split_whitespace().map(str::to_owned).collect(),
             authorize_url: env.text_or("MCP_OAUTH_AUTHORIZE_URL", authorize_url),
             token_url: env.text_or("MCP_OAUTH_TOKEN_URL", || auth.token_url.clone()),
+        })
+    }
+}
+
+impl Web {
+    fn read(env: &Values, auth: &Auth) -> Result<Self, ConfigError> {
+        let local_api = || format!("http://localhost:{}", env.text("API_PORT", "8000"));
+        Ok(Self {
+            port: env.parse("WEB_PORT", "3000")?,
+            api_base_url: env.text_or("PUBLIC_API_BASE_URL", local_api),
+            auth_issuer: env.text_or("PUBLIC_AUTH_ISSUER", || auth.issuer.clone()),
+            auth_client_id: env.text("PUBLIC_AUTH_CLIENT_ID", "cyb_W6D9o0J3y1PnHcN4"),
+            required_entitlement: env
+                .text_or("PUBLIC_REQUIRED_ENTITLEMENT", || auth.required_entitlement.clone()),
         })
     }
 }

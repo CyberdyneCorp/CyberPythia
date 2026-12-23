@@ -31,8 +31,19 @@ fn read(name: &str, value: &str) -> Result<Settings, ConfigError> {
 fn every_setting_has_the_default_of_the_python_release() {
     let defaults = Settings::from_values(HashMap::new()).unwrap();
     for (name, value) in python_settings() {
-        assert!(read(&name, &value).unwrap() == defaults, "{name}={value}");
+        let mut settings = read(&name, &value).unwrap();
+        settings.web = defaults.web.clone(); // Had its own defaults.
+        assert!(settings == defaults, "{name}={value}");
     }
+}
+
+#[test]
+fn the_web_app_uses_this_server_unless_told_otherwise() {
+    let local = settings(&[("API_PORT", "8001"), ("CYBERDYNEAUTH_ISSUER", "https://auth.example")]);
+    assert_eq!(local.web.api_base_url, "http://localhost:8001");
+    assert_eq!(local.web.auth_issuer, "https://auth.example");
+    let pinned = settings(&[("PUBLIC_API_BASE_URL", "https://api.example")]);
+    assert_eq!(pinned.web.api_base_url, "https://api.example");
 }
 
 #[test]
