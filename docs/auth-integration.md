@@ -113,8 +113,8 @@ Management endpoints (all admin-only): `POST /api/v1/api-keys`,
 
 ## One-click MCP OAuth (optional)
 
-When enabled (`MCP_OAUTH_ENABLED`, off by default), the MCP server runs a FastMCP
-`OAuthProxy` so DCR-capable clients (claude.ai, Claude Desktop) connect with no
+When enabled (`MCP_OAUTH_ENABLED`, off by default), the MCP server is an OAuth
+authorization server for DCR-capable clients (claude.ai, Claude Desktop), which connect with no
 hand-pasted token: the client self-registers, the user logs in against
 CyberdyneAuth, and the resulting **user** token authorizes via the `mnemosyne`
 entitlement (no audience needed — same as the web app). It bridges to CyberdyneAuth

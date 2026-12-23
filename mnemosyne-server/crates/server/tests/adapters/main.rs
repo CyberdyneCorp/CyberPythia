@@ -5,6 +5,7 @@ mod auth;
 mod config;
 mod github;
 mod github_app;
+mod healthcheck;
 mod notifier;
 mod object_storage;
 mod openai;

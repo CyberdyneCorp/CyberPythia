@@ -1,84 +1,80 @@
 set dotenv-load := true
 
 backend := "mnemosyne-backend"
+server := "mnemosyne-server"
 web := "mnemosyne-web"
 
 default:
     @just --list
 
 install:
+    cd {{web}} && npm ci
     cd {{backend}} && uv sync
-    -cd {{web}} && npm install
 
-dev:
-    cd {{backend}} && uv run uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+# The whole server, from source
+dev *options:
+    cd {{server}} && cargo run -- serve {{options}}
 
-mcp:
-    cd {{backend}} && uv run python -m app.interfaces.mcp.server
-
-worker:
-    cd {{backend}} && uv run arq app.infrastructure.queue.worker.WorkerSettings
-
-test:
-    cd {{backend}} && uv run pytest tests/unit tests/integration
-
-test-unit:
-    cd {{backend}} && uv run pytest tests/unit
-
-test-integration:
-    cd {{backend}} && uv run pytest tests/integration -m integration
-
-test-bdd-local server_url="http://localhost:8000":
-    cd {{backend}} && uv run pytest tests/bdd -m bdd --server-url={{server_url}}
-
-# Behavior tests against the Rust server
-test-bdd-rust:
-    cd mnemosyne-server && cargo build
-    cd {{backend}} && uv run pytest tests/bdd -m bdd --server-binary ../mnemosyne-server/target/debug/mnemosyne
-
-# Browser tests against the Rust server, with invented data
-test-web-rust *options:
+# The app that the server embeds
+web-build:
     cd {{web}} && npm run build
-    cd mnemosyne-server && cargo build
-    cd {{backend}} && uv run python ../mnemosyne-server/parity/browser.py {{options}}
+
+# The tests create databases of their own
+test *options:
+    cd {{server}} && DATABASE_URL="postgresql://$POSTGRES_USER:$POSTGRES_PASSWORD@localhost:5433/mnemosyne" TEST_S3_ENDPOINT=localhost:9000 cargo test {{options}}
+
+lint:
+    cd {{server}} && cargo fmt --check && cargo clippy --all-targets -- -D warnings
+
+format:
+    cd {{server}} && cargo fmt
+
+audit:
+    cd {{server}} && cargo audit
+
+quality: lint audit
+
+# Behavior tests against the server (its own database `mnemosyne_bdd` is emptied first)
+test-bdd:
+    cd {{server}} && cargo build
+    docker exec mnemosyne-postgres psql -U "$POSTGRES_USER" -d mnemosyne -c 'DROP DATABASE IF EXISTS mnemosyne_bdd' -c 'CREATE DATABASE mnemosyne_bdd'
+    cd {{backend}} && DATABASE_URL="postgresql+asyncpg://$POSTGRES_USER:$POSTGRES_PASSWORD@localhost:5433/mnemosyne_bdd" uv run pytest tests/bdd -m bdd --server-binary ../mnemosyne-server/target/debug/mnemosyne
 
 test-bdd-staging:
     cd {{backend}} && uv run pytest tests/bdd -m bdd --server-url=$STAGING_SERVER_URL
 
-coverage:
-    cd {{backend}} && uv run pytest tests/unit --cov --cov-report=term-missing
+# Browser tests against the server, with invented data
+test-web *options: web-build
+    cd {{server}} && cargo build
+    cd {{backend}} && PARITY_POSTGRES="$POSTGRES_USER:$POSTGRES_PASSWORD@127.0.0.1:5433" PARITY_OBJECT_STORAGE=127.0.0.1:9000 uv run python ../mnemosyne-server/parity/browser.py {{options}}
 
-lint:
-    cd {{backend}} && uv run ruff check .
+# Compare with the Python release: `rust` compares answers, `sync` what is stored
+parity *options="rust":
+    cd {{server}} && cargo build
+    cd {{backend}} && PARITY_POSTGRES="$POSTGRES_USER:$POSTGRES_PASSWORD@127.0.0.1:5433" PARITY_OBJECT_STORAGE=127.0.0.1:9000 uv run python ../mnemosyne-server/parity/stack.py {{options}}
 
-format:
-    cd {{backend}} && uv run ruff format .
+# Memory of the image during large syncs; takes about 25 minutes
+memory-test:
+    docker build -t mnemosyne:dev .
+    cd {{backend}} && PARITY_POSTGRES="$POSTGRES_USER:$POSTGRES_PASSWORD@127.0.0.1:5433" PARITY_OBJECT_STORAGE=127.0.0.1:9000 uv run python ../mnemosyne-server/parity/memory.py
 
-typecheck:
-    cd {{backend}} && uv run mypy app
+# Checks of the Python release, until it is removed
+python-quality:
+    cd {{backend}} && uv run ruff check . && uv run mypy app && uv run pytest tests/unit --cov --cov-report=term-missing
 
-quality: lint typecheck coverage
-
+# Only the stores
 docker-up:
-    docker compose up -d
+    docker compose up -d --wait
+
+# The stores and the server
+up:
+    docker compose --profile app up -d --build --wait
 
 docker-down:
-    docker compose down
+    docker compose --profile app down
 
 docker-logs service="":
     docker compose logs -f {{service}}
-
-# Compare the Python release with the Rust server: `rust` compares answers, `sync` what is stored
-# (needs PostgreSQL and object storage, see stack.py)
-parity *options="rust":
-    cd mnemosyne-server && cargo build
-    cd {{backend}} && uv run python ../mnemosyne-server/parity/stack.py {{options}}
-
-migrate:
-    cd {{backend}} && uv run alembic upgrade head
-
-revision name:
-    cd {{backend}} && uv run alembic revision --autogenerate -m "{{name}}"
 
 openspec-validate:
     openspec validate --all --strict

@@ -1,0 +1,14 @@
+# Only what the image is built from.
+*
+!mnemosyne-server
+!mnemosyne-web
+mnemosyne-server/target
+mnemosyne-server/parity
+mnemosyne-server/rust-toolchain.toml
+mnemosyne-server/crates/*/tests
+mnemosyne-web/node_modules
+mnemosyne-web/build
+mnemosyne-web/.svelte-kit
+mnemosyne-web/e2e
+mnemosyne-web/test-results
+**/.env*

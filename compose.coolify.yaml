@@ -1,139 +1,63 @@
-# Coolify deployment for Mnemosyne (design D10).
+# Coolify deployment for Mnemosyne.
 #
-# One Coolify "Docker Compose" resource with 7 services. Expose these
-# services via Coolify domain mappings:
-#   mnemosyne-api  -> https://mnemosyne.backend.<domain>   (port 8000)
-#   mnemosyne-mcp  -> https://mnemosyne.mcp.<domain>       (port 8100)
-#   mnemosyne-web  -> https://mnemosyne.<domain>           (port 3000)
+# One Coolify "Docker Compose" resource. Map three domains to the service `mnemosyne`:
+#   https://mnemosyne.backend.<domain>   port 8000   REST API
+#   https://mnemosyne.mcp.<domain>       port 8100   MCP
+#   https://mnemosyne.<domain>           port 3000   web app
 #
-# Required secrets (set in Coolify, mark 🔒):
-#   TOKEN_ENCRYPTION_KEY   🔒 Fernet key for GitHub PATs at rest
+# Required (set in Coolify, mark secrets 🔒):
+#   MNEMOSYNE_IMAGE           the published image with its digest, see docs/deploy-coolify.md
+#   PUBLIC_API_BASE_URL       https://mnemosyne.backend.<domain>
+#   TOKEN_ENCRYPTION_KEY   🔒 Fernet key for GitHub credentials at rest
 #   CYBERDYNEAUTH_CLIENT_SECRET 🔒 mnemosyne-backend service client
-#   OPENAI_API_KEY         🔒 embeddings + ask (optional: degraded mode without)
 #   POSTGRES_PASSWORD, MINIO_ROOT_PASSWORD 🔒
-
-x-backend-env: &backend-env
-  APP_ENV: production
-  DATABASE_URL: postgresql+asyncpg://mnemosyne:${POSTGRES_PASSWORD}@postgres:5432/mnemosyne
-  REDIS_URL: redis://redis:6379/0
-  MINIO_ENDPOINT: minio:9000
-  MINIO_ACCESS_KEY: mnemosyne
-  MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
-  MINIO_BUCKET: mnemosyne-artifacts
-  CYBERDYNEAUTH_ISSUER: ${CYBERDYNEAUTH_ISSUER:-https://auth.backend.coolify.cyberdynecorp.ai}
-  CYBERDYNEAUTH_TOKEN_ISSUER: ${CYBERDYNEAUTH_TOKEN_ISSUER:-cyberdyne-auth}
-  CYBERDYNEAUTH_CLIENT_ID: ${CYBERDYNEAUTH_CLIENT_ID:-cyb_50UdgxXphi9SJJQX}
-  CYBERDYNEAUTH_CLIENT_SECRET: ${CYBERDYNEAUTH_CLIENT_SECRET}
-  AUTH_VALIDATION_MODE: ${AUTH_VALIDATION_MODE:-jwks}
-  REQUIRED_ENTITLEMENT: ${REQUIRED_ENTITLEMENT:-cyb_50UdgxXphi9SJJQX}
-  SERVICE_AUDIENCE: ${SERVICE_AUDIENCE:-mnemosyne}
-  TOKEN_ENCRYPTION_KEY: ${TOKEN_ENCRYPTION_KEY}
-  OPENAI_API_KEY: ${OPENAI_API_KEY}
-  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
-  # Trust the Coolify proxy's X-Forwarded-* (uvicorn --proxy-headers) and derive
-  # the rate-limit client IP from one proxy hop. Raise HOPS if extra proxies/LBs
-  # sit in front; set 0 only when the app is directly internet-facing.
-  FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-*}
-  RATE_LIMIT_TRUSTED_PROXY_HOPS: ${RATE_LIMIT_TRUSTED_PROXY_HOPS:-1}
+# Optional:
+#   OPENAI_API_KEY         🔒 embeddings + ask (degraded mode without)
 
 services:
-  mnemosyne-api:
-    build:
-      context: ./mnemosyne-backend
-    # --proxy-headers so request.client is the real client behind Coolify's
-    # proxy (rate limiting keys per client, not the shared proxy IP). Pair with
-    # RATE_LIMIT_TRUSTED_PROXY_HOPS (default 1) + FORWARDED_ALLOW_IPS.
-    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers"
+  mnemosyne:
+    image: ${MNEMOSYNE_IMAGE:?set the published image with its digest}
     environment:
-      <<: *backend-env
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-      minio:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://localhost:8000/api/v1/health')\""]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 20s
-
-  mnemosyne-mcp:
-    build:
-      context: ./mnemosyne-backend
-    command: python -m app.interfaces.mcp.server
-    environment:
-      <<: *backend-env
-      # FastMCP DNS-rebinding protection 421s requests whose Host isn't allowed;
-      # behind the Coolify proxy the public hostname must be allowlisted.
+      APP_ENV: production
+      DATABASE_URL: postgresql://mnemosyne:${POSTGRES_PASSWORD}@postgres:5432/mnemosyne
+      MINIO_ENDPOINT: rustfs:9000
+      MINIO_ACCESS_KEY: mnemosyne
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: mnemosyne-artifacts
+      CYBERDYNEAUTH_ISSUER: ${CYBERDYNEAUTH_ISSUER:-https://auth.backend.coolify.cyberdynecorp.ai}
+      CYBERDYNEAUTH_TOKEN_ISSUER: ${CYBERDYNEAUTH_TOKEN_ISSUER:-cyberdyne-auth}
+      CYBERDYNEAUTH_CLIENT_ID: ${CYBERDYNEAUTH_CLIENT_ID:-cyb_50UdgxXphi9SJJQX}
+      CYBERDYNEAUTH_CLIENT_SECRET: ${CYBERDYNEAUTH_CLIENT_SECRET}
+      AUTH_VALIDATION_MODE: ${AUTH_VALIDATION_MODE:-jwks}
+      REQUIRED_ENTITLEMENT: ${REQUIRED_ENTITLEMENT:-cyb_50UdgxXphi9SJJQX}
+      SERVICE_AUDIENCE: ${SERVICE_AUDIENCE:-mnemosyne}
+      TOKEN_ENCRYPTION_KEY: ${TOKEN_ENCRYPTION_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      # The client address for rate limits comes from one proxy hop. Raise it if extra proxies
+      # sit in front; set 0 only when the server is directly internet-facing.
+      RATE_LIMIT_TRUSTED_PROXY_HOPS: ${RATE_LIMIT_TRUSTED_PROXY_HOPS:-1}
+      # MCP refuses requests for other hosts, and from web pages of other origins.
       FASTMCP_HTTP_ALLOWED_HOSTS: ${FASTMCP_HTTP_ALLOWED_HOSTS:-["mnemosyne.mcp.coolify.cyberdynecorp.ai"]}
-      # …and the browser Origin on the OAuth consent POST must be allowlisted too.
-      # TLS terminates at the proxy, so the app sees http:// internally and would
-      # otherwise 403 the https browser Origin ("Forbidden Origin").
       FASTMCP_HTTP_ALLOWED_ORIGINS: ${FASTMCP_HTTP_ALLOWED_ORIGINS:-["https://mnemosyne.mcp.coolify.cyberdynecorp.ai"]}
-      # Trust the proxy's X-Forwarded-Proto so redirect/origin URLs use https.
-      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-*}
-      # One-click MCP OAuth (OAuthProxy → CyberdyneAuth). Off by default; enable
-      # after the `mnemosyne-mcp` CyberdyneAuth client is provisioned. 🔒 secret.
+      # One-click MCP sign-in. Off by default; enable after the `mnemosyne-mcp` client is
+      # provisioned at the identity provider.
       MCP_OAUTH_ENABLED: ${MCP_OAUTH_ENABLED:-false}
       MCP_OAUTH_PUBLIC_BASE_URL: ${MCP_OAUTH_PUBLIC_BASE_URL:-https://mnemosyne.mcp.coolify.cyberdynecorp.ai}
       MCP_OAUTH_CLIENT_ID: ${MCP_OAUTH_CLIENT_ID:-}
       MCP_OAUTH_CLIENT_SECRET: ${MCP_OAUTH_CLIENT_SECRET:-}
-      # Persist DCR client registrations so OAuth connectors survive redeploys.
-      MCP_OAUTH_STORAGE_DIR: ${MCP_OAUTH_STORAGE_DIR:-/app/oauth-state}
-    volumes:
-      - mcp_oauth_data:/app/oauth-state
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "python -c \"import socket;socket.create_connection(('localhost',8100),timeout=3).close()\""]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 20s
-
-  mnemosyne-worker:
-    build:
-      context: ./mnemosyne-backend
-    command: arq app.infrastructure.queue.worker.WorkerSettings
-    environment:
-      <<: *backend-env
-    depends_on:
-      postgres:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-      minio:
-        condition: service_healthy
-    healthcheck:
-      # No served port: prove the worker process is up and Redis is reachable.
-      test: ["CMD-SHELL", "python -c \"import os,redis;redis.from_url(os.environ['REDIS_URL']).ping()\""]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 20s
-
-  mnemosyne-web:
-    build:
-      context: ./mnemosyne-web
-    environment:
+      # The web app.
       PUBLIC_API_BASE_URL: ${PUBLIC_API_BASE_URL}
-      PUBLIC_AUTH_ISSUER: ${CYBERDYNEAUTH_ISSUER:-https://auth.backend.coolify.cyberdynecorp.ai}
       PUBLIC_AUTH_CLIENT_ID: ${PUBLIC_AUTH_CLIENT_ID:-cyb_W6D9o0J3y1PnHcN4}
+      PUBLIC_REQUIRED_ENTITLEMENT: ${PUBLIC_REQUIRED_ENTITLEMENT:-mnemosyne}
     depends_on:
-      mnemosyne-api:
+      postgres:
         condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "node -e \"require('http').get('http://localhost:3000/',r=>process.exit(r.statusCode<500?0:1)).on('error',()=>process.exit(1))\""]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 20s
+      rustfs:
+        condition: service_healthy
+    # Far above the normal use, so that a fault here cannot take memory from other projects.
+    mem_limit: 512m
+    restart: unless-stopped
 
   postgres:
     image: pgvector/pgvector:pg16
@@ -149,33 +73,24 @@ services:
       timeout: 5s
       retries: 20
 
-  redis:
-    image: redis:7-alpine
-    volumes:
-      - redis_data:/data
-    healthcheck:
-      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
-      interval: 5s
-      timeout: 5s
-      retries: 20
-
-  minio:
-    # Pinned to a released tag + digest, not the mutable `latest` (#72, CWE-1104).
-    image: minio/minio:RELEASE.2025-04-08T15-41-24Z@sha256:8834ae47a2de3509b83e0e70da9369c24bbbc22de42f2a2eddc530eee88acd1b
-    command: server /data
+  rustfs:
+    image: rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
     environment:
-      MINIO_ROOT_USER: mnemosyne
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      RUSTFS_ACCESS_KEY: mnemosyne
+      RUSTFS_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ENABLE: "false"
+      RUSTFS_VOLUMES: /data
+      RUSTFS_OBS_LOGGER_LEVEL: warn
+      RUSTFS_OBS_LOG_DIRECTORY: ""
     volumes:
-      - minio_data:/data
+      - rustfs_data:/data
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:9000/minio/health/ready || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:9000/health/ready"]
       interval: 5s
       timeout: 5s
       retries: 20
 
 volumes:
   postgres_data:
-  redis_data:
-  minio_data:
-  mcp_oauth_data:
+  rustfs_data:

@@ -5,6 +5,7 @@ pub mod cipher;
 pub mod composition;
 pub mod config;
 pub mod github;
+pub mod healthcheck;
 pub mod http;
 pub mod mcp;
 pub mod notifier;

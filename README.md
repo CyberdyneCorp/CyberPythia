@@ -12,9 +12,12 @@ from GitHub with read-only credentials and secured by
 
 ## Architecture
 
-- **`mnemosyne-backend/`** — Python 3.12 · FastAPI (REST) + FastMCP (agents) +
-  arq worker (sync jobs) · hexagonal architecture · SQLAlchemy 2 + Alembic ·
-  PostgreSQL + pgvector · Redis · MinIO
+- **`mnemosyne-server/`** — Rust · one process with the REST API, the MCP server, the worker and
+  the web app · hexagonal architecture (`crates/core`, `crates/postgres`, `crates/server`) ·
+  PostgreSQL + pgvector, also for the job queue · S3-compatible storage (RustFS)
+- **`mnemosyne-backend/`** — the Python release that the server replaces. It stays until the end of
+  the rollback period, and as the reference for the parity tests
+  ([docs/compatibility.md](docs/compatibility.md))
 - **`mnemosyne-web/`** — SvelteKit 2 · Svelte 5 (runes) · TypeScript · MVVM ·
   `oidc-client-ts` ("Connect with Cyberdyne")
 - **Auth** — CyberdyneAuth is the identity plane: OIDC login for the UI,
@@ -28,44 +31,43 @@ from GitHub with read-only credentials and secured by
   engineering-intelligence, delivery-intelligence, …), with proposed and archived
   changes under `openspec/changes/`.
 
-Services: `mnemosyne-api` (8000) · `mnemosyne-mcp` (8100) · `mnemosyne-worker`
-· `mnemosyne-web` (3000) · postgres (host 5433) · redis · minio.
+Services: `mnemosyne` (REST 8000 · MCP 8100 · web 3000) · postgres (host 5433) · rustfs (9000).
 
 ## Quick start
 
 ```bash
-# 0. Prereqs: uv, just, docker, node 22
-just install            # backend deps (uv) + frontend deps (npm)
+# 0. Prereqs: Rust (rustup), just, docker, node 22; uv for the behavior tests
+cp .env.example .env    # and fill it in, see below
 
-# 1. Infra (postgres/pgvector on host port 5433, redis, minio)
+# 1. Everything in containers
+just up                 # http://localhost:3000
+
+# 2. Or the server from source, with only the stores in containers
 just docker-up
-
-# 2. Migrate + run the API
-just migrate
-just dev                # http://localhost:8000 (OpenAPI at /docs)
-
-# 3. In other terminals
-just worker             # sync job consumer
-just mcp                # MCP server on :8100
-cd mnemosyne-web && npm run dev   # dashboard on :5173
+just install            # web and Python dependencies
+just web-build          # the app that the server embeds
+just dev                # REST :8000 (/openapi.json), MCP :8100, web :3000
+cd mnemosyne-web && npm run dev   # the app on :5173, with hot reload
 ```
 
-Copy `.env.example` to `.env` and fill in `TOKEN_ENCRYPTION_KEY`
-(`python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`),
+In `.env`, fill in `TOKEN_ENCRYPTION_KEY` (`openssl rand -base64 32 | tr '+/' '-_'`),
 the CyberdyneAuth client credentials, and optionally `OPENAI_API_KEY`
 (without it, semantic search and ask run in a degraded deterministic mode).
 
 ## Quality gates
 
 ```bash
-just quality            # lint (ruff) + typecheck (mypy --strict) + unit coverage ≥ 90%
-just test-integration   # real postgres/redis/minio (docker compose)
-just test-bdd-local     # boots API+worker+MCP against mock GitHub/auth fixtures
+just quality            # format, clippy (complexity ≤ 15), known vulnerabilities
+just test               # all tests of the server; needs `just docker-up`
+just test-bdd           # behavior tests against the server, with mock GitHub/auth
+just test-web           # browser tests against the server, with invented data
+just parity             # compares the answers with the Python release
 just openspec-validate  # spec artifacts stay valid
 ```
 
-CI (`.github/workflows/ci.yml`) blocks merge on lint, typecheck, unit coverage
-< 90%, integration tests, docker build, and OpenSpec validation.
+CI (`.github/workflows/ci.yml`) blocks merge on format, clippy, vulnerabilities, tests with
+line coverage ≥ 90%, behavior tests, the checks of the Python release, and OpenSpec validation.
+`image.yml` publishes the image.
 
 ## Using Mnemosyne
 
