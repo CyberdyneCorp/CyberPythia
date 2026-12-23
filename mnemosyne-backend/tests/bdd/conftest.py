@@ -3,11 +3,15 @@
 Local mode (default): starts mock CyberdyneAuth+GitHub fixtures, then the real
 Mnemosyne API + worker as subprocesses against the compose Postgres/Redis/MinIO.
 
+With `--server-binary PATH`, local mode starts that Rust server instead of the Python
+processes. It needs no Redis.
+
 Staging mode (`--server-url https://...`): runs against a deployed server and
 acquires a real CyberdyneAuth client-credentials token from the environment
 (STAGING_AUTH_CLIENT_ID / STAGING_AUTH_CLIENT_SECRET / STAGING_AUTH_ISSUER).
 """
 
+import asyncio
 import os
 import subprocess
 import sys
@@ -36,6 +40,12 @@ def pytest_addoption(parser):
         default=None,
         help="Run BDD against this deployed server instead of a local stack",
     )
+    parser.addoption(
+        "--server-binary",
+        action="store",
+        default=None,
+        help="Start this Rust server instead of the Python processes",
+    )
 
 
 def pytest_collection_modifyitems(config, items):
@@ -47,6 +57,12 @@ def pytest_collection_modifyitems(config, items):
 @pytest.fixture(scope="session")
 def staging_url(request):
     return request.config.getoption("--server-url")
+
+
+@pytest.fixture(scope="session")
+def server_binary(request):
+    path = request.config.getoption("--server-binary")
+    return path and str(Path(path).resolve(strict=True))
 
 
 @pytest.fixture(scope="session")
@@ -82,6 +98,7 @@ def _stack_env(mock) -> dict[str, str]:
         "ADMIN_SCOPE": "mnemosyne:admin",
         "GITHUB_API_BASE_URL": mock.github_base,
         "TOKEN_ENCRYPTION_KEY": "8Fbp2VYZbYSbi77Yv6y0kJ0hE-pO_TB0aq1V1jXcCAU=",
+        "API_PORT": str(API_PORT),
         "MCP_PORT": str(MCP_PORT),
         # Inherit a real key when the caller exports one (exercises real
         # embeddings + answer synthesis); empty -> deterministic degraded mode.
@@ -116,57 +133,66 @@ def _wait_http(url: str, timeout: float = 30) -> None:
     raise RuntimeError(f"server at {url} did not come up")
 
 
+def _python_commands() -> dict[str, list[str]]:
+    python = [sys.executable, "-m"]
+    return {
+        "api": [*python, "uvicorn", "app.main:app", "--port", str(API_PORT)],
+        "worker": [*python, "arq", "app.infrastructure.queue.worker.WorkerSettings"],
+        "mcp": [*python, "app.interfaces.mcp.server"],
+    }
+
+
+async def _reset_database(create_tables: bool) -> None:
+    """Start from an empty database. The Rust server creates its tables itself."""
+    from sqlalchemy import text
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    from app.infrastructure.persistence.models import Base
+
+    engine = create_async_engine(DATABASE_URL)
+    async with engine.begin() as conn:
+        await conn.execute(text("DROP SCHEMA public CASCADE"))
+        await conn.execute(text("CREATE SCHEMA public"))
+        if create_tables:
+            await conn.execute(text("CREATE EXTENSION vector"))
+            await conn.run_sync(Base.metadata.create_all)
+            # The migrations do not run on an empty database: the first creates all tables.
+            await conn.execute(text("CREATE TABLE alembic_version (version_num varchar(32))"))
+            await conn.execute(text("INSERT INTO alembic_version VALUES ('0010')"))
+    await engine.dispose()
+
+
 @pytest.fixture(scope="session")
-def server_url(staging_url, mock_services):
+def server_url(staging_url, server_binary, mock_services):
     """Base URL of the API under test; local mode boots the whole stack."""
     if staging_url:
         yield staging_url.rstrip("/")
         return
 
     env = _stack_env(mock_services)
-
-    import asyncio
-
-    from sqlalchemy import text
-    from sqlalchemy.ext.asyncio import create_async_engine
-
-    from app.infrastructure.persistence.models import Base
-
-    async def reset_db():
-        engine = create_async_engine(DATABASE_URL)
-        async with engine.begin() as conn:
-            await conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
-            await conn.run_sync(Base.metadata.create_all)
-            tables = ", ".join(t.name for t in Base.metadata.sorted_tables)
-            await conn.execute(text(f"TRUNCATE {tables} CASCADE"))
-        await engine.dispose()
-
-    asyncio.run(reset_db())
+    asyncio.run(_reset_database(create_tables=not server_binary))
 
     log_dir = BACKEND_DIR / ".bdd-logs"
     log_dir.mkdir(exist_ok=True)
 
-    def spawn(name: str, *args: str) -> subprocess.Popen:
+    def spawn(name: str, command: list[str]) -> subprocess.Popen:
         log = (log_dir / f"{name}.log").open("w")
         return subprocess.Popen(
-            [sys.executable, "-m", *args],
-            cwd=BACKEND_DIR,
-            env=env,
-            stdout=log,
-            stderr=subprocess.STDOUT,
+            command, cwd=BACKEND_DIR, env=env, stdout=log, stderr=subprocess.STDOUT
         )
 
-    api = spawn("api", "uvicorn", "app.main:app", "--port", str(API_PORT))
-    worker = spawn("worker", "arq", "app.infrastructure.queue.worker.WorkerSettings")
-    mcp = spawn("mcp", "app.interfaces.mcp.server")
+    commands = _python_commands()
+    if server_binary:
+        commands = {"server": [server_binary, "serve", "--role", "api,mcp,worker"]}
+    processes = [spawn(name, command) for name, command in commands.items()]
     try:
         _wait_http(f"http://127.0.0.1:{API_PORT}/api/v1/health")
         _wait_tcp("127.0.0.1", MCP_PORT)
         yield f"http://127.0.0.1:{API_PORT}"
     finally:
-        for proc in (api, worker, mcp):
+        for proc in processes:
             proc.terminate()
-        for proc in (api, worker, mcp):
+        for proc in processes:
             try:
                 proc.wait(timeout=10)
             except subprocess.TimeoutExpired:
