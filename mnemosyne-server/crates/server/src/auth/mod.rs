@@ -19,8 +19,8 @@ use crate::config::{Auth, ValidationMode};
 
 /// Checks access tokens.
 ///
-/// Tokens are validated locally. The identity provider is asked when a token does not state its
-/// entitlements, on request, and always in introspection mode.
+/// Tokens are validated locally first, except in introspection mode. The identity provider is asked
+/// besides when a token does not state its entitlements, and on request.
 pub struct TokenAuthenticator {
     mode: ValidationMode,
     jwks: JwksVerifier,
@@ -44,11 +44,11 @@ impl Authenticator for TokenAuthenticator {
         token: &str,
         force_introspection: bool,
     ) -> Result<CallerIdentity, AuthError> {
-        if force_introspection || self.mode == ValidationMode::Introspect {
+        if self.mode == ValidationMode::Introspect {
             return self.introspection.verify(token).await;
         }
         let claims = self.jwks.verify(token).await?;
-        if claims.states_entitlements() {
+        if claims.states_entitlements() && !force_introspection {
             Ok(claims.into_identity())
         } else {
             self.introspection.verify(token).await

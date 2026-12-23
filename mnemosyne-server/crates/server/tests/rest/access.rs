@@ -195,3 +195,24 @@ async fn api_keys_read_their_organizations_and_never_administer() {
     api.post(ADMIN, &format!("/api/v1/api-keys/{id}/revoke"), json!(null)).await.ok(204);
     api.get(secret, &summary(own.id)).await.error(401, "unauthenticated");
 }
+
+#[tokio::test]
+async fn records_of_refused_credentials_are_limited_for_all_paths_together() {
+    let api = Api::with(&[("RATE_LIMIT_DEFAULT", "3/minute")]);
+    for id in 0..20 {
+        let path = format!("/api/v1/repos/{}/summary", Uuid::from_u128(id));
+        assert_eq!(api.get("bogus", &path).await.status, 401);
+    }
+    assert_eq!(api.test.store.tables().audit.len(), 3);
+}
+
+#[tokio::test]
+async fn the_limit_for_language_models_counts_all_repositories_together() {
+    let api = Api::with(&[("RATE_LIMIT_LLM", "2/minute")]);
+    let mut statuses = vec![];
+    for id in 0..3 {
+        let path = format!("/api/v1/repos/{}/search", Uuid::from_u128(id));
+        statuses.push(api.post(USER, &path, json!({ "query": "sign in" })).await.status.as_u16());
+    }
+    assert_eq!(statuses, [404, 404, 429]);
+}

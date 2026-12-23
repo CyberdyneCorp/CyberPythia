@@ -5,6 +5,7 @@
 //! bound to the browser that started it with a cookie: a link that an attacker sends, or a form
 //! that another site submits, does not work in the browser of a victim.
 
+use std::borrow::Cow;
 use std::time::Duration;
 
 use axum::extract::{Query, State};
@@ -30,18 +31,21 @@ const EXPIRED: &str = "This sign-in has expired, or was started in another brows
     the application and connect again.";
 
 /// An answer for the user when the client cannot be told.
-struct Problem(StatusCode, &'static str);
+struct Problem(StatusCode, Cow<'static, str>);
 
 impl From<anyhow::Error> for Problem {
     fn from(error: anyhow::Error) -> Self {
         tracing::error!(error = format!("{error:#}"), "a sign-in failed");
-        Self(StatusCode::INTERNAL_SERVER_ERROR, "An internal error occurred. Try again later.")
+        Self(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "An internal error occurred. Try again later.".into(),
+        )
     }
 }
 
 impl IntoResponse for Problem {
     fn into_response(self) -> Response {
-        page::problem(self.0, self.1)
+        page::problem(self.0, &self.1)
     }
 }
 
@@ -70,17 +74,18 @@ async fn start(
     let Some(client) = client else {
         let message = "This application is not registered here. Remove the connection in the \
             application and add it again.";
-        return Err(Problem(StatusCode::BAD_REQUEST, message));
+        return Err(Problem(StatusCode::BAD_REQUEST, message.into()));
     };
     let requested = parameters.get("redirect_uri").map(String::as_str);
     let Some(redirect_uri) = clients::redirect_uri(&client, requested) else {
         let message = "The application asked to send you to an address that it did not register.";
-        return Err(Problem(StatusCode::BAD_REQUEST, message));
+        return Err(Problem(StatusCode::BAD_REQUEST, message.into()));
     };
     let client_state = parameters.get("state").cloned();
     let (challenge, scopes) = match check(oauth, &client, parameters) {
         Ok(accepted) => accepted,
-        Err(error) => return Ok(send_back_error(redirect_uri, client_state.as_deref(), &error)),
+        // Anyone can register an address, so nobody is sent there before they agreed.
+        Err(error) => return Err(Problem(StatusCode::BAD_REQUEST, error.description.into())),
     };
 
     let state = secret::random();
@@ -173,7 +178,7 @@ async fn decide(
 }
 
 fn expired() -> Problem {
-    Problem(StatusCode::BAD_REQUEST, EXPIRED)
+    Problem(StatusCode::BAD_REQUEST, EXPIRED.into())
 }
 
 /// The secrets of a sign-in that this browser continues.

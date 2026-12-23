@@ -41,6 +41,9 @@ impl App {
 
     async fn dispatch(&self, event: &WebhookEvent) -> AppResult<bool> {
         let Some(full_name) = event.repository_full_name.as_deref() else { return Ok(false) };
+        if !self.covers(event, full_name).await? {
+            return Ok(false);
+        }
         match route(event) {
             WebhookIntent::Ignore => Ok(false),
             WebhookIntent::ReconcileInstallation => {
@@ -56,6 +59,19 @@ impl App {
             WebhookIntent::UpdateRepository => self.update_repository(full_name).await,
             WebhookIntent::RemoveRepository => self.remove_repository(full_name).await,
         }
+    }
+
+    /// Whether the installation that signed the event has to do with the repository. Those who
+    /// manage one installation must not affect the repositories of others.
+    async fn covers(&self, event: &WebhookEvent, full_name: &str) -> AppResult<bool> {
+        let Some(id) = event.installation_id.as_deref() else { return Ok(false) };
+        let Some(connection) = self.installation(id).await? else { return Ok(false) };
+        let owner = full_name.split('/').next().unwrap_or_default();
+        if owner.eq_ignore_ascii_case(&connection.owner) {
+            return Ok(true);
+        }
+        let repository = self.ports.repositories.get_by_full_name(full_name).await?;
+        Ok(repository.is_some_and(|repository| repository.connection_id == connection.id))
     }
 
     async fn sync_after_push(&self, full_name: &str) -> AppResult<bool> {

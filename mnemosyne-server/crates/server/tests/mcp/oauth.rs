@@ -544,24 +544,23 @@ async fn users_are_never_sent_to_an_unknown_address(pool: PgPool) {
 }
 
 #[sqlx::test(migrator = "mnemosyne_postgres::MIGRATOR")]
-async fn mistakes_of_a_client_are_reported_to_it(pool: PgPool) {
+async fn mistakes_of_a_client_do_not_send_the_user_anywhere(pool: PgPool) {
     let world = World::new(pool).await;
     let client = world.client().await;
     let plain = challenge(VERIFIER);
     for (changes, error) in [
-        ([("response_type", "token")], "unsupported_response_type"),
-        ([("code_challenge", "")], "invalid_request"),
-        ([("code_challenge", "short")], "invalid_request"),
-        ([("code_challenge_method", "")], "invalid_request"),
-        ([("code_challenge_method", "plain")], "invalid_request"),
-        ([("scope", "openid admin")], "invalid_scope"),
-        ([("resource", "https://other.example/mcp")], "invalid_target"),
-        ([("resource", "https://mcp.example.ai.evil.example/mcp")], "invalid_target"),
+        ([("response_type", "token")], "response_type must be code"),
+        ([("code_challenge", "")], "a code_challenge with the method S256 is required"),
+        ([("code_challenge", "short")], "a code_challenge with the method S256 is required"),
+        ([("code_challenge_method", "")], "a code_challenge with the method S256 is required"),
+        ([("code_challenge_method", "plain")], "a code_challenge with the method S256 is required"),
+        ([("scope", "openid admin")], "is not allowed"),
+        ([("resource", "https://other.example/mcp")], "resource is not this server"),
+        ([("resource", "https://mcp.example.ai.evil.example/mcp")], "resource is not this server"),
     ] {
         let reply = world.get(&mut Browser::default(), &authorize_url(&client, &changes)).await;
-        let answer = query(&reply.location());
-        assert_eq!(answer["error"], error, "{changes:?}");
-        assert_eq!(answer["state"], "client state");
+        assert_eq!(reply.status, 400, "{changes:?}");
+        assert!(!reply.headers.contains_key("location") && reply.text.contains(error), "{error}");
     }
     for resource in ["https://mcp.example.ai/mcp", "https://mcp.example.ai/mcp/?x=1", BASE] {
         let changes = [("resource", resource), ("code_challenge", plain.as_str())];
@@ -753,12 +752,37 @@ async fn what_has_expired_is_deleted(pool: PgPool) {
     world.start(&mut Browser::default(), &used).await;
     world.execute("UPDATE oauth_sign_ins SET expires_at = now()").await;
     world.execute("UPDATE oauth_tokens SET expires_at = now()").await;
-    world.execute("UPDATE oauth_clients SET created_at = now() - interval '31 days'").await;
+    world.execute("UPDATE oauth_clients SET created_at = now() - interval '25 hours'").await;
     world.start(&mut Browser::default(), &starting).await;
+    PgOAuthStore::new(world.pool.clone()).delete_expired().await.unwrap();
     assert_eq!(world.count("SELECT count(*) FROM oauth_sign_ins").await, 1);
     assert_eq!(world.count("SELECT count(*) FROM oauth_tokens").await, 0);
     assert_eq!(world.count("SELECT count(*) FROM oauth_grants").await, 0);
     assert_eq!(world.count("SELECT count(*) FROM oauth_clients").await, 2);
     let reply = world.get(&mut Browser::default(), &authorize_url(&unused, &[])).await;
     assert_eq!(reply.status, 400);
+}
+
+#[sqlx::test(migrator = "mnemosyne_postgres::MIGRATOR")]
+async fn anonymous_requests_are_limited(pool: PgPool) {
+    let world = World::new(pool).await;
+    let client = world.client().await;
+    let registration = json!({ "redirect_uris": [REDIRECT] });
+    let mut accepted = 0;
+    for _ in 0..30 {
+        accepted += u32::from(world.register(registration.clone()).await.status == 201);
+    }
+    assert_eq!(accepted, 19, "20 per minute with the first");
+
+    let url = authorize_url(&client, &[]);
+    let mut accepted = 0;
+    for _ in 0..130 {
+        accepted += u32::from(world.get(&mut Browser::default(), &url).await.status == 200);
+    }
+    assert_eq!(accepted, 120);
+
+    for token in 0..130 {
+        assert_eq!(world.status(&format!("bogus-{token}")).await, 401);
+    }
+    assert_eq!(world.mcp.test.store.tables().audit.len(), 120);
 }

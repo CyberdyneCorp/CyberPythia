@@ -6,7 +6,7 @@ use std::sync::Arc;
 use axum::Json;
 use axum::extract::{Request, State};
 use axum::http::request::Parts;
-use axum::http::{HeaderMap, StatusCode, header};
+use axum::http::{StatusCode, header};
 use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
 use mnemosyne_core::App;
@@ -16,10 +16,12 @@ use serde_json::json;
 
 use crate::auth::bearer_token;
 use crate::config;
+use crate::rest::RateLimiter;
 
 pub struct Access {
     app: Arc<App>,
     authenticator: Arc<dyn Authenticator>,
+    limiter: Arc<RateLimiter>,
     entitlement: String,
     audience: String,
 }
@@ -39,11 +41,13 @@ impl Access {
     pub fn new(
         app: Arc<App>,
         authenticator: Arc<dyn Authenticator>,
+        limiter: Arc<RateLimiter>,
         settings: &config::Auth,
     ) -> Self {
         Self {
             app,
             authenticator,
+            limiter,
             entitlement: settings.required_entitlement.clone(),
             audience: settings.service_audience.clone(),
         }
@@ -74,16 +78,18 @@ impl Access {
         let request = request.ok_or(Unauthenticated::MissingToken)?;
         match request.extensions.get::<CallerIdentity>() {
             Some(caller) => Ok(caller.clone()), // By `require_token`.
-            None => self.authenticate(&request.headers).await,
+            None => self.authenticate(request).await,
         }
     }
 
-    async fn authenticate(&self, headers: &HeaderMap) -> Result<CallerIdentity, Unauthenticated> {
-        let token = bearer_token(headers).ok_or(Unauthenticated::MissingToken)?;
+    async fn authenticate(&self, request: &Parts) -> Result<CallerIdentity, Unauthenticated> {
+        let token = bearer_token(&request.headers).ok_or(Unauthenticated::MissingToken)?;
         match self.authenticator.verify(token, false).await {
             Ok(caller) => Ok(caller),
             Err(AuthError::InvalidToken(_)) => {
-                self.record_denied(None, "mcp.auth").await;
+                if self.limiter.may_record_refusal(&self.limiter.client_address(request)) {
+                    self.record_denied(None, "mcp.auth").await;
+                }
                 Err(Unauthenticated::InvalidToken)
             }
             Err(AuthError::Unavailable(reason)) => {
@@ -112,11 +118,12 @@ pub struct Gate {
 }
 
 /// Refuse requests without a valid token in the way that makes clients start a sign-in.
-pub async fn require_token(State(gate): State<Gate>, mut request: Request, next: Next) -> Response {
-    match gate.access.authenticate(request.headers()).await {
+pub async fn require_token(State(gate): State<Gate>, request: Request, next: Next) -> Response {
+    let (mut parts, body) = request.into_parts();
+    match gate.access.authenticate(&parts).await {
         Ok(caller) => {
-            request.extensions_mut().insert(caller);
-            next.run(request).await
+            parts.extensions.insert(caller);
+            next.run(Request::from_parts(parts, body)).await
         }
         Err(refusal) => refused(refusal, &gate.resource_metadata_url),
     }

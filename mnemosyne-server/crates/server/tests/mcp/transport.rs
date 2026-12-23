@@ -1,5 +1,6 @@
 use axum::body::Body;
 use axum::http::Request;
+use futures_util::StreamExt;
 use serde_json::json;
 
 use super::{Mcp, USER, post};
@@ -88,4 +89,26 @@ async fn mistakes_in_a_call_are_explained_to_the_agent() {
 async fn numbers_can_be_sent_as_text() {
     let find = json!({ "query": "a", "limit": "5" });
     assert_eq!(Mcp::new().ok("mnemosyne_find_repositories", find).await, json!([]));
+}
+
+#[tokio::test(start_paused = true)]
+async fn bodies_must_be_small_and_arrive_in_time() {
+    let mcp = Mcp::new();
+    let request = |body| {
+        let mut request = post(&json!({}));
+        *request.body_mut() = body;
+        request
+    };
+    assert_eq!(mcp.send(request(Body::from(vec![b' '; 256 * 1024 + 1]))).await.status, 413);
+
+    // More clients than the memory budget allows, none of which finishes its request.
+    let stalled = (0..300).map(|_| {
+        let first = futures_util::stream::iter([Ok::<_, std::io::Error>(vec![b' '; 1024])]);
+        let body = first.chain(futures_util::stream::pending());
+        mcp.send(request(Body::from_stream(body)))
+    });
+    for reply in futures_util::future::join_all(stalled).await {
+        assert_eq!(reply.status, 408);
+    }
+    assert!(mcp.request(Some(USER), "tools/list", json!({})).await["tools"][0].is_object());
 }

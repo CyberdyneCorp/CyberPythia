@@ -7,6 +7,7 @@ use mnemosyne_core::domain::api_keys;
 use mnemosyne_core::domain::entities::now;
 use mnemosyne_core::domain::identity::CallerIdentity;
 use mnemosyne_core::domain::org_scope::{unrestricted, with_scope};
+use mnemosyne_core::error::AppError;
 use mnemosyne_core::testing::{TestApp, repository};
 use uuid::Uuid;
 
@@ -25,7 +26,7 @@ fn key(organizations: &[&str]) -> NewApiKey {
 async fn stores_only_the_hash_of_a_key() {
     let t = TestApp::default();
     let new = NewApiKey { expires_in_days: Some(30), ..key(&[]) };
-    let created = t.app.create_api_key(new).await.unwrap();
+    let created = unrestricted(t.app.create_api_key(new)).await.unwrap();
 
     let stored = t.store.tables().api_keys[0].clone();
     assert!(created.plaintext.starts_with("mnem_"));
@@ -40,29 +41,31 @@ async fn keys_do_not_expire_by_default() {
     let t = TestApp::default();
     for expires_in_days in [None, Some(0)] {
         let new = NewApiKey { expires_in_days, ..key(&[]) };
-        assert_eq!(t.app.create_api_key(new).await.unwrap().key.expires_at, None);
+        assert_eq!(unrestricted(t.app.create_api_key(new)).await.unwrap().key.expires_at, None);
     }
 }
 
 #[tokio::test]
 async fn an_empty_organization_list_means_every_organization() {
     let t = TestApp::default();
-    let created = t.app.create_api_key(key(&[])).await.unwrap();
+    let created = unrestricted(t.app.create_api_key(key(&[]))).await.unwrap();
     assert_eq!(created.key.allowed_organizations, None);
 }
 
 #[tokio::test]
 async fn organizations_of_a_key_are_lowercase_and_unique() {
     let t = TestApp::default();
-    let created = t.app.create_api_key(key(&["CyberDyne", "cyberdyne", "Amini"])).await.unwrap();
+    let created = unrestricted(t.app.create_api_key(key(&["CyberDyne", "cyberdyne", "Amini"])))
+        .await
+        .unwrap();
     assert_eq!(created.key.allowed_organizations.unwrap(), ["amini", "cyberdyne"]);
 }
 
 #[tokio::test]
 async fn keys_can_be_listed_revoked_and_deleted() {
     let t = TestApp::default();
-    let id = t.app.create_api_key(key(&[])).await.unwrap().key.id;
-    t.app.create_api_key(key(&[])).await.unwrap();
+    let id = unrestricted(t.app.create_api_key(key(&[]))).await.unwrap().key.id;
+    unrestricted(t.app.create_api_key(key(&[]))).await.unwrap();
     let keys = &t.app.ports.api_keys;
     assert_eq!(keys.list_all().await.unwrap().len(), 2);
 
@@ -137,4 +140,17 @@ async fn unrestricted_searches_cover_everything() {
     })
     .await;
     assert_eq!(t.models.script().searches, [None]);
+}
+
+#[tokio::test]
+async fn a_key_sees_no_more_than_its_creator() {
+    let t = TestApp::default();
+    let create = |organizations: &[&str]| {
+        with_scope(Some(["acme".to_owned()].into()), t.app.create_api_key(key(organizations)))
+    };
+    for organizations in [&[][..], &["other"], &["acme", "other"]] {
+        assert!(matches!(create(organizations).await, Err(AppError::InvalidArgument(_))));
+    }
+    assert!(create(&["Acme"]).await.is_ok());
+    assert_eq!(t.store.tables().api_keys.len(), 1);
 }

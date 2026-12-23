@@ -42,6 +42,13 @@ struct KeySet {
     keys: Vec<Value>,
 }
 
+impl Cache {
+    /// Whether the last download failed, so that a key may exist without being known here.
+    fn is_outdated(&self) -> bool {
+        self.fetched_at < self.attempted_at
+    }
+}
+
 impl JwksVerifier {
     pub fn new(http: reqwest::Client, settings: &Auth) -> Self {
         let mut validation = Validation::new(Algorithm::RS256);
@@ -85,7 +92,14 @@ impl JwksVerifier {
         if self.fresh_key(id).is_none() && self.may_download() {
             self.download_keys().await?;
         }
-        self.cache().keys.get(id).cloned().ok_or_else(|| invalid("unknown signing key"))
+        let cache = self.cache();
+        cache.keys.get(id).cloned().ok_or_else(|| {
+            if cache.is_outdated() {
+                AuthError::Unavailable("JWKS fetch failed recently".to_owned())
+            } else {
+                invalid("unknown signing key")
+            }
+        })
     }
 
     fn fresh_key(&self, id: &str) -> Option<DecodingKey> {

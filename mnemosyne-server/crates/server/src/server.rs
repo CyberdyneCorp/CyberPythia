@@ -12,6 +12,7 @@ use tokio_util::sync::CancellationToken;
 
 use crate::composition;
 use crate::config::Settings;
+use crate::mcp::OAuth;
 use crate::worker::{self, Worker};
 use crate::{mcp, rest, web};
 
@@ -55,7 +56,7 @@ pub async fn run(
             services.oauth.as_ref(),
             &settings,
         );
-        tasks.spawn(serve(router, settings.mcp.port, stop.clone()));
+        tasks.spawn(serve_mcp(router, services.oauth, settings.mcp.port, stop.clone()));
     }
     if roles.contains(&Role::Worker) {
         let worker = Worker::new(services.app.clone(), services.queue.clone());
@@ -84,6 +85,22 @@ async fn first_failure(tasks: &mut JoinSet<anyhow::Result<()>>) -> anyhow::Resul
     while let Some(ended) = tasks.join_next().await {
         ended.context("a role crashed")??;
     }
+    Ok(())
+}
+
+async fn serve_mcp(
+    router: Router,
+    oauth: Option<OAuth>,
+    port: u16,
+    stop: CancellationToken,
+) -> anyhow::Result<()> {
+    let clean_up = async {
+        match oauth {
+            Some(oauth) => oauth.clean_up(stop.clone()).await,
+            None => Ok(()),
+        }
+    };
+    tokio::try_join!(serve(router, port, stop.clone()), clean_up)?;
     Ok(())
 }
 

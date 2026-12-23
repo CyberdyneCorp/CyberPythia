@@ -54,12 +54,12 @@
 
 ## 9. Packaging and full checks
 
-- [ ] 9.1 Add the image, the `healthcheck` command and the CI publishing job, replace both compose files, and pin RustFS; verify a clean machine starts the stack from an empty database
-- [ ] 9.2 Add a memory test with a reference data set; verify the limits in the `server-runtime` spec
-- [ ] 9.3 Run the BDD suite against the binary; verify every scenario passes
-- [ ] 9.4 Measure cognitive complexity; verify functions stay at or below 15, or are listed with a reason
-- [ ] 9.5 Review the authentication, OAuth and organization-scoping code for security; verify every finding is fixed or accepted by the owner
-- [ ] 9.6 Update the README, justfile, `docs/deploy-coolify.md` and `docs/backup-dr.md` with the upgrade and rollback steps; verify the documented commands run as written
+- [x] 9.1 Add the image, the `healthcheck` command and the CI publishing job, replace both compose files, and pin RustFS; verify a clean machine starts the stack from an empty database
+- [x] 9.2 Add a memory test with a reference data set; verify the limits in the `server-runtime` spec
+- [x] 9.3 Run the BDD suite against the binary; verify every scenario passes
+- [x] 9.4 Measure cognitive complexity; verify functions stay at or below 15, or are listed with a reason
+- [x] 9.5 Review the authentication, OAuth and organization-scoping code for security; verify every finding is fixed or accepted by the owner
+- [x] 9.6 Update the README, justfile, `docs/deploy-coolify.md` and `docs/backup-dr.md` with the upgrade and rollback steps; verify the documented commands run as written
 
 ## 10. Cutover (each production step needs the owner's approval)
 

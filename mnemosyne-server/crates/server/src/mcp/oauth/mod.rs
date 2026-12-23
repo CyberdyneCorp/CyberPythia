@@ -15,23 +15,32 @@ mod upstream;
 
 use std::collections::HashMap;
 use std::sync::Arc;
+use std::time::Duration;
 
-use axum::extract::{DefaultBodyLimit, State};
+use axum::extract::{Request, State};
 use axum::http::header;
+use axum::middleware::{Next, from_fn_with_state};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use mnemosyne_core::ports::Authenticator;
 use mnemosyne_postgres::PgOAuthStore;
 use serde_json::{Value, json};
+use tokio::time::{MissedTickBehavior, interval};
+use tokio_util::sync::CancellationToken;
 use tower_http::cors::{Any, CorsLayer};
 
 use self::authenticator::OAuthAuthenticator;
 use self::upstream::Upstream;
+use crate::body;
 use crate::cipher::TokenCipher;
 use crate::config::Settings;
+use crate::rest::{Bucket, RateLimiter};
 
-const MAX_BODY_BYTES: usize = 32 * 1024;
+const MAX_BODY_BYTES: usize = 16 * 1024;
+const CLEANUP_INTERVAL: Duration = Duration::from_secs(10 * 60);
+
+const REGISTER: &str = "/register";
 
 /// Parameters of a request. The last one counts if one is repeated.
 type Parameters = HashMap<String, String>;
@@ -76,7 +85,8 @@ impl OAuth {
         Arc::new(OAuthAuthenticator::new(self.clone(), inner))
     }
 
-    pub fn router(&self) -> Router {
+    pub(crate) fn router(&self, limiter: Arc<RateLimiter>) -> Router {
+        let limited = from_fn_with_state(limiter, limit);
         // Called by clients that run in a browser, such as the MCP Inspector. They do not use
         // cookies.
         let cors = CorsLayer::new().allow_origin(Any).allow_methods(Any).allow_headers(Any);
@@ -84,18 +94,32 @@ impl OAuth {
             .route("/.well-known/oauth-protected-resource", get(resource_metadata))
             .route("/.well-known/oauth-protected-resource/mcp", get(resource_metadata))
             .route("/.well-known/oauth-authorization-server", get(server_metadata))
-            .route("/register", post(clients::register))
+            .route(REGISTER, post(clients::register))
             .route("/token", post(tokens::issue))
             .route("/revoke", post(tokens::revoke))
+            .layer(limited.clone())
             .layer(cors);
         let for_users = Router::new()
             .route("/authorize", get(sign_in::authorize))
             .route("/consent", post(sign_in::consent))
-            .route(&self.0.redirect_path, get(sign_in::callback));
+            .route(&self.0.redirect_path, get(sign_in::callback))
+            .layer(limited);
         for_clients
             .merge(for_users)
-            .layer(DefaultBodyLimit::max(MAX_BODY_BYTES))
+            .layer(from_fn_with_state(MAX_BODY_BYTES, body::buffered))
             .with_state(self.clone())
+    }
+
+    /// Delete what has expired, until `stop` is cancelled.
+    pub async fn clean_up(self, stop: CancellationToken) -> anyhow::Result<()> {
+        let mut interval = interval(CLEANUP_INTERVAL);
+        interval.set_missed_tick_behavior(MissedTickBehavior::Delay);
+        while stop.run_until_cancelled(interval.tick()).await.is_some() {
+            if let Err(error) = self.0.store.delete_expired().await {
+                tracing::error!(error = format!("{error:#}"), "cannot delete expired sign-ins");
+            }
+        }
+        Ok(())
     }
 
     /// Where clients learn how to sign in, for the `WWW-Authenticate` header.
@@ -105,6 +129,17 @@ impl OAuth {
 
     fn resource(&self) -> String {
         format!("{}/mcp", self.0.base_url)
+    }
+}
+
+/// Anyone may call these endpoints, so requests count for the address of the client.
+async fn limit(State(limiter): State<Arc<RateLimiter>>, request: Request, next: Next) -> Response {
+    let (parts, body) = request.into_parts();
+    let path = parts.uri.path();
+    let bucket = if path == REGISTER { Bucket::Registration } else { Bucket::Default };
+    match limiter.count(bucket, &limiter.client_address(&parts), path) {
+        Ok(()) => next.run(Request::from_parts(parts, body)).await,
+        Err(refusal) => refusal.into_response(),
     }
 }
 

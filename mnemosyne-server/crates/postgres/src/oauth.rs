@@ -11,7 +11,7 @@ use uuid::Uuid;
 use crate::rows::RowExt;
 
 /// A client that never completed a sign-in is deleted after this time.
-const UNUSED_CLIENT_LIFETIME: Duration = Duration::from_secs(30 * 24 * 3600);
+const UNUSED_CLIENT_LIFETIME: Duration = Duration::from_secs(24 * 3600);
 /// A second use within this time is taken for a repeated request, and later for theft.
 const REPEAT_WINDOW: Duration = Duration::from_secs(60);
 /// How long a second use can be noticed.
@@ -150,14 +150,12 @@ impl PgOAuthStore {
         .transpose()
     }
 
-    /// Also deletes what has expired.
     pub async fn start_sign_in(
         &self,
         key: SignInKey<'_>,
         sign_in: &SignIn,
         lifetime: Duration,
     ) -> PortResult<()> {
-        self.delete_expired(sign_in.client_id).await?;
         sqlx::query(
             "INSERT INTO oauth_sign_ins (
                  state_hash, browser_hash, client_id, redirect_uri, client_state, code_challenge,
@@ -358,8 +356,7 @@ impl PgOAuthStore {
         Ok(())
     }
 
-    /// `client_id` is in use and stays.
-    async fn delete_expired(&self, client_id: Uuid) -> PortResult<()> {
+    pub async fn delete_expired(&self) -> PortResult<()> {
         sqlx::query("DELETE FROM oauth_sign_ins WHERE expires_at <= now()")
             .execute(&self.pool)
             .await?;
@@ -373,11 +370,11 @@ impl PgOAuthStore {
         .execute(&self.pool)
         .await?;
         sqlx::query(
-            "DELETE FROM oauth_clients
-             WHERE signed_in_at IS NULL AND created_at < now() - $1 AND id <> $2",
+            "DELETE FROM oauth_clients c
+             WHERE signed_in_at IS NULL AND created_at < now() - $1
+                 AND NOT EXISTS (SELECT FROM oauth_sign_ins WHERE client_id = c.id)",
         )
         .bind(UNUSED_CLIENT_LIFETIME)
-        .bind(client_id)
         .execute(&self.pool)
         .await?;
         Ok(())

@@ -23,6 +23,7 @@ pub struct IntrospectionVerifier {
     token_url: String,
     client_id: String,
     client_secret: String,
+    service_audience: String,
     service_token: Mutex<Option<ServiceToken>>,
 }
 
@@ -55,6 +56,7 @@ impl IntrospectionVerifier {
             token_url: settings.token_url.clone(),
             client_id: settings.client_id.clone(),
             client_secret: settings.client_secret.clone(),
+            service_audience: settings.service_audience.clone(),
             service_token: Mutex::default(),
         }
     }
@@ -74,6 +76,9 @@ impl IntrospectionVerifier {
             response.json().await.map_err(|error| unavailable("introspection failed", error))?;
         if !answer.active {
             return Err(AuthError::InvalidToken("token is not active".to_owned()));
+        }
+        if !answer.claims.accepts_audience(&self.service_audience) {
+            return Err(AuthError::InvalidToken("token is for another service".to_owned()));
         }
         Ok(answer.claims.into_identity())
     }

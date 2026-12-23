@@ -31,7 +31,7 @@ pub use health::{Component, Probe};
 
 use crate::config::Settings;
 use error::ApiError;
-use rate_limit::{Bucket, RateLimiter};
+pub(crate) use rate_limit::{Bucket, RateLimiter};
 
 const CORS_MAX_AGE: Duration = Duration::from_secs(3600);
 

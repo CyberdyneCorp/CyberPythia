@@ -1,6 +1,7 @@
 //! The Mnemosyne server: adapters for external services, and the interfaces.
 
 pub mod auth;
+pub mod body;
 pub mod cipher;
 pub mod composition;
 pub mod config;

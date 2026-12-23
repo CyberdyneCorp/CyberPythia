@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use axum::extract::{Request, State};
+use axum::extract::{MatchedPath, Request, State};
 use axum::http::request::Parts;
 use axum::middleware::{Next, from_fn_with_state};
 use axum::response::Response;
@@ -81,10 +81,10 @@ impl Guard {
     /// made-up credentials do not get limits of their own.
     async fn identify(&self, request: &Parts) -> ApiResult<CallerIdentity> {
         let limiter = &self.api.limiter;
-        let path = request.uri.path();
+        let path = self.counted_path(request);
         let address = limiter.client_address(request);
         limiter.check_open(self.bucket, &address, path)?;
-        match self.verify(request).await {
+        match self.verify(request, &address).await {
             Ok(caller) => {
                 limiter.count(self.bucket, &format!("auth:{}", caller.subject), path)?;
                 Ok(caller)
@@ -96,7 +96,16 @@ impl Guard {
         }
     }
 
-    async fn verify(&self, request: &Parts) -> ApiResult<CallerIdentity> {
+    /// Calls of a language model cost money, so they count together for all repositories.
+    fn counted_path<'a>(&self, request: &'a Parts) -> &'a str {
+        let route = request.extensions.get::<MatchedPath>();
+        match route.filter(|_| self.bucket == Bucket::Llm) {
+            Some(route) => route.as_str(),
+            None => request.uri.path(),
+        }
+    }
+
+    async fn verify(&self, request: &Parts, address: &str) -> ApiResult<CallerIdentity> {
         let token = bearer_token(&request.headers)
             .ok_or_else(|| ApiError::unauthenticated("missing bearer token"))?;
         // Administrators are checked with the identity provider, so that a revoked token
@@ -105,7 +114,9 @@ impl Guard {
         match self.api.authenticator.verify(token, introspect).await {
             Ok(caller) => Ok(caller),
             Err(AuthError::InvalidToken(_)) => {
-                self.record_denied(None, "auth", request).await?;
+                if self.api.limiter.may_record_refusal(address) {
+                    self.record_denied(None, "auth", request).await?;
+                }
                 Err(ApiError::unauthenticated("invalid token"))
             }
             Err(AuthError::Unavailable(reason)) => {

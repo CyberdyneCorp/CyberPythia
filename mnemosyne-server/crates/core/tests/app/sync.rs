@@ -127,9 +127,11 @@ async fn webhook_updates_keep_facts_from_the_last_sync() {
         s.t.github.script().has_releases = true;
         s.t.github.script().vulnerabilities = Some(json!({ "critical": 2, "high": 1 }));
         s.run().await;
+        // Replaces the connection with the token, and keeps its repositories.
+        s.t.app.connect_app("1", "99", "PRIVATE", "whsec").await.unwrap();
         let payload = json!({ "issue": { "number": 1 } });
         let event = crate::incremental_sync::event("issues", Some("edited"), payload);
-        s.t.app.process_webhook(&event).await.unwrap();
+        assert_eq!(s.t.app.process_webhook(&event).await.unwrap(), "processed");
         let summary = s.summary();
         assert_eq!(summary["has_releases"], true);
         assert_eq!(summary["vulnerabilities"], json!({ "critical": 2, "high": 1 }));

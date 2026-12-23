@@ -25,6 +25,10 @@ variables of the Python release. This page lists what is different on purpose.
 
 - Requests with a valid token count for that caller, not for the network address. Requests that
   are refused count for the address.
+- The limit for language models (`RATE_LIMIT_LLM`) counts each endpoint for all repositories
+  together. Python counted every repository separately.
+- The audit log records refused credentials at most `RATE_LIMIT_DEFAULT` times per address, so that
+  nobody can fill it from outside.
 
 ### Health
 
@@ -68,7 +72,16 @@ The names, descriptions, arguments and results of the tools are the same.
   ids, are not accepted.
 - Using a refresh token again more than a minute after its first use ends the session.
 - `POST /revoke` ends a session. `/.well-known/oauth-protected-resource` works without `/mcp` too.
+- A request to `/authorize` with an invalid parameter shows an error page. It used to send the user
+  to the address of the client, which anyone can register.
+- `/authorize`, `/token` and the other endpoints accept `RATE_LIMIT_DEFAULT` requests per address,
+  and `/register` 20 per minute. Clients that nobody signed in with are deleted after a day.
 - Refused codes and refresh tokens answer 400 instead of 401, as RFC 6749 requires.
+
+### Request bodies
+
+- Requests to `/mcp` may have 256 KiB. Bodies there and at the webhook must arrive within 10
+  seconds, and answer 408 otherwise.
 
 ## Web app
 
@@ -88,6 +101,12 @@ The names, descriptions, arguments and results of the tools are the same.
 - A sync that crashes or takes over an hour is recorded as `failed`. A job that has stopped the
   whole process five times is given up.
 - The daily run happens once a day, even with several workers.
+- A webhook can only affect repositories of the account or connection of its GitHub App
+  installation. Others are ignored.
+- An administrator who is limited to some organizations can only create API keys for those.
+- While the identity provider cannot be reached, tokens signed with an unknown key answer 503
+  instead of 401.
+- With `AUTH_VALIDATION_MODE=introspect`, tokens for another audience are refused too.
 - Only the JSON value `true` makes `is_admin` true in a token.
 - Audit entries write `true` and `false` in lower case, and `mode=unchanged` when a selection does
   not change the mode. Entries that are too long for the database are shortened instead of lost.

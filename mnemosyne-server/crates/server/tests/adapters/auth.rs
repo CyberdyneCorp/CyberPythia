@@ -180,9 +180,9 @@ async fn an_outage_is_not_amplified() {
     on(&provider.server, "GET", JWKS, ResponseTemplate::new(503)).await;
     let authenticator = provider.authenticator(&[]);
     let token = provider.token(json!({}));
-    assert!(is_unavailable(&authenticator.verify(&token, false).await));
     for _ in 0..10 {
-        assert_eq!(invalid(authenticator.verify(&token, false).await), "unknown signing key");
+        // Not an invalid token, which would make clients sign in again.
+        assert!(is_unavailable(&authenticator.verify(&token, false).await));
     }
     assert_eq!(calls(&provider.server, JWKS).await, 1);
 }
@@ -291,7 +291,7 @@ async fn the_service_token_is_reused_and_replaced_when_rejected() {
     introspect("old", "second").respond_with(ResponseTemplate::new(401)).mount(server).await;
     introspect("new", "second").respond_with(active()).mount(server).await;
 
-    let authenticator = provider.authenticator(&[]);
+    let authenticator = provider.authenticator(&[("AUTH_VALIDATION_MODE", "introspect")]);
     for token in ["first", "first", "second", "second"] {
         assert_eq!(authenticator.verify(token, true).await.unwrap().subject, "u");
     }
@@ -302,12 +302,14 @@ async fn the_service_token_is_reused_and_replaced_when_rejected() {
 async fn an_unusable_provider_is_reported_as_unavailable() {
     let provider = Provider::start().await;
     on(&provider.server, "POST", INTROSPECT, ResponseTemplate::new(500)).await;
-    assert!(is_unavailable(&provider.authenticator(&[]).verify("token", true).await));
+    let token = provider.token(json!({}));
+    assert!(is_unavailable(&provider.authenticator(&[]).verify(&token, true).await));
 
     let unreachable = [("CYBERDYNEAUTH_ISSUER", "http://127.0.0.1:1")];
     let authenticator = provider.authenticator(&unreachable);
-    assert!(is_unavailable(&authenticator.verify("token", true).await));
-    assert!(is_unavailable(&authenticator.verify(&provider.token(json!({})), false).await));
+    for force_introspection in [true, false] {
+        assert!(is_unavailable(&authenticator.verify(&token, force_introspection).await));
+    }
 }
 
 // -- API keys -------------------------------------------------------------------------
@@ -380,4 +382,23 @@ async fn other_credentials_go_to_the_next_authenticator() {
     let authenticator = ApiKeyAuthenticator::new(store, Arc::new(NoTokens), "product".to_owned());
     let caller = authenticator.verify("eyJ.a.b", false).await.unwrap();
     assert_eq!(caller.subject, "token:eyJ.a.b");
+}
+
+#[tokio::test]
+async fn an_active_token_for_another_service_is_refused() {
+    let active = json!({
+        "active": true, "sub": "boss", "is_admin": true, "aud": "some-other-service",
+        "entitlements": ["mnemosyne"],
+    });
+    let provider = Provider::start().await.introspects(active).await;
+    let foreign = provider.token(json!({ "aud": "some-other-service", "is_admin": true }));
+    let authenticator = provider.authenticator(&[]);
+    for token in [foreign.as_str(), "an-opaque-refresh-token"] {
+        invalid(authenticator.verify(token, true).await);
+    }
+    assert_eq!(calls(&provider.server, INTROSPECT).await, 0, "made-up tokens cause no requests");
+
+    let authenticator = provider.authenticator(&[("AUTH_VALIDATION_MODE", "introspect")]);
+    let refusal = invalid(authenticator.verify(&foreign, false).await);
+    assert_eq!(refusal, "token is for another service");
 }

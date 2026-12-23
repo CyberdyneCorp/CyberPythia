@@ -1,10 +1,11 @@
-//! Request limits per caller and path, counted in fixed windows.
+//! Request limits per caller and route, counted in fixed windows.
 
 use std::collections::HashMap;
 use std::fmt;
 use std::hash::{BuildHasher, RandomState};
 use std::net::SocketAddr;
 use std::sync::{Mutex, PoisonError};
+use std::time::Duration;
 
 use axum::extract::ConnectInfo;
 use axum::http::request::Parts;
@@ -24,7 +25,11 @@ pub enum Bucket {
     Llm,
     Webhook,
     Health,
+    /// Registrations of OAuth clients, which are stored.
+    Registration,
 }
+
+const REGISTRATIONS: RateLimit = RateLimit { requests: 20, window: Duration::from_secs(60) };
 
 struct Window {
     ends: Instant,
@@ -59,6 +64,13 @@ impl RateLimiter {
         self.check(bucket, caller, path, 0)
     }
 
+    /// Whether to record that a credential from this address was refused.
+    ///
+    /// Anyone can cause such records, so their number is limited, whatever was requested.
+    pub fn may_record_refusal(&self, address: &str) -> bool {
+        self.count(Bucket::Default, address, "refused credentials").is_ok()
+    }
+
     fn check(
         &self,
         bucket: Bucket,
@@ -91,6 +103,7 @@ impl RateLimiter {
             Bucket::Llm => self.limits.llm,
             Bucket::Webhook => self.limits.webhook,
             Bucket::Health => self.limits.health,
+            Bucket::Registration => REGISTRATIONS,
         }
     }
 

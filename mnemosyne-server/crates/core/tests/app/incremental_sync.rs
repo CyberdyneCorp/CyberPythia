@@ -9,7 +9,7 @@ use uuid::Uuid;
 use crate::add;
 
 pub async fn connected(t: &TestApp, enabled: bool) -> Repository {
-    let connection_id = t.app.connect_token("ghp_secret_ab12").await.unwrap().id;
+    let connection_id = t.app.connect_app("1", "99", "PRIVATE", "whsec").await.unwrap().id;
     add(t, Repository { connection_id, enabled, ..repository("cyberdyne/a") })
 }
 

@@ -6,7 +6,8 @@ use uuid::Uuid;
 use super::App;
 use crate::domain::api_keys;
 use crate::domain::entities::{ApiKey, now};
-use crate::error::AppResult;
+use crate::domain::org_scope;
+use crate::error::{AppError, AppResult};
 
 #[derive(Debug, Clone, Default)]
 pub struct NewApiKey {
@@ -26,6 +27,10 @@ pub struct CreatedApiKey {
 
 impl App {
     pub async fn create_api_key(&self, new: NewApiKey) -> AppResult<CreatedApiKey> {
+        if !may_grant(&new.allowed_organizations) {
+            let message = "allowed_organizations must name organizations that you can access";
+            return Err(AppError::InvalidArgument(message.to_owned()));
+        }
         let created_at = now();
         let plaintext = api_keys::generate();
         let organizations: BTreeSet<String> =
@@ -48,4 +53,10 @@ impl App {
         self.ports.api_keys.save(&key).await?;
         Ok(CreatedApiKey { key, plaintext })
     }
+}
+
+/// Nobody can create a key that sees more than they do.
+fn may_grant(organizations: &[String]) -> bool {
+    org_scope::is_unrestricted()
+        || (!organizations.is_empty() && organizations.iter().all(|o| org_scope::is_allowed(o)))
 }

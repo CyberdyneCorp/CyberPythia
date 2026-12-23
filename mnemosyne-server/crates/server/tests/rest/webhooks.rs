@@ -103,3 +103,29 @@ async fn a_failure_while_processing_is_accepted_so_that_github_does_not_disable_
 async fn the_receiver_accepts_only_post() {
     Api::new().get(NO_TOKEN, PATH).await.error(405, "method_not_allowed");
 }
+
+#[tokio::test]
+async fn an_installation_cannot_affect_the_repositories_of_others() {
+    let api = connected(&[]).await;
+    let other = api.add(repository("other/a"));
+    let own = api.add(repository("cyberdyne/a"));
+    for (name, outcome) in [("other/a", "ignored"), ("cyberdyne/a", "processed")] {
+        let body = json!({
+            "action": "deleted",
+            "installation": { "id": 99 },
+            "repository": { "full_name": name },
+        })
+        .to_string();
+        let request = Request::post(PATH)
+            .header("x-github-event", "repository")
+            .header("x-github-delivery", name)
+            .header("x-hub-signature-256", signature(SECRET, body.as_bytes()))
+            .body(Body::from(body))
+            .unwrap();
+        assert_eq!(api.send(request).await.text, outcome, "{name}");
+    }
+    let is_enabled =
+        |id| api.test.store.tables().repositories.iter().any(|r| r.id == id && r.enabled);
+    assert!(is_enabled(other.id));
+    assert!(!is_enabled(own.id));
+}

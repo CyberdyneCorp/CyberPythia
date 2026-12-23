@@ -27,7 +27,9 @@ use rmcp::{ErrorData, RoleServer, ServerHandler};
 use self::access::{Access, Gate};
 pub use self::oauth::OAuth;
 use self::tool::{Call, Tool, failed};
+use crate::body;
 use crate::config::Settings;
+use crate::rest::RateLimiter;
 
 const INSTRUCTIONS: &str = "GitHub context & memory layer. Tools answer questions about indexed \
     repositories: documentation, OpenSpec changes, issues, pull requests, engineering metrics, \
@@ -35,10 +37,15 @@ const INSTRUCTIONS: &str = "GitHub context & memory layer. Tools answer question
     tools require a CyberdyneAuth bearer token with the 'mnemosyne' entitlement, or a Mnemosyne \
     API key.";
 
+/// The longest argument has 8000 characters.
+const MAX_BODY_BYTES: usize = 256 * 1024;
+
 static TOOLS: LazyLock<Vec<Tool>> = LazyLock::new(tools::all);
 
 /// The MCP server as an HTTP service. With `oauth`, clients can sign in, and all requests need a
 /// token. Without it, only calls do.
+///
+/// Serve it with connect info, which rate limiting needs without a trusted proxy.
 pub fn router(
     app: Arc<App>,
     authenticator: Arc<dyn Authenticator>,
@@ -49,17 +56,22 @@ pub fn router(
         Some(oauth) => oauth.authenticator(authenticator),
         None => authenticator,
     };
-    let access = Arc::new(Access::new(app.clone(), authenticator, &settings.auth));
+    let limiter = Arc::new(RateLimiter::new(settings.rest.rate_limits.clone()));
+    let access = Arc::new(Access::new(app.clone(), authenticator, limiter.clone(), &settings.auth));
     let server = Server { access: access.clone(), app };
     let service = StreamableHttpService::new(
         move || Ok(server.clone()),
         Arc::new(NeverSessionManager::default()),
         transport(settings),
     );
-    let router = Router::new().route_service("/mcp", service);
+    let router = Router::new()
+        .route_service("/mcp", service)
+        .layer(middleware::from_fn_with_state(MAX_BODY_BYTES, body::buffered));
     let Some(oauth) = oauth else { return router };
     let gate = Gate { access, resource_metadata_url: oauth.resource_metadata_url() };
-    router.layer(middleware::from_fn_with_state(gate, access::require_token)).merge(oauth.router())
+    router
+        .layer(middleware::from_fn_with_state(gate, access::require_token))
+        .merge(oauth.router(limiter))
 }
 
 fn transport(settings: &Settings) -> StreamableHttpServerConfig {

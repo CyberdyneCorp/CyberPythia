@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use axum::body::{Body, to_bytes};
+use axum::body::Body;
 use axum::extract::State;
 use axum::http::{HeaderMap, StatusCode, header};
 use mnemosyne_core::App;
@@ -14,11 +14,13 @@ use super::access::public;
 use super::error::ApiResult;
 use super::rate_limit::Bucket;
 use super::{ApiState, Routes};
+use crate::body::{self, BodyError};
 use crate::config::Settings;
 
 type Answer = (StatusCode, &'static str);
 
 const TOO_LARGE: Answer = (StatusCode::PAYLOAD_TOO_LARGE, "payload too large");
+const TOO_SLOW: Answer = (StatusCode::REQUEST_TIMEOUT, "the payload did not arrive in time");
 
 pub fn routes(api: &ApiState) -> Routes {
     public(api, Bucket::Webhook, Routes::new().routes(routes!(github_webhook)))
@@ -36,8 +38,10 @@ async fn github_webhook(
     if declared_length(&headers).is_some_and(|length| length > max_bytes) {
         return Ok(TOO_LARGE);
     }
-    let Ok(body) = to_bytes(body, max_bytes).await else {
-        return Ok(TOO_LARGE);
+    let body = match body::read(body, max_bytes).await {
+        Ok(body) => body,
+        Err(BodyError::TooLarge) => return Ok(TOO_LARGE),
+        Err(BodyError::TimedOut) => return Ok(TOO_SLOW),
     };
     let payload = if body.is_empty() { Ok(Value::Null) } else { serde_json::from_slice(&body) };
     let Ok(payload) = payload else {
