@@ -1,3 +1,5 @@
-# The development database of docker-compose.yml. Tests create their own databases in it.
+# The development services of docker-compose.yml. Tests create their own databases, and
+# write to the bucket `mnemosyne-test`.
 [env]
 DATABASE_URL = "postgres://mnemosyne:mnemosyne@localhost:5433/mnemosyne"
+TEST_S3_ENDPOINT = "localhost:9000"

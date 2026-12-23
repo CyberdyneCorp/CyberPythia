@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/core", "crates/postgres"]
+members = ["crates/core", "crates/postgres", "crates/server"]
 
 [workspace.package]
 version = "0.1.0"
@@ -18,13 +18,14 @@ hex = "0.4"
 hkdf = "0.12"
 hmac = "0.12"
 mnemosyne-core = { path = "crates/core" }
+mnemosyne-postgres = { path = "crates/postgres" }
 indexmap = { version = "2", features = ["serde"] }
 rand = "0.8"
 regex = "1"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 sha2 = "0.10"
-sqlx = { version = "0.9.1", default-features = false, features = ["chrono", "json", "macros", "migrate", "postgres", "runtime-tokio", "tls-rustls", "uuid"] }
+sqlx = { version = "0.9.1", default-features = false, features = ["chrono", "json", "macros", "migrate", "postgres", "runtime-tokio", "tls-rustls-aws-lc-rs", "uuid"] }
 subtle = "2"
 thiserror = "2"
 tracing = "0.1"

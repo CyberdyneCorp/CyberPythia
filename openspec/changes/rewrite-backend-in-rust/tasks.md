@@ -9,8 +9,8 @@
 
 ## 2. Workspace and CI
 
-- [ ] 2.1 Create the `mnemosyne-server/` workspace with the three crates, pinned toolchain and lint settings; verify `cargo clippy -- -D warnings` and `cargo test` pass
-- [ ] 2.2 Port the configuration with the same variable names, defaults and production checks; verify tests cover each missing secret and unsafe URL
+- [x] 2.1 Create the `mnemosyne-server/` workspace with the three crates, pinned toolchain and lint settings; verify `cargo clippy -- -D warnings` and `cargo test` pass
+- [x] 2.2 Port the configuration with the same variable names, defaults and production checks; verify tests cover each missing secret and unsafe URL
 - [ ] 2.3 Add Rust jobs to CI (format, clippy, tests with PostgreSQL, `cargo audit`, 90% line coverage); verify they pass on the branch
 
 ## 3. Domain and use cases
@@ -29,10 +29,10 @@
 
 ## 5. External services
 
-- [ ] 5.1 Port Fernet encryption and signed state; verify values created by Python decrypt and verify in Rust, and the reverse
-- [ ] 5.2 Port JWKS and introspection validation; verify tests for refetch throttling, audience, forced introspection and Pyloros service tokens
-- [ ] 5.3 Port the GitHub client and App authentication with page-by-page reads; verify the ported client tests, including the refused off-host pagination link
-- [ ] 5.4 Port OpenAI, object storage, the URL guard and the alert webhook; verify their ported tests pass, with object storage tested against RustFS
+- [x] 5.1 Port Fernet encryption and signed state; verify values created by Python decrypt and verify in Rust, and the reverse
+- [x] 5.2 Port JWKS and introspection validation; verify tests for refetch throttling, audience, forced introspection and Pyloros service tokens
+- [x] 5.3 Port the GitHub client and App authentication with page-by-page reads; verify the ported client tests, including the refused off-host pagination link
+- [x] 5.4 Port OpenAI, object storage, the URL guard and the alert webhook; verify their ported tests pass, with object storage tested against RustFS
 
 ## 6. REST API
 
