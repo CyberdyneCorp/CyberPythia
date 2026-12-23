@@ -15,9 +15,9 @@
 
 ## 3. Domain and use cases
 
-- [ ] 3.1 Port entities, value objects and organization scoping, failing closed when no scope is set; verify the ported scope tests pass
-- [ ] 3.2 Port the domain services; verify every fixture from 1.2 matches
-- [ ] 3.3 Port the use cases against in-memory ports; verify the ported application tests pass
+- [x] 3.1 Port entities, value objects and organization scoping, failing closed when no scope is set; verify the ported scope tests pass
+- [x] 3.2 Port the domain services; verify every fixture from 1.2 matches
+- [x] 3.3 Port the use cases against in-memory ports; verify the ported application tests pass
 
 ## 4. PostgreSQL
 

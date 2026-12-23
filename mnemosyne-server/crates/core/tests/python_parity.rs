@@ -224,7 +224,7 @@ fn delivery_statistics() {
     }
     for case in cases("forecast") {
         let deltas: Vec<i64> = read(&case["deltas"]);
-        let actual = delivery::backlog_forecast(case["open"].as_i64().unwrap(), &deltas);
+        let actual = delivery::backlog_forecast(case["open"].as_i64().unwrap(), &deltas, 2);
         assert_same(actual, &case["forecast"], &case);
     }
 }

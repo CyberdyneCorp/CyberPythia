@@ -10,7 +10,6 @@ use super::metrics::Counts;
 const SECONDS_PER_DAY: f64 = 86_400.0;
 const ABANDONED_AFTER_DAYS: i64 = 180;
 const ACTIVE_WITHIN_DAYS: i64 = 30;
-const MIN_FORECAST_POINTS: usize = 2;
 pub const STALE_SYNC_AFTER_DAYS: i64 = 14;
 pub const HIGH_BACKLOG_OPEN_ISSUES: i64 = 40;
 
@@ -115,13 +114,13 @@ pub struct Forecast {
 }
 
 /// Days to clear the backlog at the recent close rate, or the reason there is no projection.
-pub fn backlog_forecast(open_count: i64, closed_deltas: &[i64]) -> Forecast {
+pub fn backlog_forecast(open_count: i64, closed_deltas: &[i64], min_points: usize) -> Forecast {
     let without = |rate, reason: &str| Forecast {
         projected_days: None,
         close_rate_per_day: rate,
         reason: Some(reason.to_owned()),
     };
-    if closed_deltas.len() < MIN_FORECAST_POINTS {
+    if closed_deltas.len() < min_points {
         return without(None, "insufficient history");
     }
     let rate = closed_deltas.iter().sum::<i64>() as f64 / closed_deltas.len() as f64;

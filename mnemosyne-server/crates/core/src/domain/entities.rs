@@ -1,6 +1,6 @@
 //! Stored entities.
 
-use chrono::{DateTime, NaiveDate, Utc};
+use chrono::{DateTime, NaiveDate, SubsecRound, Utc};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
@@ -12,6 +12,11 @@ use super::full_name::RepositoryFullName;
 use super::text::round1;
 
 pub type Timestamp = DateTime<Utc>;
+
+/// The current time with the microsecond precision PostgreSQL stores.
+pub fn now() -> Timestamp {
+    Utc::now().trunc_subsecs(6)
+}
 
 /// Seconds from `start` to `end`, with microsecond precision.
 pub fn seconds_between(start: Timestamp, end: Timestamp) -> f64 {
@@ -75,6 +80,79 @@ pub struct AuditRecord {
     /// `ok` or `denied`.
     pub outcome: String,
     pub occurred_at: Timestamp,
+}
+
+/// Curated context for one task, assembled from everything indexed.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ContextPack {
+    pub id: Uuid,
+    pub repository_id: Uuid,
+    pub query: String,
+    pub mode: IndexingMode,
+    pub content: ContextPackContent,
+    pub sync_timestamp: Option<Timestamp>,
+    pub created_at: Option<Timestamp>,
+}
+
+/// The part of a context pack stored as JSON.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ContextPackContent {
+    pub repository_summary: String,
+    pub relevant_docs: Vec<DocRef>,
+    pub relevant_openspec_changes: Vec<OpenSpecRef>,
+    pub relevant_issues: Vec<WorkItemRef>,
+    pub relevant_pull_requests: Vec<WorkItemRef>,
+    pub relevant_files: Vec<FileRef>,
+    pub source_chunks: Vec<SourceChunkRef>,
+    pub risks: Vec<String>,
+    pub suggested_next_steps: Vec<String>,
+    /// Content the indexing mode does not capture.
+    pub excluded_categories: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct DocRef {
+    pub path: String,
+    pub title: String,
+    pub doc_type: String,
+    pub score: f64,
+    pub excerpt: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct OpenSpecRef {
+    pub change_id: String,
+    pub path: String,
+    pub status: String,
+    pub score: f64,
+}
+
+/// An issue or a pull request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct WorkItemRef {
+    pub number: i64,
+    pub title: String,
+    pub state: String,
+    pub score: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct FileRef {
+    pub path: String,
+    pub kind: Option<String>,
+    pub score: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct SourceChunkRef {
+    pub path: String,
+    pub symbol_name: Option<String>,
+    pub chunk_type: String,
+    pub start_line: i32,
+    pub end_line: i32,
+    pub score: f64,
+    pub excerpt: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -315,6 +393,10 @@ impl Repository {
         self.last_synced_at.is_some()
     }
 
+    pub fn last_activity(&self) -> Option<Timestamp> {
+        self.github_updated_at.or(self.last_synced_at)
+    }
+
     pub fn enable(&mut self, mode: IndexingMode) {
         self.enabled = true;
         self.indexing_mode = mode;
@@ -333,6 +415,16 @@ pub struct SourceChunk {
     pub content: String,
     pub content_hash: String,
     pub embedded: bool,
+}
+
+/// A chunk without its text.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Symbol {
+    pub symbol_name: Option<String>,
+    pub chunk_type: ChunkType,
+    pub file_id: Uuid,
+    pub start_line: i32,
+    pub end_line: i32,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -448,6 +540,12 @@ impl SyncJob {
         } else {
             SyncStatus::Succeeded
         };
+    }
+
+    /// The job could not run at all, for example without a usable credential.
+    pub fn fail(&mut self, at: Timestamp) {
+        self.finished_at = Some(at);
+        self.status = SyncStatus::Failed;
     }
 
     /// Whether `last_synced_at` may advance.

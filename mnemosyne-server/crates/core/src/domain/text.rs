@@ -62,9 +62,18 @@ pub fn basename(path: &str) -> &str {
     path.rsplit('/').next().unwrap_or(path)
 }
 
-/// Python's `round(value, 1)`: correctly rounded from the exact binary value.
+/// Python's `round(value, digits)`: correctly rounded from the exact binary value.
+pub fn round_to(value: f64, digits: usize) -> f64 {
+    format!("{value:.digits$}").parse().unwrap_or(value)
+}
+
 pub fn round1(value: f64) -> f64 {
-    format!("{value:.1}").parse().unwrap_or(value)
+    round_to(value, 1)
+}
+
+/// Python's `str.split()`: words separated by any whitespace.
+pub fn words(text: &str) -> impl Iterator<Item = &str> {
+    text.split(is_space).filter(|word| !word.is_empty())
 }
 
 /// SHA-256 as lower-case hex.
