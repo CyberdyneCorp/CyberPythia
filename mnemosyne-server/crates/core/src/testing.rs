@@ -67,7 +67,6 @@ impl TestApp {
             api_keys: store.clone(),
             webhook_deliveries: store.clone(),
             queue: store.clone(),
-            sync_lock: store.clone(),
             embeddings: models.clone(),
             github: github.clone(),
             github_app: github.clone(),
@@ -236,7 +235,8 @@ pub struct Tables {
     pub webhook_deliveries: Vec<WebhookDelivery>,
     /// Queued jobs with their delay in seconds.
     pub jobs: Vec<(Job, f64)>,
-    pub locks: HashSet<Uuid>,
+    /// Repositories with a running sync.
+    pub syncing: HashSet<Uuid>,
     /// Repositories for which queueing a sync breaks.
     pub broken_queue_for: HashSet<Uuid>,
 }
@@ -448,6 +448,9 @@ impl IssueStore for InMemoryStore {
                 && filter.label.is_none_or(|label| i.labels.iter().any(|l| l == label))
         });
         issues.sort_by_key(|i| -i.number);
+        if !filter.with_body {
+            issues.iter_mut().for_each(|i| i.body = None);
+        }
         Ok(issues)
     }
 }
@@ -489,6 +492,9 @@ impl PullRequestStore for InMemoryStore {
                 && filter.author.is_none_or(|author| p.author.as_deref() == Some(author))
         });
         prs.sort_by_key(|p| -p.number);
+        if !filter.with_body {
+            prs.iter_mut().for_each(|p| p.body = None);
+        }
         Ok(prs)
     }
 }
@@ -872,21 +878,9 @@ impl JobQueue for InMemoryStore {
         tables.jobs.push((job.clone(), delay_seconds));
         Ok(())
     }
-}
 
-#[async_trait]
-impl SyncLock for InMemoryStore {
-    async fn acquire(&self, repository_id: Uuid) -> PortResult<bool> {
-        Ok(self.tables().locks.insert(repository_id))
-    }
-
-    async fn release(&self, repository_id: Uuid) -> PortResult<()> {
-        self.tables().locks.remove(&repository_id);
-        Ok(())
-    }
-
-    async fn is_locked(&self, repository_id: Uuid) -> PortResult<bool> {
-        Ok(self.tables().locks.contains(&repository_id))
+    async fn is_syncing(&self, repository_id: Uuid) -> PortResult<bool> {
+        Ok(self.tables().syncing.contains(&repository_id))
     }
 }
 

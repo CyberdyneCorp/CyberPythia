@@ -21,11 +21,11 @@
 
 ## 4. PostgreSQL
 
-- [ ] 4.1 Create the baseline from an upgraded 0010 database; verify its schema dump equals the Alembic result
-- [ ] 4.2 Implement adoption, empty-database setup and refusal of other revisions; verify a test for each case, and that Python starts on an adopted database
-- [ ] 4.3 Port the repositories with metrics queries that skip bodies; verify the ported persistence tests pass
-- [ ] 4.4 Port vector search and embedding storage; verify results match Python on a seeded database and ten repeated queries keep their plan
-- [ ] 4.5 Implement the job queue, leases, repository lock and daily claim; verify tests for restart, killed worker, duplicate sync and two workers
+- [x] 4.1 Create the baseline from an upgraded 0010 database; verify its schema dump equals the Alembic result
+- [x] 4.2 Implement adoption, empty-database setup and refusal of other revisions; verify a test for each case, and that Python starts on an adopted database
+- [x] 4.3 Port the repositories with metrics queries that skip bodies; verify the ported persistence tests pass
+- [x] 4.4 Port vector search and embedding storage; verify results match Python on a seeded database and ten repeated queries keep their plan
+- [x] 4.5 Implement the job queue, leases, repository lock and daily claim; verify tests for restart, killed worker, duplicate sync and two workers
 
 ## 5. External services
 

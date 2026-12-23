@@ -43,7 +43,7 @@ impl SyncRun {
 }
 
 impl App {
-    /// Run a queued sync job.
+    /// Run a queued sync job. The queue guarantees that no other sync of the repository runs.
     pub async fn run_sync(&self, repository_id: Uuid, job_id: Uuid) -> AppResult<SyncJob> {
         let repository = self.repository(repository_id).await?;
         let mut job = self
@@ -52,22 +52,25 @@ impl App {
             .get(job_id)
             .await?
             .ok_or_else(|| AppError::UnknownResource(format!("sync job {job_id} not found")))?;
-        if !self.ports.sync_lock.acquire(repository_id).await? {
-            return Err(AppError::SyncAlreadyRunning(repository.full_name.to_string()));
-        }
-        let result = self.run_locked(repository, &mut job).await;
-        let released = self.ports.sync_lock.release(repository_id).await;
-        if let Err(error) = result {
+        if let Err(error) = self.run_steps(repository, &mut job).await {
             // Without this the job would count as running and block every later sync.
             job.fail(now());
             self.ports.sync_jobs.save(&job).await?;
             return Err(error);
         }
-        released?;
         Ok(job)
     }
 
-    async fn run_locked(&self, repository: Repository, job: &mut SyncJob) -> AppResult<()> {
+    /// Mark a sync as failed that crashed or timed out before it could do so itself.
+    pub async fn abandon_sync(&self, job_id: Uuid) -> AppResult<()> {
+        if let Some(mut job) = self.ports.sync_jobs.get(job_id).await? {
+            job.fail(now());
+            self.ports.sync_jobs.save(&job).await?;
+        }
+        Ok(())
+    }
+
+    async fn run_steps(&self, repository: Repository, job: &mut SyncJob) -> AppResult<()> {
         job.start(now());
         self.ports.sync_jobs.save(job).await?;
         let token = self.credential_for(repository.connection_id).await?;

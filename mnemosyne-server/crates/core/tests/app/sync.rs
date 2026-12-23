@@ -233,13 +233,17 @@ async fn a_sync_without_credentials_fails_and_can_be_repeated() {
 }
 
 #[tokio::test]
-async fn two_syncs_do_not_run_at_once() {
+async fn an_abandoned_sync_is_failed_and_can_be_repeated() {
     unrestricted(async {
         let s = Synced::new(IndexingMode::DocsOnly).await;
         let job = s.t.app.trigger_sync(s.id, "test", 0.0).await.unwrap();
-        s.t.store.tables().locks.insert(s.id);
-        assert_refused!(s.t.app.run_sync(s.id, job.id).await, SyncAlreadyRunning);
-        assert!(s.t.store.tables().locks.contains(&s.id), "the other sync keeps its lock");
+        assert_refused!(s.t.app.trigger_sync(s.id, "test", 0.0).await, SyncAlreadyRunning);
+
+        s.t.app.abandon_sync(job.id).await.unwrap();
+        let abandoned = s.t.app.sync_status(s.id).await.unwrap().unwrap();
+        assert_eq!(abandoned.status, SyncStatus::Failed);
+        assert!(abandoned.finished_at.is_some());
+        assert_eq!(s.run().await.status, SyncStatus::Succeeded);
     })
     .await;
 }

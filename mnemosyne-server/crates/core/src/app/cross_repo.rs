@@ -105,7 +105,7 @@ impl App {
         let terms: Vec<&str> = words(&query).collect();
         let mut hits: Vec<Ranked<usize>> = Vec::new();
         for repository in repositories {
-            for issue in self.ports.issues.list(repository.id, WorkItemFilter::default()).await? {
+            for issue in self.ports.issues.list(repository.id, WorkItemFilter::WITH_BODY).await? {
                 let text = format!(
                     "{} {} {}",
                     issue.title,

@@ -130,7 +130,7 @@ impl App {
         let latest = self.ports.sync_jobs.get_latest(id).await?;
         let is_active = latest
             .is_some_and(|job| matches!(job.status, SyncStatus::Pending | SyncStatus::Running));
-        if is_active || self.ports.sync_lock.is_locked(id).await? {
+        if is_active || self.ports.queue.is_syncing(id).await? {
             return Err(AppError::SyncAlreadyRunning(repository.full_name.to_string()));
         }
         let mut job = SyncJob::new(id, repository.indexing_mode, Some(triggered_by.to_owned()));

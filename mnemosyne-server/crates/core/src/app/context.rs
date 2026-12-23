@@ -172,7 +172,7 @@ impl App {
         if !repository.indexing_mode.includes_issues_and_prs() {
             return Ok(Vec::new());
         }
-        let issues = self.ports.issues.list(repository.id, WorkItemFilter::default()).await?;
+        let issues = self.ports.issues.list(repository.id, WorkItemFilter::WITH_BODY).await?;
         let scored = issues.into_iter().map(|i| {
             let labels = i.labels.join(" ");
             let fields = [
@@ -198,7 +198,7 @@ impl App {
         if !repository.indexing_mode.includes_issues_and_prs() {
             return Ok(Vec::new());
         }
-        let prs = self.ports.pull_requests.list(repository.id, WorkItemFilter::default()).await?;
+        let prs = self.ports.pull_requests.list(repository.id, WorkItemFilter::WITH_BODY).await?;
         let scored = prs.into_iter().map(|p| {
             let fields = [(Some(p.title.as_str()), 2.0), (p.body.as_deref(), 1.0)];
             WorkItemRef {

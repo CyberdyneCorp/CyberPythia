@@ -60,7 +60,7 @@ axum 0.8, tokio, sqlx 0.9, reqwest with rustls, jsonwebtoken 12, utoipa for Open
 
 ### D4. PostgreSQL queue and locks; Redis removed
 
-A new `jobs` table, claimed with `FOR UPDATE SKIP LOCKED`, with lease, heartbeat, attempt count and `run_at` for staggered jobs. The per-repository lock is a unique partial index on active sync jobs, so a crash cannot leave a lock behind. The daily run is claimed by inserting its date under a unique key, so it runs once per day even with several workers.
+A new `jobs` table, claimed with `FOR UPDATE SKIP LOCKED`, with lease, heartbeat, attempt count and `run_at` for staggered jobs. A running job holds its repository through a unique partial index on that table, so a second sync of the repository waits, and a crash or timeout cannot leave a lock behind. At startup the worker fails syncs that are recorded as active but not queued, such as those left in Redis at cutover; they would otherwise block their repository. The daily run is claimed by inserting its date under a unique key, so it runs once per day even with several workers.
 
 *Alternative:* keep Redis. It costs 20 MiB and one container, and arq's pickled jobs cannot be read from Rust, so a new format is needed anyway. rustdrive uses the same PostgreSQL pattern and would choose it again.
 
@@ -157,6 +157,6 @@ GitHub Actions builds the image with cargo-chef and pushes it to GHCR; Coolify p
 5. Check health, a web sign-in, an API key, an MCP call, one sync and a claude.ai connector.
 6. Watch memory and errors for a week that includes the daily syncs. Then delete the Python code and the Redis volume.
 
-**Rollback:** deploy the previous image and compose file, and restore the domain mapping. The database needs no change. Jobs queued in PostgreSQL are lost to the Python release, and the next daily sync covers them. The Redis, MinIO and OAuth volumes are kept until step 6 so the Python release finds its state.
+**Rollback:** deploy the previous image and compose file, and restore the domain mapping. The database needs no change. Syncs still queued in PostgreSQL must first be marked as failed (`UPDATE sync_jobs SET status = 'failed' WHERE status IN ('pending', 'running')`), because the Python release refuses to sync a repository with an active job; the next daily sync then covers them. The Redis, MinIO and OAuth volumes are kept until step 6 so the Python release finds its state.
 
 Steps 2 to 6 change production, and each needs the owner's approval.

@@ -158,7 +158,7 @@ async fn a_second_sync_is_refused() {
         assert_refused!(t.app.trigger_sync(queued, "admin-1", 0.0).await, SyncAlreadyRunning);
 
         let locked = add(&t, repository("cyberdyne/b")).id;
-        t.store.tables().locks.insert(locked);
+        t.store.tables().syncing.insert(locked);
         assert_refused!(t.app.trigger_sync(locked, "admin-1", 0.0).await, SyncAlreadyRunning);
     })
     .await;
@@ -182,7 +182,7 @@ async fn syncing_everything_skips_running_and_disabled_repositories() {
         add(&t, repository("cyberdyne/b"));
         add(&t, Repository { enabled: false, ..repository("cyberdyne/c") });
         add(&t, repository("aminitech/d"));
-        t.store.tables().locks.insert(running);
+        t.store.tables().syncing.insert(running);
         let summary = t.app.sync_all("admin-1", Some("CyberDyne"), 0.0).await.unwrap();
         assert_eq!(summary, EnqueueSummary { enqueued: 1, skipped: 1, failed: 0 });
         assert_eq!(t.store.tables().jobs.len(), 1);

@@ -1,0 +1,3 @@
+# The development database of docker-compose.yml. Tests create their own databases in it.
+[env]
+DATABASE_URL = "postgres://mnemosyne:mnemosyne@localhost:5433/mnemosyne"

@@ -43,7 +43,6 @@ pub struct Ports {
     pub api_keys: Arc<dyn ApiKeyStore>,
     pub webhook_deliveries: Arc<dyn WebhookDeliveryStore>,
     pub queue: Arc<dyn JobQueue>,
-    pub sync_lock: Arc<dyn SyncLock>,
     pub embeddings: Arc<dyn EmbeddingStore>,
     pub github: Arc<dyn GitHub>,
     pub github_app: Arc<dyn GitHubAppAuth>,
@@ -111,10 +110,14 @@ pub struct WorkItemFilter<'a> {
     pub label: Option<&'a str>,
     /// Pull requests only.
     pub author: Option<&'a str>,
+    /// Bodies can be large: without this, `body` is always `None`.
+    pub with_body: bool,
 }
 
 impl WorkItemFilter<'_> {
-    pub const OPEN: Self = Self { state: Some("open"), label: None, author: None };
+    pub const OPEN: Self =
+        Self { state: Some("open"), label: None, author: None, with_body: false };
+    pub const WITH_BODY: Self = Self { state: None, label: None, author: None, with_body: true };
 }
 
 #[async_trait]
@@ -314,17 +317,12 @@ pub enum Job {
     DeleteConnection { connection_id: Uuid },
 }
 
+/// Never runs two syncs of one repository at the same time: a second one waits.
 #[async_trait]
 pub trait JobQueue: Send + Sync {
     async fn enqueue(&self, job: &Job, delay_seconds: f64) -> PortResult<()>;
-}
-
-/// Prevents two syncs of one repository at the same time.
-#[async_trait]
-pub trait SyncLock: Send + Sync {
-    async fn acquire(&self, repository_id: Uuid) -> PortResult<bool>;
-    async fn release(&self, repository_id: Uuid) -> PortResult<()>;
-    async fn is_locked(&self, repository_id: Uuid) -> PortResult<bool>;
+    /// Whether a sync of the repository is running now.
+    async fn is_syncing(&self, repository_id: Uuid) -> PortResult<bool>;
 }
 
 // -- search and language models ----------------------------------------------------
@@ -360,6 +358,13 @@ pub struct CodeMatch {
 pub enum SearchScope<'a> {
     Everything,
     Repositories(&'a [Uuid]),
+}
+
+/// Turns text into vectors.
+#[async_trait]
+pub trait Embedder: Send + Sync {
+    /// One vector per text, in order.
+    async fn embed(&self, texts: &[&str]) -> PortResult<Vec<Vec<f32>>>;
 }
 
 #[async_trait]

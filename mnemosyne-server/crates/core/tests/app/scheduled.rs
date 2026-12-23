@@ -87,7 +87,7 @@ async fn one_repository_does_not_stop_the_others() {
         let running = synced(&t, "cyberdyne/a", 3);
         let broken = synced(&t, "cyberdyne/b", 2);
         let fine = synced(&t, "cyberdyne/c", 1);
-        t.store.tables().locks.insert(running);
+        t.store.tables().syncing.insert(running);
         t.store.tables().broken_queue_for.insert(broken);
         let summary = t.app.scheduled_sync().await.unwrap();
         assert_eq!(summary, EnqueueSummary { enqueued: 1, skipped: 1, failed: 1 });

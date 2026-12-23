@@ -7,7 +7,8 @@ use uuid::Uuid;
 
 use super::repositories::least_recently_synced_first;
 use super::{App, Selection};
-use crate::domain::entities::{SyncRun, now};
+use crate::domain::entities::{Repository, SyncRun, now};
+
 use crate::error::AppResult;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -42,16 +43,9 @@ impl App {
         };
         let sync = self.scheduled_sync().await?;
         // The remaining steps are independent: one failing must not stop the others.
-        match self.record_readiness().await {
-            Ok(count) => tracing::info!(count, "recorded readiness snapshots"),
-            Err(error) => tracing::error!(%error, "readiness snapshots failed"),
-        }
-        if let Err(error) = self.deliver_digests().await {
-            tracing::error!(%error, "digest delivery failed");
-        }
-        if let Err(error) = self.prune_history().await {
-            tracing::error!(%error, "history pruning failed");
-        }
+        log_failure("readiness snapshots", self.record_readiness().await);
+        log_failure("digest delivery", self.deliver_digests().await);
+        log_failure("history pruning", self.prune_history().await);
         let run = SyncRun {
             id: Uuid::new_v4(),
             trigger: "scheduler".to_owned(),
@@ -65,7 +59,9 @@ impl App {
             failed: sync.failed as i64,
         };
         self.ports.sync_runs.record(&run).await?;
-        Ok(DailySummary { discovery, sync })
+        let summary = DailySummary { discovery, sync };
+        tracing::info!(?summary, "daily run finished");
+        Ok(summary)
     }
 
     /// Discover on every connection, then enable repositories seen for the first time.
@@ -83,19 +79,28 @@ impl App {
         let mut summary =
             DiscoverySummary { discovered: repositories.len(), ..DiscoverySummary::default() };
         if self.settings.auto_enable_new_repos {
-            let disabled = self.disabled_organizations().await?;
-            let selection = Selection { enabled: true, mode: Some(self.settings.auto_enable_mode) };
-            for repository in repositories.iter().filter(|r| !known.contains(&r.github_id)) {
-                if repository.archived && !self.settings.auto_enable_archived {
-                    summary.skipped_archived += 1;
-                } else if !disabled.contains(repository.full_name.owner()) {
-                    self.select_repository(repository.id, selection).await?;
-                    summary.newly_enabled += 1;
-                }
+            let new = repositories.iter().filter(|r| !known.contains(&r.github_id));
+            self.enable_new(new, &mut summary).await?;
+        }
+        Ok(summary)
+    }
+
+    async fn enable_new(
+        &self,
+        repositories: impl Iterator<Item = &Repository> + Send,
+        summary: &mut DiscoverySummary,
+    ) -> AppResult<()> {
+        let disabled = self.disabled_organizations().await?;
+        let selection = Selection { enabled: true, mode: Some(self.settings.auto_enable_mode) };
+        for repository in repositories {
+            if repository.archived && !self.settings.auto_enable_archived {
+                summary.skipped_archived += 1;
+            } else if !disabled.contains(repository.full_name.owner()) {
+                self.select_repository(repository.id, selection).await?;
+                summary.newly_enabled += 1;
             }
         }
-        tracing::info!(?summary, "scheduled discovery finished");
-        Ok(summary)
+        Ok(())
     }
 
     /// Queue a sync of enabled repositories, least recently synced first, up to the limit.
@@ -122,7 +127,6 @@ impl App {
                 }
             }
         }
-        tracing::info!(?summary, total, "scheduled sync finished");
         Ok(summary)
     }
 
@@ -157,5 +161,11 @@ impl App {
     async fn disabled_organizations(&self) -> AppResult<HashSet<String>> {
         let organizations = self.ports.organizations.list_all().await?;
         Ok(organizations.into_iter().filter(|o| !o.sync_enabled).map(|o| o.login).collect())
+    }
+}
+
+fn log_failure<T>(step: &str, result: AppResult<T>) {
+    if let Err(error) = result {
+        tracing::error!(%error, step, "daily step failed");
     }
 }
