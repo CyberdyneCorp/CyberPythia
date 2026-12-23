@@ -57,6 +57,11 @@ docker-down:
 docker-logs service="":
     docker compose logs -f {{service}}
 
+# Compare the Python release with the Rust server (needs PostgreSQL and object storage, see stack.py)
+parity *options="rust":
+    cd mnemosyne-server && cargo build
+    cd {{backend}} && uv run python ../mnemosyne-server/parity/stack.py {{options}}
+
 migrate:
     cd {{backend}} && uv run alembic upgrade head
 
