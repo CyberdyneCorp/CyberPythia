@@ -1,0 +1,848 @@
+[
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "inputs": {
+   "synced": true,
+   "has_readme": true,
+   "has_docs": true,
+   "has_openspec": true,
+   "merged_prs": 3,
+   "median_merge_seconds": 86400.0,
+   "merge_rate": 0.9,
+   "median_issue_resolution_seconds": 864000.0,
+   "open_issues": 10,
+   "stale_issue_count": 1,
+   "open_prs": 2,
+   "stale_pr_count": 0,
+   "last_activity": "2026-07-07T12:00:00.123456+00:00",
+   "signals": {
+    "has_ci": true,
+    "has_tests": true,
+    "has_dependency_manifest": null,
+    "has_contributing": null,
+    "has_license": null,
+    "has_dependabot": null,
+    "has_security_scanning": null
+   }
+  },
+  "health": {
+   "components": [
+    {
+     "name": "documentation",
+     "weight": 0.25,
+     "score": 100.0,
+     "inputs": {
+      "has_readme": true,
+      "has_docs": true,
+      "has_openspec": true
+     }
+    },
+    {
+     "name": "delivery",
+     "weight": 0.25,
+     "score": 87.14285714285715,
+     "inputs": {
+      "merge_rate": 0.9,
+      "median_merge_seconds": 86400.0,
+      "median_issue_resolution_seconds": 864000.0
+     }
+    },
+    {
+     "name": "maintenance",
+     "weight": 0.2,
+     "score": 91.66666666666666,
+     "inputs": {
+      "open": 12,
+      "stale": 1
+     }
+    },
+    {
+     "name": "testing_ci",
+     "weight": 0.15,
+     "score": 100.0,
+     "inputs": {
+      "has_tests": true,
+      "has_ci": true
+     }
+    },
+    {
+     "name": "activity",
+     "weight": 0.15,
+     "score": 100.0,
+     "inputs": {
+      "last_activity": "2026-07-07T12:00:00.123456+00:00"
+     }
+    }
+   ],
+   "overall": 95.1,
+   "grade": "A",
+   "findings": [
+    {
+     "severity": "info",
+     "message": "1 stale open item(s) past the stale threshold",
+     "metric": "stale"
+    }
+   ],
+   "has_data": true
+  }
+ },
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "inputs": {
+   "synced": false,
+   "has_readme": true,
+   "has_docs": true,
+   "has_openspec": true,
+   "merged_prs": 3,
+   "median_merge_seconds": 86400.0,
+   "merge_rate": 0.9,
+   "median_issue_resolution_seconds": 864000.0,
+   "open_issues": 10,
+   "stale_issue_count": 1,
+   "open_prs": 2,
+   "stale_pr_count": 0,
+   "last_activity": "2026-07-07T12:00:00.123456+00:00",
+   "signals": {
+    "has_ci": true,
+    "has_tests": true,
+    "has_dependency_manifest": null,
+    "has_contributing": null,
+    "has_license": null,
+    "has_dependabot": null,
+    "has_security_scanning": null
+   }
+  },
+  "health": {
+   "components": [],
+   "overall": null,
+   "grade": null,
+   "findings": [],
+   "has_data": false
+  }
+ },
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "inputs": {
+   "synced": true,
+   "has_readme": false,
+   "has_docs": false,
+   "has_openspec": false,
+   "merged_prs": 3,
+   "median_merge_seconds": 86400.0,
+   "merge_rate": 0.9,
+   "median_issue_resolution_seconds": 864000.0,
+   "open_issues": 10,
+   "stale_issue_count": 1,
+   "open_prs": 2,
+   "stale_pr_count": 0,
+   "last_activity": "2026-07-07T12:00:00.123456+00:00",
+   "signals": {
+    "has_ci": true,
+    "has_tests": true,
+    "has_dependency_manifest": null,
+    "has_contributing": null,
+    "has_license": null,
+    "has_dependabot": null,
+    "has_security_scanning": null
+   }
+  },
+  "health": {
+   "components": [
+    {
+     "name": "documentation",
+     "weight": 0.25,
+     "score": 0.0,
+     "inputs": {
+      "has_readme": false,
+      "has_docs": false,
+      "has_openspec": false
+     }
+    },
+    {
+     "name": "delivery",
+     "weight": 0.25,
+     "score": 87.14285714285715,
+     "inputs": {
+      "merge_rate": 0.9,
+      "median_merge_seconds": 86400.0,
+      "median_issue_resolution_seconds": 864000.0
+     }
+    },
+    {
+     "name": "maintenance",
+     "weight": 0.2,
+     "score": 91.66666666666666,
+     "inputs": {
+      "open": 12,
+      "stale": 1
+     }
+    },
+    {
+     "name": "testing_ci",
+     "weight": 0.15,
+     "score": 100.0,
+     "inputs": {
+      "has_tests": true,
+      "has_ci": true
+     }
+    },
+    {
+     "name": "activity",
+     "weight": 0.15,
+     "score": 100.0,
+     "inputs": {
+      "last_activity": "2026-07-07T12:00:00.123456+00:00"
+     }
+    }
+   ],
+   "overall": 70.1,
+   "grade": "C",
+   "findings": [
+    {
+     "severity": "warning",
+     "message": "No README captured",
+     "metric": "has_readme"
+    },
+    {
+     "severity": "info",
+     "message": "No documentation captured",
+     "metric": "has_docs"
+    },
+    {
+     "severity": "info",
+     "message": "1 stale open item(s) past the stale threshold",
+     "metric": "stale"
+    }
+   ],
+   "has_data": true
+  }
+ },
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "inputs": {
+   "synced": true,
+   "has_readme": true,
+   "has_docs": true,
+   "has_openspec": true,
+   "merged_prs": 3,
+   "median_merge_seconds": null,
+   "merge_rate": null,
+   "median_issue_resolution_seconds": null,
+   "open_issues": 10,
+   "stale_issue_count": 1,
+   "open_prs": 2,
+   "stale_pr_count": 0,
+   "last_activity": "2026-07-07T12:00:00.123456+00:00",
+   "signals": {
+    "has_ci": true,
+    "has_tests": true,
+    "has_dependency_manifest": null,
+    "has_contributing": null,
+    "has_license": null,
+    "has_dependabot": null,
+    "has_security_scanning": null
+   }
+  },
+  "health": {
+   "components": [
+    {
+     "name": "documentation",
+     "weight": 0.25,
+     "score": 100.0,
+     "inputs": {
+      "has_readme": true,
+      "has_docs": true,
+      "has_openspec": true
+     }
+    },
+    {
+     "name": "delivery",
+     "weight": 0.25,
+     "score": null,
+     "inputs": {
+      "merge_rate": null,
+      "median_merge_seconds": null,
+      "median_issue_resolution_seconds": null
+     }
+    },
+    {
+     "name": "maintenance",
+     "weight": 0.2,
+     "score": 91.66666666666666,
+     "inputs": {
+      "open": 12,
+      "stale": 1
+     }
+    },
+    {
+     "name": "testing_ci",
+     "weight": 0.15,
+     "score": 100.0,
+     "inputs": {
+      "has_tests": true,
+      "has_ci": true
+     }
+    },
+    {
+     "name": "activity",
+     "weight": 0.15,
+     "score": 100.0,
+     "inputs": {
+      "last_activity": "2026-07-07T12:00:00.123456+00:00"
+     }
+    }
+   ],
+   "overall": 97.8,
+   "grade": "A",
+   "findings": [
+    {
+     "severity": "info",
+     "message": "1 stale open item(s) past the stale threshold",
+     "metric": "stale"
+    }
+   ],
+   "has_data": true
+  }
+ },
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "inputs": {
+   "synced": true,
+   "has_readme": true,
+   "has_docs": true,
+   "has_openspec": true,
+   "merged_prs": 3,
+   "median_merge_seconds": 86400.0,
+   "merge_rate": 0.9,
+   "median_issue_resolution_seconds": 864000.0,
+   "open_issues": 0,
+   "stale_issue_count": 0,
+   "open_prs": 0,
+   "stale_pr_count": 0,
+   "last_activity": "2026-07-07T12:00:00.123456+00:00",
+   "signals": {
+    "has_ci": true,
+    "has_tests": true,
+    "has_dependency_manifest": null,
+    "has_contributing": null,
+    "has_license": null,
+    "has_dependabot": null,
+    "has_security_scanning": null
+   }
+  },
+  "health": {
+   "components": [
+    {
+     "name": "documentation",
+     "weight": 0.25,
+     "score": 100.0,
+     "inputs": {
+      "has_readme": true,
+      "has_docs": true,
+      "has_openspec": true
+     }
+    },
+    {
+     "name": "delivery",
+     "weight": 0.25,
+     "score": 87.14285714285715,
+     "inputs": {
+      "merge_rate": 0.9,
+      "median_merge_seconds": 86400.0,
+      "median_issue_resolution_seconds": 864000.0
+     }
+    },
+    {
+     "name": "maintenance",
+     "weight": 0.2,
+     "score": null,
+     "inputs": {
+      "open": 0,
+      "stale": 0
+     }
+    },
+    {
+     "name": "testing_ci",
+     "weight": 0.15,
+     "score": 100.0,
+     "inputs": {
+      "has_tests": true,
+      "has_ci": true
+     }
+    },
+    {
+     "name": "activity",
+     "weight": 0.15,
+     "score": 100.0,
+     "inputs": {
+      "last_activity": "2026-07-07T12:00:00.123456+00:00"
+     }
+    }
+   ],
+   "overall": 96.0,
+   "grade": "A",
+   "findings": [],
+   "has_data": true
+  }
+ },
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "inputs": {
+   "synced": true,
+   "has_readme": true,
+   "has_docs": true,
+   "has_openspec": true,
+   "merged_prs": 3,
+   "median_merge_seconds": 86400.0,
+   "merge_rate": 0.9,
+   "median_issue_resolution_seconds": 864000.0,
+   "open_issues": 10,
+   "stale_issue_count": 6,
+   "open_prs": 2,
+   "stale_pr_count": 0,
+   "last_activity": "2026-01-21T12:00:00.123456+00:00",
+   "signals": {
+    "has_ci": true,
+    "has_tests": true,
+    "has_dependency_manifest": null,
+    "has_contributing": null,
+    "has_license": null,
+    "has_dependabot": null,
+    "has_security_scanning": null
+   }
+  },
+  "health": {
+   "components": [
+    {
+     "name": "documentation",
+     "weight": 0.25,
+     "score": 100.0,
+     "inputs": {
+      "has_readme": true,
+      "has_docs": true,
+      "has_openspec": true
+     }
+    },
+    {
+     "name": "delivery",
+     "weight": 0.25,
+     "score": 87.14285714285715,
+     "inputs": {
+      "merge_rate": 0.9,
+      "median_merge_seconds": 86400.0,
+      "median_issue_resolution_seconds": 864000.0
+     }
+    },
+    {
+     "name": "maintenance",
+     "weight": 0.2,
+     "score": 50.0,
+     "inputs": {
+      "open": 12,
+      "stale": 6
+     }
+    },
+    {
+     "name": "testing_ci",
+     "weight": 0.15,
+     "score": 100.0,
+     "inputs": {
+      "has_tests": true,
+      "has_ci": true
+     }
+    },
+    {
+     "name": "activity",
+     "weight": 0.15,
+     "score": 5.780346820809249,
+     "inputs": {
+      "last_activity": "2026-01-21T12:00:00.123456+00:00"
+     }
+    }
+   ],
+   "overall": 72.7,
+   "grade": "C",
+   "findings": [
+    {
+     "severity": "warning",
+     "message": "6 stale open item(s) past the stale threshold",
+     "metric": "stale"
+    },
+    {
+     "severity": "warning",
+     "message": "No recent activity",
+     "metric": "activity"
+    }
+   ],
+   "has_data": true
+  }
+ },
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "inputs": {
+   "synced": true,
+   "has_readme": true,
+   "has_docs": true,
+   "has_openspec": true,
+   "merged_prs": 3,
+   "median_merge_seconds": 86400.0,
+   "merge_rate": 0.9,
+   "median_issue_resolution_seconds": 864000.0,
+   "open_issues": 10,
+   "stale_issue_count": 1,
+   "open_prs": 2,
+   "stale_pr_count": 0,
+   "last_activity": null,
+   "signals": {
+    "has_ci": null,
+    "has_tests": null,
+    "has_dependency_manifest": null,
+    "has_contributing": null,
+    "has_license": null,
+    "has_dependabot": null,
+    "has_security_scanning": null
+   }
+  },
+  "health": {
+   "components": [
+    {
+     "name": "documentation",
+     "weight": 0.25,
+     "score": 100.0,
+     "inputs": {
+      "has_readme": true,
+      "has_docs": true,
+      "has_openspec": true
+     }
+    },
+    {
+     "name": "delivery",
+     "weight": 0.25,
+     "score": 87.14285714285715,
+     "inputs": {
+      "merge_rate": 0.9,
+      "median_merge_seconds": 86400.0,
+      "median_issue_resolution_seconds": 864000.0
+     }
+    },
+    {
+     "name": "maintenance",
+     "weight": 0.2,
+     "score": 91.66666666666666,
+     "inputs": {
+      "open": 12,
+      "stale": 1
+     }
+    },
+    {
+     "name": "testing_ci",
+     "weight": 0.15,
+     "score": null,
+     "inputs": {
+      "has_tests": null,
+      "has_ci": null
+     }
+    },
+    {
+     "name": "activity",
+     "weight": 0.15,
+     "score": null,
+     "inputs": {
+      "last_activity": null
+     }
+    }
+   ],
+   "overall": 93.0,
+   "grade": "A",
+   "findings": [
+    {
+     "severity": "info",
+     "message": "1 stale open item(s) past the stale threshold",
+     "metric": "stale"
+    }
+   ],
+   "has_data": true
+  }
+ },
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "inputs": {
+   "synced": true,
+   "has_readme": true,
+   "has_docs": true,
+   "has_openspec": true,
+   "merged_prs": 3,
+   "median_merge_seconds": 86400.0,
+   "merge_rate": 0.9,
+   "median_issue_resolution_seconds": 864000.0,
+   "open_issues": 10,
+   "stale_issue_count": 1,
+   "open_prs": 2,
+   "stale_pr_count": 0,
+   "last_activity": "2025-06-05T12:00:00.123456+00:00",
+   "signals": {
+    "has_ci": false,
+    "has_tests": false,
+    "has_dependency_manifest": null,
+    "has_contributing": null,
+    "has_license": null,
+    "has_dependabot": null,
+    "has_security_scanning": null
+   }
+  },
+  "health": {
+   "components": [
+    {
+     "name": "documentation",
+     "weight": 0.25,
+     "score": 100.0,
+     "inputs": {
+      "has_readme": true,
+      "has_docs": true,
+      "has_openspec": true
+     }
+    },
+    {
+     "name": "delivery",
+     "weight": 0.25,
+     "score": 87.14285714285715,
+     "inputs": {
+      "merge_rate": 0.9,
+      "median_merge_seconds": 86400.0,
+      "median_issue_resolution_seconds": 864000.0
+     }
+    },
+    {
+     "name": "maintenance",
+     "weight": 0.2,
+     "score": 91.66666666666666,
+     "inputs": {
+      "open": 12,
+      "stale": 1
+     }
+    },
+    {
+     "name": "testing_ci",
+     "weight": 0.15,
+     "score": 0.0,
+     "inputs": {
+      "has_tests": false,
+      "has_ci": false
+     }
+    },
+    {
+     "name": "activity",
+     "weight": 0.15,
+     "score": 0.0,
+     "inputs": {
+      "last_activity": "2025-06-05T12:00:00.123456+00:00"
+     }
+    }
+   ],
+   "overall": 65.1,
+   "grade": "C",
+   "findings": [
+    {
+     "severity": "warning",
+     "message": "No CI configured",
+     "metric": "has_ci"
+    },
+    {
+     "severity": "warning",
+     "message": "No tests detected",
+     "metric": "has_tests"
+    },
+    {
+     "severity": "warning",
+     "message": "No recent activity",
+     "metric": "activity"
+    },
+    {
+     "severity": "info",
+     "message": "1 stale open item(s) past the stale threshold",
+     "metric": "stale"
+    }
+   ],
+   "has_data": true
+  }
+ },
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "inputs": {
+   "synced": true,
+   "has_readme": true,
+   "has_docs": true,
+   "has_openspec": true,
+   "merged_prs": 3,
+   "median_merge_seconds": 950400.0,
+   "merge_rate": 0.3333333333333333,
+   "median_issue_resolution_seconds": 864000.0,
+   "open_issues": 10,
+   "stale_issue_count": 1,
+   "open_prs": 2,
+   "stale_pr_count": 0,
+   "last_activity": "2026-07-07T12:00:00.123456+00:00",
+   "signals": {
+    "has_ci": true,
+    "has_tests": true,
+    "has_dependency_manifest": null,
+    "has_contributing": null,
+    "has_license": null,
+    "has_dependabot": null,
+    "has_security_scanning": null
+   }
+  },
+  "health": {
+   "components": [
+    {
+     "name": "documentation",
+     "weight": 0.25,
+     "score": 100.0,
+     "inputs": {
+      "has_readme": true,
+      "has_docs": true,
+      "has_openspec": true
+     }
+    },
+    {
+     "name": "delivery",
+     "weight": 0.25,
+     "score": 51.58730158730159,
+     "inputs": {
+      "merge_rate": 0.3333333333333333,
+      "median_merge_seconds": 950400.0,
+      "median_issue_resolution_seconds": 864000.0
+     }
+    },
+    {
+     "name": "maintenance",
+     "weight": 0.2,
+     "score": 91.66666666666666,
+     "inputs": {
+      "open": 12,
+      "stale": 1
+     }
+    },
+    {
+     "name": "testing_ci",
+     "weight": 0.15,
+     "score": 100.0,
+     "inputs": {
+      "has_tests": true,
+      "has_ci": true
+     }
+    },
+    {
+     "name": "activity",
+     "weight": 0.15,
+     "score": 100.0,
+     "inputs": {
+      "last_activity": "2026-07-07T12:00:00.123456+00:00"
+     }
+    }
+   ],
+   "overall": 86.2,
+   "grade": "B",
+   "findings": [
+    {
+     "severity": "info",
+     "message": "1 stale open item(s) past the stale threshold",
+     "metric": "stale"
+    }
+   ],
+   "has_data": true
+  }
+ },
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "inputs": {
+   "synced": true,
+   "has_readme": true,
+   "has_docs": false,
+   "has_openspec": true,
+   "merged_prs": 3,
+   "median_merge_seconds": 86400.0,
+   "merge_rate": 0.0,
+   "median_issue_resolution_seconds": 864000.0,
+   "open_issues": 10,
+   "stale_issue_count": 1,
+   "open_prs": 2,
+   "stale_pr_count": 0,
+   "last_activity": "2026-07-07T12:00:00.123456+00:00",
+   "signals": {
+    "has_ci": true,
+    "has_tests": true,
+    "has_dependency_manifest": null,
+    "has_contributing": null,
+    "has_license": null,
+    "has_dependabot": null,
+    "has_security_scanning": null
+   }
+  },
+  "health": {
+   "components": [
+    {
+     "name": "documentation",
+     "weight": 0.25,
+     "score": 70.0,
+     "inputs": {
+      "has_readme": true,
+      "has_docs": false,
+      "has_openspec": true
+     }
+    },
+    {
+     "name": "delivery",
+     "weight": 0.25,
+     "score": 57.142857142857146,
+     "inputs": {
+      "merge_rate": 0.0,
+      "median_merge_seconds": 86400.0,
+      "median_issue_resolution_seconds": 864000.0
+     }
+    },
+    {
+     "name": "maintenance",
+     "weight": 0.2,
+     "score": 91.66666666666666,
+     "inputs": {
+      "open": 12,
+      "stale": 1
+     }
+    },
+    {
+     "name": "testing_ci",
+     "weight": 0.15,
+     "score": 100.0,
+     "inputs": {
+      "has_tests": true,
+      "has_ci": true
+     }
+    },
+    {
+     "name": "activity",
+     "weight": 0.15,
+     "score": 100.0,
+     "inputs": {
+      "last_activity": "2026-07-07T12:00:00.123456+00:00"
+     }
+    }
+   ],
+   "overall": 80.1,
+   "grade": "B",
+   "findings": [
+    {
+     "severity": "info",
+     "message": "No documentation captured",
+     "metric": "has_docs"
+    },
+    {
+     "severity": "info",
+     "message": "1 stale open item(s) past the stale threshold",
+     "metric": "stale"
+    }
+   ],
+   "has_data": true
+  }
+ }
+]

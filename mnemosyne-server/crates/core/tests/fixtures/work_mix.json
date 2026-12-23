@@ -1,0 +1,40 @@
+[
+ {
+  "labels": [
+   [
+    "Bug"
+   ],
+   [
+    "type: feature"
+   ],
+   [],
+   [
+    "wontfix"
+   ],
+   [
+    "Tech Debt",
+    "bug"
+   ],
+   [
+    "documentation"
+   ]
+  ],
+  "mix": {
+   "feature": 1,
+   "bug": 1,
+   "tech_debt": 1,
+   "docs": 1,
+   "other": 2
+  }
+ },
+ {
+  "labels": [],
+  "mix": {
+   "feature": 0,
+   "bug": 0,
+   "tech_debt": 0,
+   "docs": 0,
+   "other": 0
+  }
+ }
+]

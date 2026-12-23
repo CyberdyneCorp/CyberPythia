@@ -1,0 +1,39 @@
+[
+ {
+  "counts": {},
+  "bus_factor": null,
+  "concentration": null
+ },
+ {
+  "counts": {
+   "a": 0
+  },
+  "bus_factor": null,
+  "concentration": null
+ },
+ {
+  "counts": {
+   "a": 5
+  },
+  "bus_factor": 1,
+  "concentration": 1.0
+ },
+ {
+  "counts": {
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  "bus_factor": 2,
+  "concentration": 0.3333333333333333
+ },
+ {
+  "counts": {
+   "a": 5,
+   "b": 3,
+   "c": 2
+  },
+  "bus_factor": 1,
+  "concentration": 0.5
+ }
+]

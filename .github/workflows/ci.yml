@@ -54,6 +54,88 @@ jobs:
       - name: Docker build
         run: docker build -t mnemosyne-backend:ci .
 
+  rust-lint:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: mnemosyne-server
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: mnemosyne-server
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-audit
+      - name: Known vulnerabilities
+        run: cargo audit
+
+  rust-test:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: mnemosyne-server
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: mnemosyne
+          POSTGRES_USER: mnemosyne
+          POSTGRES_PASSWORD: mnemosyne
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U mnemosyne"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      rustfs:
+        image: rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
+        env:
+          RUSTFS_ACCESS_KEY: mnemosyne
+          RUSTFS_SECRET_KEY: mnemosyne-secret
+          RUSTFS_ADDRESS: 0.0.0.0:9000
+          RUSTFS_VOLUMES: /data
+        ports: ["9000:9000"]
+        options: >-
+          --health-cmd "curl -fsS -o /dev/null http://127.0.0.1:9000/health/ready"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://mnemosyne:mnemosyne@localhost:5432/mnemosyne
+      TEST_S3_ENDPOINT: localhost:9000
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - run: rustup component add llvm-tools
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: mnemosyne-server
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: cargo-llvm-cov
+      - name: Tests with coverage gate
+        run: cargo llvm-cov --workspace --locked --fail-under-lines 90
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        with:
+          python-version: "3.12"
+      - run: cargo build --locked
+      - name: Behavior tests
+        working-directory: mnemosyne-backend
+        env:
+          DATABASE_URL: postgresql+asyncpg://mnemosyne:mnemosyne@localhost:5432/mnemosyne
+          MINIO_ENDPOINT: localhost:9000
+        run: >-
+          uv run --frozen pytest tests/bdd -m bdd
+          --server-binary ../mnemosyne-server/target/debug/mnemosyne
+
+  backup:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - run: scripts/test-backup-restore.sh
+
   openspec:
     runs-on: ubuntu-latest
     steps:

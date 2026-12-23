@@ -1,0 +1,59 @@
+[package]
+name = "mnemosyne-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "mnemosyne"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "matched-path", "query", "tokio", "tower-log"] }
+base64.workspace = true
+bytes = "1.12.2"
+hex.workspace = true
+chrono.workspace = true
+clap = { version = "4", default-features = false, features = ["derive", "error-context", "help", "std", "usage"] }
+dotenvy = "0.15.7"
+fernet = { version = "0.2.2", default-features = false, features = ["rustcrypto"] }
+futures-util = { version = "0.3.34", default-features = false }
+hkdf.workspace = true
+jsonwebtoken = { version = "12", default-features = false, features = ["aws_lc_rs", "use_pem"] }
+mnemosyne-core.workspace = true
+mnemosyne-postgres.workspace = true
+percent-encoding = "2.3.2"
+rand.workspace = true
+rmcp = { version = "3.17.0", default-features = false, features = ["server", "transport-streamable-http-server"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "json", "form", "http2", "stream"] }
+rust-embed = "8"
+rusty-s3 = { version = "0.12.0", default-features = false, features = ["aws-lc-rs"] }
+schemars = "1.2"
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["net", "signal"] }
+tokio-util = { version = "0.7", default-features = false }
+tower-http = { version = "0.7.1", features = ["compression-br", "compression-gzip", "cors"] }
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt"] }
+url.workspace = true
+utoipa = { version = "6.0.0", features = ["axum_extras", "uuid"] }
+utoipa-axum = "0.3.0"
+uuid.workspace = true
+
+[dev-dependencies]
+aws-lc-rs = "1.20.0"
+mnemosyne-core = { workspace = true, features = ["testing"] }
+tokio = { workspace = true, features = ["test-util"] }
+tower = { version = "0.5.3", features = ["util"] }
+wiremock = "0.6.5"
+
+[lints]
+workspace = true

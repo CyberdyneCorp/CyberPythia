@@ -1,0 +1,351 @@
+[
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "pull_requests": [],
+  "metrics": {
+   "total": 0,
+   "open_count": 0,
+   "merged_count": 0,
+   "avg_time_to_merge_seconds": null,
+   "median_time_to_merge_seconds": null,
+   "avg_time_to_first_review_seconds": null,
+   "merge_rate": null,
+   "size_distribution": {},
+   "stale_prs": [],
+   "by_author": {},
+   "by_reviewer": {}
+  }
+ },
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "pull_requests": [
+   {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "repository_id": "00000000-0000-0000-0000-000000000000",
+    "github_pr_id": 1,
+    "number": 1,
+    "title": "PR 1",
+    "body": null,
+    "state": "open",
+    "merged": false,
+    "author": "ana",
+    "reviewers": [],
+    "created_at": "2026-05-11T12:00:00.123456+00:00",
+    "updated_at": "2026-05-21T12:00:00.123456+00:00",
+    "closed_at": null,
+    "merged_at": null,
+    "first_review_at": null,
+    "changed_files": 0,
+    "additions": 10,
+    "deletions": 0,
+    "review_decision": null
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "repository_id": "00000000-0000-0000-0000-000000000000",
+    "github_pr_id": 2,
+    "number": 2,
+    "title": "PR 2",
+    "body": null,
+    "state": "open",
+    "merged": false,
+    "author": null,
+    "reviewers": [],
+    "created_at": "2026-07-07T12:00:00.123456+00:00",
+    "updated_at": null,
+    "closed_at": null,
+    "merged_at": null,
+    "first_review_at": null,
+    "changed_files": 0,
+    "additions": 11,
+    "deletions": 0,
+    "review_decision": null
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "repository_id": "00000000-0000-0000-0000-000000000000",
+    "github_pr_id": 3,
+    "number": 3,
+    "title": "PR 3",
+    "body": null,
+    "state": "merged",
+    "merged": true,
+    "author": "ana",
+    "reviewers": [
+     "bia",
+     "caio"
+    ],
+    "created_at": "2026-07-01T12:00:00.123456+00:00",
+    "updated_at": null,
+    "closed_at": null,
+    "merged_at": "2026-07-02T12:00:00.123456+00:00",
+    "first_review_at": "2026-07-02T00:00:00.123456+00:00",
+    "changed_files": 0,
+    "additions": 90,
+    "deletions": 10,
+    "review_decision": null
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "repository_id": "00000000-0000-0000-0000-000000000000",
+    "github_pr_id": 4,
+    "number": 4,
+    "title": "PR 4",
+    "body": null,
+    "state": "merged",
+    "merged": true,
+    "author": "bia",
+    "reviewers": [
+     "bia"
+    ],
+    "created_at": "2026-07-03T12:00:00.123456+00:00",
+    "updated_at": null,
+    "closed_at": null,
+    "merged_at": "2026-07-08T11:59:59.873456+00:00",
+    "first_review_at": null,
+    "changed_files": 0,
+    "additions": 400,
+    "deletions": 101,
+    "review_decision": null
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "repository_id": "00000000-0000-0000-0000-000000000000",
+    "github_pr_id": 5,
+    "number": 5,
+    "title": "PR 5",
+    "body": null,
+    "state": "closed",
+    "merged": false,
+    "author": "ana",
+    "reviewers": [],
+    "created_at": "2026-07-03T12:00:00.123456+00:00",
+    "updated_at": null,
+    "closed_at": "2026-07-04T12:00:00.123456+00:00",
+    "merged_at": null,
+    "first_review_at": null,
+    "changed_files": 0,
+    "additions": 0,
+    "deletions": 1001,
+    "review_decision": null
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "repository_id": "00000000-0000-0000-0000-000000000000",
+    "github_pr_id": 6,
+    "number": 6,
+    "title": "PR 6",
+    "body": null,
+    "state": "merged",
+    "merged": true,
+    "author": "ana",
+    "reviewers": [],
+    "created_at": null,
+    "updated_at": null,
+    "closed_at": null,
+    "merged_at": null,
+    "first_review_at": null,
+    "changed_files": 0,
+    "additions": 1000,
+    "deletions": 0,
+    "review_decision": null
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "repository_id": "00000000-0000-0000-0000-000000000000",
+    "github_pr_id": 7,
+    "number": 7,
+    "title": "PR 7",
+    "body": null,
+    "state": "open",
+    "merged": false,
+    "author": "ana",
+    "reviewers": [],
+    "created_at": null,
+    "updated_at": null,
+    "closed_at": null,
+    "merged_at": null,
+    "first_review_at": null,
+    "changed_files": 0,
+    "additions": 0,
+    "deletions": 0,
+    "review_decision": null
+   }
+  ],
+  "metrics": {
+   "total": 7,
+   "open_count": 3,
+   "merged_count": 3,
+   "avg_time_to_merge_seconds": 259199.875,
+   "median_time_to_merge_seconds": 259199.875,
+   "avg_time_to_first_review_seconds": 43200.0,
+   "merge_rate": 0.75,
+   "size_distribution": {
+    "XS": 2,
+    "S": 2,
+    "L": 2,
+    "XL": 1
+   },
+   "stale_prs": [
+    {
+     "number": 1,
+     "title": "PR 1",
+     "age_days": 60.0
+    }
+   ],
+   "by_author": {
+    "ana": 5,
+    "bia": 1
+   },
+   "by_reviewer": {
+    "bia": 2,
+    "caio": 1
+   }
+  }
+ },
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "pull_requests": [
+   {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "repository_id": "00000000-0000-0000-0000-000000000000",
+    "github_pr_id": 1,
+    "number": 1,
+    "title": "PR 1",
+    "body": null,
+    "state": "open",
+    "merged": false,
+    "author": "ana",
+    "reviewers": [],
+    "created_at": "2026-05-11T12:00:00.123456+00:00",
+    "updated_at": "2026-05-21T12:00:00.123456+00:00",
+    "closed_at": null,
+    "merged_at": null,
+    "first_review_at": null,
+    "changed_files": 0,
+    "additions": 10,
+    "deletions": 0,
+    "review_decision": null
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "repository_id": "00000000-0000-0000-0000-000000000000",
+    "github_pr_id": 2,
+    "number": 2,
+    "title": "PR 2",
+    "body": null,
+    "state": "open",
+    "merged": false,
+    "author": null,
+    "reviewers": [],
+    "created_at": "2026-07-07T12:00:00.123456+00:00",
+    "updated_at": null,
+    "closed_at": null,
+    "merged_at": null,
+    "first_review_at": null,
+    "changed_files": 0,
+    "additions": 11,
+    "deletions": 0,
+    "review_decision": null
+   }
+  ],
+  "metrics": {
+   "total": 2,
+   "open_count": 2,
+   "merged_count": 0,
+   "avg_time_to_merge_seconds": null,
+   "median_time_to_merge_seconds": null,
+   "avg_time_to_first_review_seconds": null,
+   "merge_rate": null,
+   "size_distribution": {
+    "XS": 1,
+    "S": 1
+   },
+   "stale_prs": [
+    {
+     "number": 1,
+     "title": "PR 1",
+     "age_days": 60.0
+    }
+   ],
+   "by_author": {
+    "ana": 1
+   },
+   "by_reviewer": {}
+  }
+ },
+ {
+  "now": "2026-07-10T12:00:00.123456+00:00",
+  "pull_requests": [
+   {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "repository_id": "00000000-0000-0000-0000-000000000000",
+    "github_pr_id": 3,
+    "number": 3,
+    "title": "PR 3",
+    "body": null,
+    "state": "merged",
+    "merged": true,
+    "author": "ana",
+    "reviewers": [
+     "bia",
+     "caio"
+    ],
+    "created_at": "2026-07-01T12:00:00.123456+00:00",
+    "updated_at": null,
+    "closed_at": null,
+    "merged_at": "2026-07-02T12:00:00.123456+00:00",
+    "first_review_at": "2026-07-02T00:00:00.123456+00:00",
+    "changed_files": 0,
+    "additions": 90,
+    "deletions": 10,
+    "review_decision": null
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "repository_id": "00000000-0000-0000-0000-000000000000",
+    "github_pr_id": 4,
+    "number": 4,
+    "title": "PR 4",
+    "body": null,
+    "state": "merged",
+    "merged": true,
+    "author": "bia",
+    "reviewers": [
+     "bia"
+    ],
+    "created_at": "2026-07-03T12:00:00.123456+00:00",
+    "updated_at": null,
+    "closed_at": null,
+    "merged_at": "2026-07-08T11:59:59.873456+00:00",
+    "first_review_at": null,
+    "changed_files": 0,
+    "additions": 400,
+    "deletions": 101,
+    "review_decision": null
+   }
+  ],
+  "metrics": {
+   "total": 2,
+   "open_count": 0,
+   "merged_count": 2,
+   "avg_time_to_merge_seconds": 259199.875,
+   "median_time_to_merge_seconds": 259199.875,
+   "avg_time_to_first_review_seconds": 43200.0,
+   "merge_rate": 1.0,
+   "size_distribution": {
+    "S": 1,
+    "L": 1
+   },
+   "stale_prs": [],
+   "by_author": {
+    "ana": 1,
+    "bia": 1
+   },
+   "by_reviewer": {
+    "bia": 2,
+    "caio": 1
+   }
+  }
+ }
+]

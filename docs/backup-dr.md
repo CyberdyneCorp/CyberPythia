@@ -8,9 +8,7 @@ after data loss.
 | Component | Container | Volume | Criticality |
 |---|---|---|---|
 | **PostgreSQL** (+ pgvector) | `mnemosyne-postgres` | `postgres_data` | **Critical** — the primary datastore |
-| **MinIO** (object storage) | `mnemosyne-minio` | `minio_data` | Low — re-derivable by re-sync |
-| **Redis** (arq queue + locks) | `mnemosyne-redis` | `redis_data` | None — ephemeral; jobs re-enqueue |
-| **MCP OAuth registrations** | (API) | `mcp_oauth_data` | Low — DCR clients re-register |
+| **RustFS** (object storage) | `mnemosyne-rustfs` | `rustfs_data` | Low — re-derivable by re-sync |
 | **`TOKEN_ENCRYPTION_KEY`** | — | env / secret | **Critical** — see below |
 
 ### What is irreplaceable vs. re-derivable
@@ -23,10 +21,11 @@ Back up because it **cannot** be reconstructed from GitHub:
   `repository_readiness_snapshots`) — accrue one row/repo/day and are **not
   back-fillable**.
 - **Audit log**, **API keys** (hashed), **sync-run history**.
+- **OAuth sign-ins of MCP clients** — losing them only means that clients connect again.
 
 Re-derivable from GitHub by a re-sync (so a lossy restore is survivable, just
 expensive): repositories, documents, OpenSpec changes, issues, PRs, file trees,
-source chunks, embeddings, MinIO raw-payload snapshots.
+source chunks, embeddings, raw-payload snapshots in object storage.
 
 ### `TOKEN_ENCRYPTION_KEY` — back it up separately
 
@@ -42,7 +41,7 @@ nothing else.
   since the only non-re-derivable daily data is the metrics/readiness snapshot
   and any memories written that day. Tighten to hourly if memories are heavily
   used.
-- **RTO** (time to restore): minutes — restore a dump, restart the API (it
+- **RTO** (time to restore): minutes — restore a dump, start the server (it
   migrates on boot), trigger a sync to refresh derived data.
 
 ## Backing up
@@ -50,7 +49,7 @@ nothing else.
 ### Recommended: Coolify scheduled backups (Postgres)
 
 Coolify backs up a managed Postgres on a schedule to an S3-compatible target.
-On the `cyberdyne` server, open the `mnemosyne-postgres` resource → **Backups** →
+On the `cyberdyne` server, open the `postgres` service → **Backups** →
 add a scheduled backup (daily), destination an S3 bucket, retention ≥ 14 days.
 This is the primary, automated mechanism. Verify the first backup lands in S3.
 
@@ -68,40 +67,38 @@ Defaults: container `mnemosyne-postgres`, db/user `mnemosyne`, `./backups`,
 resulting `.dump` off-box (the same S3 bucket, or elsewhere) — a backup on the
 same host does not survive host loss.
 
-### MinIO (optional)
+### Object storage (optional)
 
-Snapshots are re-derivable, so backing up MinIO is optional. To keep it, mirror
-the bucket to another target:
-
-```bash
-mc mirror mnemosyne/mnemosyne-artifacts s3/your-backup-bucket/minio
-```
-
-Redis and the OAuth volume need no backup (ephemeral / re-derivable).
+The files are re-derivable and no code reads them back, so a backup is optional. Any S3 client can
+copy the bucket `mnemosyne-artifacts`.
 
 ## Restoring
 
 ### Postgres
 
+Stop the server first; the script refuses to run while the database is in use:
+
 ```bash
+docker stop <mnemosyne container>
 scripts/restore.sh /var/backups/mnemosyne/mnemosyne-mnemosyne-<stamp>.dump
 ```
 
-It `pg_restore --clean --if-exists` into the DB. Then:
+It restores into a new database, which replaces the current one only when everything succeeded. The
+current one is kept under another name; the script prints how to delete it. Then:
 
 1. Ensure `TOKEN_ENCRYPTION_KEY` matches the value in force when the dump was
    taken (from your secrets manager). If it differs, reconnect GitHub afterward.
-2. **Restart the API** — it runs `alembic upgrade head` on boot, bringing an
-   older dump's schema to head.
+2. **Start the server** — it brings an older dump to the current schema. It accepts dumps of the
+   Python release at revision `0010`.
 3. Trigger a sync (**Sync now** per org, or wait for the nightly run) to refresh
-   re-derivable data (docs/issues/PRs/chunks/embeddings) and the MinIO snapshots.
+   re-derivable data (docs/issues/PRs/chunks/embeddings) and the object storage.
 
 ### Full-stack rebuild (host / region loss)
 
 1. Redeploy the compose stack on a fresh host via Coolify.
 2. Set env from your secrets manager — especially `TOKEN_ENCRYPTION_KEY`,
-   `DATABASE_URL`, CyberdyneAuth client secrets, `MINIO_*`.
-3. Restore the latest Postgres dump (above). The API migrates on boot.
+   `POSTGRES_PASSWORD`, CyberdyneAuth client secrets, `MINIO_ROOT_PASSWORD`.
+3. Restore the latest Postgres dump (above). The server migrates on boot.
 4. Trigger a full sync to rebuild derived data + snapshots.
 
 ## Verify restores (do this, don't assume)

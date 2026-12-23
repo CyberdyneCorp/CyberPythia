@@ -1,0 +1,634 @@
+[
+ {
+  "path": "README.md",
+  "is_documentation": true,
+  "document_type": "README",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "readme",
+  "is_documentation": false,
+  "document_type": "README",
+  "importance": null,
+  "language": null,
+  "extension": null
+ },
+ {
+  "path": "sub/Readme.markdown",
+  "is_documentation": true,
+  "document_type": "README",
+  "importance": null,
+  "language": null,
+  "extension": "markdown"
+ },
+ {
+  "path": "docs/a.md",
+  "is_documentation": true,
+  "document_type": "DOCS",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "docs/a.txt",
+  "is_documentation": false,
+  "document_type": "DOCS",
+  "importance": null,
+  "language": null,
+  "extension": "txt"
+ },
+ {
+  "path": "doc/B.MDX",
+  "is_documentation": true,
+  "document_type": "DOCS",
+  "importance": null,
+  "language": null,
+  "extension": "mdx"
+ },
+ {
+  "path": "documentation/x/y.md",
+  "is_documentation": true,
+  "document_type": "DOCS",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "openspec/changes/add-x/proposal.md",
+  "is_documentation": true,
+  "document_type": "OPENSPEC",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "specs/a.md",
+  "is_documentation": true,
+  "document_type": "OPENSPEC",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "changes/b.md",
+  "is_documentation": true,
+  "document_type": "OPENSPEC",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "CONTRIBUTING.md",
+  "is_documentation": true,
+  "document_type": "CONTRIBUTING",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "architecture.md",
+  "is_documentation": true,
+  "document_type": "ARCHITECTURE",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "SECURITY.md",
+  "is_documentation": true,
+  "document_type": "SECURITY",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "sub/SECURITY.md",
+  "is_documentation": false,
+  "document_type": "SECURITY",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "CHANGELOG.md",
+  "is_documentation": true,
+  "document_type": "CHANGELOG",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "ROADMAP.md",
+  "is_documentation": true,
+  "document_type": "ROADMAP",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "notes.md",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "a/notes.md",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "guia/ação.md",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": ".md",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "Markdown",
+  "extension": "md"
+ },
+ {
+  "path": "",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": null
+ },
+ {
+  "path": "package.json",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "dependency_manifest",
+  "language": "JSON",
+  "extension": "json"
+ },
+ {
+  "path": "web/package.json",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "dependency_manifest",
+  "language": "JSON",
+  "extension": "json"
+ },
+ {
+  "path": "requirements.txt",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "dependency_manifest",
+  "language": null,
+  "extension": "txt"
+ },
+ {
+  "path": "requirements-dev.txt",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "dependency_manifest",
+  "language": null,
+  "extension": "txt"
+ },
+ {
+  "path": "Cargo.toml",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "dependency_manifest",
+  "language": "TOML",
+  "extension": "toml"
+ },
+ {
+  "path": "cargo.toml",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "TOML",
+  "extension": "toml"
+ },
+ {
+  "path": "go.mod",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "dependency_manifest",
+  "language": null,
+  "extension": "mod"
+ },
+ {
+  "path": "Dockerfile",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "container",
+  "language": null,
+  "extension": null
+ },
+ {
+  "path": "Dockerfile.dev",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "container",
+  "language": null,
+  "extension": "dev"
+ },
+ {
+  "path": "x/docker-compose.prod.yml",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "container",
+  "language": "YAML",
+  "extension": "yml"
+ },
+ {
+  "path": "compose.coolify.yaml",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "container",
+  "language": "YAML",
+  "extension": "yaml"
+ },
+ {
+  "path": "compose.yml",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "YAML",
+  "extension": "yml"
+ },
+ {
+  "path": ".github/workflows/ci.yml",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "ci_workflow",
+  "language": "YAML",
+  "extension": "yml"
+ },
+ {
+  "path": ".github/workflows/sub/ci.yaml",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "ci_workflow",
+  "language": "YAML",
+  "extension": "yaml"
+ },
+ {
+  "path": ".github/dependabot.yml",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "YAML",
+  "extension": "yml"
+ },
+ {
+  "path": ".github/workflows/codeql.yml",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "ci_workflow",
+  "language": "YAML",
+  "extension": "yml"
+ },
+ {
+  "path": "main.tf",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "infrastructure",
+  "language": null,
+  "extension": "tf"
+ },
+ {
+  "path": "a/b.tfvars",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "infrastructure",
+  "language": null,
+  "extension": "tfvars"
+ },
+ {
+  "path": "openapi.yaml",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "api_spec",
+  "language": "YAML",
+  "extension": "yaml"
+ },
+ {
+  "path": "alembic.ini",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "database",
+  "language": null,
+  "extension": "ini"
+ },
+ {
+  "path": "justfile",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "task_runner",
+  "language": null,
+  "extension": null
+ },
+ {
+  "path": "Makefile",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "task_runner",
+  "language": null,
+  "extension": null
+ },
+ {
+  "path": "k8s/app.yaml",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "kubernetes",
+  "language": "YAML",
+  "extension": "yaml"
+ },
+ {
+  "path": "K8S/app.yml",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": "kubernetes",
+  "language": "YAML",
+  "extension": "yml"
+ },
+ {
+  "path": "k8s/app.YAML",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "YAML",
+  "extension": "yaml"
+ },
+ {
+  "path": "manifests/x.json",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "JSON",
+  "extension": "json"
+ },
+ {
+  "path": "src/main.cpp",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "C++",
+  "extension": "cpp"
+ },
+ {
+  "path": "src/App.tsx",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "TypeScript",
+  "extension": "tsx"
+ },
+ {
+  "path": "a.b/noext",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": null
+ },
+ {
+  "path": "x.PY",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "Python",
+  "extension": "py"
+ },
+ {
+  "path": "x.unknown",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": "unknown"
+ },
+ {
+  "path": ".env",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": "env"
+ },
+ {
+  "path": ".env.local",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": "local"
+ },
+ {
+  "path": "config/.env",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": "env"
+ },
+ {
+  "path": "certs/server.pem",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": "pem"
+ },
+ {
+  "path": "id.key",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": "key"
+ },
+ {
+  "path": "secrets/a.txt",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": "txt"
+ },
+ {
+  "path": "a/secrets/b.txt",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": "txt"
+ },
+ {
+  "path": "secrets",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": null
+ },
+ {
+  "path": "node_modules/x/index.js",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "JavaScript",
+  "extension": "js"
+ },
+ {
+  "path": "dist/a",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": null
+ },
+ {
+  "path": "x/__pycache__/y.pyc",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": "pyc"
+ },
+ {
+  "path": "generated/deep/a.py",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "Python",
+  "extension": "py"
+ },
+ {
+  "path": "vendor/lib/a.c",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "C",
+  "extension": "c"
+ },
+ {
+  "path": "/vendor/lib/a.c",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "C",
+  "extension": "c"
+ },
+ {
+  "path": "data/x/file.csv",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": "csv"
+ },
+ {
+  "path": "logs/a.log",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": "log"
+ },
+ {
+  "path": "tests/a.py",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "Python",
+  "extension": "py"
+ },
+ {
+  "path": "src/test_a.py",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "Python",
+  "extension": "py"
+ },
+ {
+  "path": "src/a_test.go",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "Go",
+  "extension": "go"
+ },
+ {
+  "path": "src/a.spec.ts",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "TypeScript",
+  "extension": "ts"
+ },
+ {
+  "path": "src/__tests__/a.js",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "JavaScript",
+  "extension": "js"
+ },
+ {
+  "path": "contest/a.py",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "Python",
+  "extension": "py"
+ },
+ {
+  "path": "LICENSE",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": null
+ },
+ {
+  "path": "sub/LICENSE.txt",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": "txt"
+ },
+ {
+  "path": ".gitlab-ci.yml",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": "YAML",
+  "extension": "yml"
+ },
+ {
+  "path": "Jenkinsfile",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": null
+ },
+ {
+  "path": "a[1].txt",
+  "is_documentation": false,
+  "document_type": "GENERIC_MARKDOWN",
+  "importance": null,
+  "language": null,
+  "extension": "txt"
+ }
+]

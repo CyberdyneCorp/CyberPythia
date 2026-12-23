@@ -1,0 +1,61 @@
+[
+ {
+  "key": "8Fbp2VYZbYSbi77Yv6y0kJ0hE-pO_TB0aq1V1jXcCAU=",
+  "state_secret": "7c20d0fe0c1a5e5fdd88b2c32a8b2a05345ff2cff6c861b232ad256a6a8e6751",
+  "empty_state_secret": "ca7cc14ba13ad9035219751d15e3f49937a8d9a9818c49a76a3fc5e30d1b27ab",
+  "expires_at": "2100-01-01T00:00:00+00:00",
+  "states": [
+   {
+    "organization": "acme",
+    "subject": "u-1",
+    "token": "eyJleHAiOjQxMDI0NDQ4MDAsIm9yZyI6ImFjbWUiLCJzdWIiOiJ1LTEifQ.Y5ndghRJffjttgu4-Q_CmLRz_4ZmAZks-yCjgvmGFrI"
+   },
+   {
+    "organization": "ação",
+    "subject": "ü\"\\\n",
+    "token": "eyJleHAiOjQxMDI0NDQ4MDAsIm9yZyI6ImFcdTAwZTdcdTAwZTNvIiwic3ViIjoiXHUwMGZjXCJcXFxuXHUwMDdmIn0.68FTl7L_-GpVUkB5qQJp2LpXCNIop5Pl92c6KhrpBGc"
+   },
+   {
+    "organization": "",
+    "subject": "😀",
+    "token": "eyJleHAiOjQxMDI0NDQ4MDAsIm9yZyI6IiIsInN1YiI6Ilx1ZDgzZFx1ZGUwMCJ9.72i5bhs6yTO0iE7wH7fvVH82P0X857EObHkyjACIQzM"
+   }
+  ],
+  "encrypted": [
+   {
+    "plaintext": "",
+    "ciphertext": "gAAAAABrK7gQBHLnWdmSjWN769MHDTfgvBLLAkwW0hcs2sz0kc36b8IrU8PkowtOs35ZcMF6_Tt1IygLQnNLqQlffcQT1aKZZw=="
+   },
+   {
+    "plaintext": "example-token",
+    "ciphertext": "gAAAAABrK7gQGxRDqPZw-_1tQmozCHx6lKk4aSHcB9ibBiROTuKW-f6BGNsiYonktJh_tg7qNj_DWTdQ0k7pLdW707e9usLopg=="
+   },
+   {
+    "plaintext": "multi\nline é",
+    "ciphertext": "gAAAAABrK7gQxutP-YQkH14tNuX2Myb59bFusUVKpRhO-fbVh2umLgBN-9xCGAHzrJ-mBFl5V2FulKXjQJ-f7Ld6dH_IDzC5sg=="
+   }
+  ],
+  "api_keys": [
+   {
+    "key": "mnem_abcabcabcabcabcabcabcabcabcabcabcabcabcabc",
+    "hash": "bc3bd7660782b558749af8cfa2cc1d410a5ecbbd38d40ec47be30b4ee78726b2",
+    "prefix": "mnem_abcabcab"
+   },
+   {
+    "key": "mnem_x",
+    "hash": "536a2d07ca1f15d23f18abf743ad2470dcba5d244b6283c6e4dcf1ec1b56179b",
+    "prefix": "mnem_x"
+   },
+   {
+    "key": "é",
+    "hash": "4a99557e4033c3539de2eb65472017cad5f9557f7a0625a09f1c3f6e2ba69c4c",
+    "prefix": "é"
+   }
+  ],
+  "webhook": {
+   "secret": "sécret",
+   "body": "{\"a\":1}",
+   "signature": "sha256=29f1925d7da38106974f28a1db2870fd3e8ba25be4cf81f73667ccadaeba2628"
+  }
+ }
+]

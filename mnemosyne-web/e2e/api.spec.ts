@@ -2,20 +2,17 @@ import { expect, test } from '@playwright/test';
 import { API_URL, apiToken } from './helpers';
 
 test.describe('deployed REST API', () => {
-  test('health is ok and reports all dependencies', async ({ request }) => {
+  test('health is ok and reveals nothing else', async ({ request }) => {
     const response = await request.get(`${API_URL}/api/v1/health`);
     expect(response.status()).toBe(200);
-    const body = await response.json();
-    expect(body.status).toBe('ok');
-    expect(body.checks).toEqual({ database: 'ok', redis: 'ok', object_storage: 'ok' });
+    expect(await response.json()).toEqual({ status: 'ok' });
   });
 
-  test('openapi.json and /docs are served', async ({ request }) => {
+  test('openapi.json is served', async ({ request }) => {
     const spec = await request.get(`${API_URL}/openapi.json`);
     expect(spec.status()).toBe(200);
     const paths = Object.keys((await spec.json()).paths);
     expect(paths).toContain('/api/v1/repos');
-    expect((await request.get(`${API_URL}/docs`)).status()).toBe(200);
   });
 
   test('rejects anonymous and invalid tokens with the error model', async ({ request }) => {

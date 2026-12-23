@@ -13,7 +13,7 @@ import jwt
 import uvicorn
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, Request, Response
 
 KID = "bdd-key"
 
@@ -84,6 +84,24 @@ class MockServices:
                     }
                 ]
             }
+
+        @app.post("/api/v1/auth/oauth2/token")
+        def service_token() -> dict:
+            return {"access_token": "service-token", "token_type": "Bearer", "expires_in": 900}
+
+        @app.post("/api/v1/auth/introspect")
+        async def introspect(request: Request) -> dict:
+            form = await request.form()
+            try:
+                claims = jwt.decode(
+                    str(form["token"]),
+                    self._key.public_key(),
+                    algorithms=["RS256"],
+                    options={"verify_aud": False},
+                )
+            except jwt.InvalidTokenError:
+                return {"active": False}
+            return {"active": True, **claims}
 
         gh = self.fixture  # mutable: scenarios adjust it
 

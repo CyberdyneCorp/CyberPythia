@@ -1,0 +1,129 @@
+[
+ {
+  "caller": {},
+  "can_access": false,
+  "can_administer": false,
+  "organizations": null
+ },
+ {
+  "caller": {
+   "is_admin": true
+  },
+  "can_access": true,
+  "can_administer": true,
+  "organizations": null
+ },
+ {
+  "caller": {
+   "entitlements": [
+    "mnemosyne"
+   ]
+  },
+  "can_access": true,
+  "can_administer": false,
+  "organizations": null
+ },
+ {
+  "caller": {
+   "entitlements": [
+    "mnemosyne:Acme"
+   ]
+  },
+  "can_access": true,
+  "can_administer": false,
+  "organizations": [
+   "acme"
+  ]
+ },
+ {
+  "caller": {
+   "entitlements": [
+    "mnemosyne:Acme",
+    "mnemosyne:b:c"
+   ]
+  },
+  "can_access": true,
+  "can_administer": false,
+  "organizations": [
+   "acme",
+   "b:c"
+  ]
+ },
+ {
+  "caller": {
+   "entitlements": [
+    "mnemosynex"
+   ]
+  },
+  "can_access": false,
+  "can_administer": false,
+  "organizations": null
+ },
+ {
+  "caller": {
+   "scopes": [
+    "mnemosyne"
+   ]
+  },
+  "can_access": true,
+  "can_administer": false,
+  "organizations": null
+ },
+ {
+  "caller": {
+   "scopes": [
+    "mnemosyne:admin"
+   ]
+  },
+  "can_access": false,
+  "can_administer": true,
+  "organizations": null
+ },
+ {
+  "caller": {
+   "audiences": [
+    "mnemosyne"
+   ]
+  },
+  "can_access": true,
+  "can_administer": false,
+  "organizations": null
+ },
+ {
+  "caller": {
+   "entitlements": [
+    "mnemosyne"
+   ],
+   "authorized_org_logins": []
+  },
+  "can_access": true,
+  "can_administer": false,
+  "organizations": []
+ },
+ {
+  "caller": {
+   "entitlements": [
+    "mnemosyne"
+   ],
+   "authorized_org_logins": [
+    "acme"
+   ]
+  },
+  "can_access": true,
+  "can_administer": false,
+  "organizations": [
+   "acme"
+  ]
+ },
+ {
+  "caller": {
+   "is_admin": true,
+   "authorized_org_logins": [
+    "acme"
+   ]
+  },
+  "can_access": true,
+  "can_administer": true,
+  "organizations": null
+ }
+]

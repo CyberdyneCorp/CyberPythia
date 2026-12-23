@@ -1,0 +1,2077 @@
+[
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Answer a question about a repository using only indexed context, with citations.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "question": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name",
+    "question"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_answer_from_repo_context",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Build a task-specific context pack: relevant docs, OpenSpec changes, issues,\nPRs, files, risks, and suggested next steps for an agent about to work on the task.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "task": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name",
+    "task"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_build_context_pack",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Compare repositories by health grade and key delivery metrics, side by side.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_names": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "full_names"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_compare_repositories",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Summarize the tree, languages, important files, and (code modes) key symbols.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_explain_repository_structure",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Fuzzy-find indexed repositories by name/description/language.\n\nUse this to resolve a vague reference (e.g. \"the auth repo\") into the exact\n`owner/name` other tools expect, when you don't already know it.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "limit": {
+     "default": 10,
+     "type": "integer"
+    },
+    "query": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_find_repositories",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Open issues with no activity beyond the threshold, oldest first.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "threshold_days": {
+     "default": 30,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_find_stale_issues",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "anyOf": [
+      {
+       "items": {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ]
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Open issues with no activity beyond the threshold, across all indexed repos\n(or one `organization`), oldest first \u2014 portfolio-wide triage in one call.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "limit": {
+     "default": 50,
+     "type": "integer"
+    },
+    "organization": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "threshold_days": {
+     "default": 30,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "name": "mnemosyne_find_stale_issues_across_repos",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Open pull requests with no activity beyond the threshold, oldest first.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "threshold_days": {
+     "default": 30,
+     "type": "integer"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_find_stale_prs",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "anyOf": [
+      {
+       "items": {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ]
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Open pull requests with no activity beyond the threshold, across all indexed\nrepos (or one `organization`), oldest first.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "limit": {
+     "default": 50,
+     "type": "integer"
+    },
+    "organization": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "threshold_days": {
+     "default": 30,
+     "type": "integer"
+    }
+   },
+   "type": "object"
+  },
+  "name": "mnemosyne_find_stale_prs_across_repos",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Delete a memory by id. Returns {deleted: bool}.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "memory_id": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "memory_id"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_forget",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Generate a Markdown document of the project's features/capabilities, grounded\nin indexed docs/OpenSpec/code (with citations). For \"write up everything this\nproject does\".",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_generate_feature_document",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Newcomer brief: health, docs/OpenSpec presence, and top findings for a repository.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_generate_onboarding_summary",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Projected backlog-clear date from the trailing close rate (or why there is none).",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_backlog_forecast",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Backlog analytics: open/stale issues, open-to-closed ratio, oldest open age.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_backlog_metrics",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Delivery analytics: merge rate, median merge/resolution time, PR size distribution.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_delivery_metrics",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Portfolio delivery scorecard: predictability, throughput direction, backlog, risk.\n\nPass `organization` (owner login) to scope to one org; omit for all repos.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "organization": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   },
+   "type": "object"
+  },
+  "name": "mnemosyne_get_delivery_scorecard",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "List captured documentation files (path, type, title) for a repository.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_docs_index",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "anyOf": [
+      {
+       "items": {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ]
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Get the captured content of a source file by path.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "path": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name",
+    "path"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_file_content",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Flow: cycle/lead-time percentiles (p50/p85/p95), WIP, aging, untriaged backlog.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_flow_metrics",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Get one issue by number, including body.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "number": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "full_name",
+    "number"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_issue",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Issue metrics: avg/median resolution time, staleness, breakdowns.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_issue_resolution_metrics",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Maintenance-risk level (low/medium/high) with the reasons that raised it.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_maintenance_risk",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Per-milestone percent complete and projected completion vs. due date.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_milestone_progress",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Get the repository's OpenSpec changes (proposal/design/tasks, status).",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_openspec_context",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "What an organization can do right now: the union of capabilities across its\nindexed repositories, total open bugs, and a per-project capability brief.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "organization": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "organization"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_organization_capabilities",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "One-call attention digest for an organization: readiness regressions, oldest\nstale issues/PRs, at-risk milestone count, and a human-readable summary line.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "organization": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "organization"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_organization_digest",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "One-call health + delivery rollup for an organization.\n\nAggregates the org's repositories: count, scored count, average/median health,\ngrade distribution, at-risk milestone total, throughput directions, and the\nmost-active / abandoned / bug-heavy lists \u2014 so an agent can answer \"how is this\norg doing overall?\" without looping every repository.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "organization": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "organization"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_organization_intelligence",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Readiness distribution (MVP/READY/DONE counts) for an organization plus each\nrepository's gate and what it's missing to reach READY.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "organization": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "organization"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_organization_readiness",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Repositories in an organization with open critical/high Dependabot alerts,\nmost-critical first, plus org totals. Captured during sync (best-effort \u2014 needs a\ncredential with security-alerts read; repos without the signal are omitted).",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "organization": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "organization"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_organization_vulnerabilities",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Cross-repo overview: health leaderboard, most-active, abandoned, bug-heavy repos.\n\nPass `organization` (owner login) to scope the overview to one org; omit for\nall indexed repositories.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "organization": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   },
+   "type": "object"
+  },
+  "name": "mnemosyne_get_portfolio_overview",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "PR metrics: merge time, time-to-first-review, merge rate, size distribution.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_pr_review_metrics",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Get one pull request by number, including body.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "number": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "full_name",
+    "number"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_pull_request",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Quality: bug ratio, reopened-issue rate, and time-to-first-response percentiles.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_quality_signals",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "A repository's readiness-gate trend over time (dated MVP/READY/DONE points),\nrecorded daily. Empty until the daily job has run at least once.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_readiness_history",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Repositories in an organization whose latest readiness gate dropped below the\nprevious recorded gate (e.g. READY->MVP), with from/to gate and the date.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "organization": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "organization"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_readiness_regressions",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Get the repository README content.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_readme",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Recent cross-repo activity: most recently synced repositories plus the latest\nupdated issues and pull requests (all indexed repos, or one `organization`).",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "limit": {
+     "default": 15,
+     "type": "integer"
+    },
+    "organization": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   },
+   "type": "object"
+  },
+  "name": "mnemosyne_get_recent_activity",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Find files related to a given file via import/reference heuristics.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "path": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name",
+    "path"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_related_files",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "What a project does, in one call: capabilities (OpenSpec spec areas),\ndocumentation topics, open/closed issue counts, **bug count**, and PR counts.\n\nAnswers PM/PO questions like \"which capabilities does this project have?\" and\n\"how many bugs does it have?\" without several tool calls.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_repository_capabilities",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Health score (0-100), grade, component breakdown, and findings for a repository.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_repository_health",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Raw computed metrics snapshot for a repository (issue/PR/doc counts, cycle\ntimes, label breakdowns) \u2014 the unscored inputs behind the health/delivery tools.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_repository_metrics",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Classify a repository as MVP / READY / DONE from observable signals (CI, tests,\nOpenSpec/ADRs, issues/PRs, docs, dependency hygiene, security scanning), with a\nper-check met/missing/unknown breakdown. 'unknown' means the signal needs a\ncode-indexing mode (file tree) to detect.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_repository_readiness",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Get the indexed summary of a repository: metadata, docs presence, headline metrics.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_repository_summary",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Get the captured file tree (mode code_metadata only).",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_repository_tree",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Review bottlenecks: slow/absent-review PRs and reviewer-load concentration.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_review_bottlenecks",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Look up source chunks defining a symbol by name.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "symbol_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name",
+    "symbol_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_symbol_context",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "anyOf": [
+      {
+       "items": {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ]
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Team load per assignee, reviewer load, and bus-factor risk (no per-person ranking).",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_team_load",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Throughput and net-flow over the metrics time-series (needs accrued history).",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_throughput_trend",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Work-mix: feature / bug / tech-debt / docs distribution and the bug ratio.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_get_work_mix",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "List synced issues, optionally filtered by state (open|closed) or label.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "label": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "state": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_list_issues",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "anyOf": [
+      {
+       "items": {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ]
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "List every repository discovered in an organization (readable by the credential).",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "organization": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "organization"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_list_organization_repositories",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "List the organizations Mnemosyne has discovered, with repository counts.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {},
+   "type": "object"
+  },
+  "name": "mnemosyne_list_organizations",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "List synced pull requests, optionally filtered by state or author.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "author": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "full_name": {
+     "type": "string"
+    },
+    "state": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   },
+   "required": [
+    "full_name"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_list_pull_requests",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "anyOf": [
+      {
+       "items": {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ]
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "List repositories indexed by Mnemosyne with sync freshness.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {},
+   "type": "object"
+  },
+  "name": "mnemosyne_list_repositories",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Indexed repositories in an organization with no OpenSpec detected (adoption targets).",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "organization": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "organization"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_list_repositories_missing_openspec",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Indexed repositories in an organization that have OpenSpec (per the latest sync).",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "organization": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "organization"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_list_repositories_with_openspec",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "items": {
+      "additionalProperties": true,
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Recall memories for a repository (full_name) or organization, newest first,\noptionally filtered by a text query and/or kind.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "kind": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "limit": {
+     "default": 50,
+     "type": "integer"
+    },
+    "organization": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "query": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   },
+   "type": "object"
+  },
+  "name": "mnemosyne_recall",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Persist a durable memory (learning/decision/gotcha/convention/todo) scoped to a\nrepository (full_name) or an organization, recalled later by any agent. Writes only\nto Mnemosyne, never to GitHub. Provide exactly one of full_name or organization.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "content": {
+     "type": "string"
+    },
+    "full_name": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "kind": {
+     "default": "note",
+     "type": "string"
+    },
+    "organization": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    }
+   },
+   "required": [
+    "content"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_remember",
+  "outputSchema": {
+   "additionalProperties": true,
+   "type": "object"
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Search across many repositories at once (not one repo). kind: docs | code | issues.\n\ndocs/code are semantic; issues are keyword-ranked. Scope to one `organization`\nor omit for all indexed repos. Each result carries its repository `full_name`.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "kind": {
+     "default": "docs",
+     "type": "string"
+    },
+    "limit": {
+     "default": 8,
+     "type": "integer"
+    },
+    "organization": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "query": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_search_all",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "anyOf": [
+      {
+       "items": {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ]
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Semantic search over a repository's source code (mode code_context/full_context).",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "limit": {
+     "default": 8,
+     "type": "integer"
+    },
+    "query": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name",
+    "query"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_search_code",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "anyOf": [
+      {
+       "items": {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ]
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Semantic search over a repository's documentation.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "limit": {
+     "default": 8,
+     "type": "integer"
+    },
+    "query": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name",
+    "query"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_search_docs",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "anyOf": [
+      {
+       "items": {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ]
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ },
+ {
+  "_meta": {
+   "fastmcp": {
+    "tags": []
+   }
+  },
+  "description": "Keyword-search issues by title/body/labels, ranked by relevance.",
+  "inputSchema": {
+   "additionalProperties": false,
+   "properties": {
+    "full_name": {
+     "type": "string"
+    },
+    "limit": {
+     "default": 10,
+     "type": "integer"
+    },
+    "query": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "full_name",
+    "query"
+   ],
+   "type": "object"
+  },
+  "name": "mnemosyne_search_issues",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "anyOf": [
+      {
+       "items": {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       "type": "array"
+      },
+      {
+       "additionalProperties": true,
+       "type": "object"
+      }
+     ]
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "type": "object",
+   "x-fastmcp-wrap-result": true
+  }
+ }
+]

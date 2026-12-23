@@ -1,0 +1,5602 @@
+{
+ "components": {
+  "schemas": {
+   "ApiKeyCreateRequest": {
+    "properties": {
+     "allowed_organizations": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Allowed Organizations"
+     },
+     "expires_in_days": {
+      "anyOf": [
+       {
+        "maximum": 3650.0,
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expires In Days"
+     },
+     "label": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Label",
+      "type": "string"
+     }
+    },
+    "required": [
+     "label"
+    ],
+    "title": "ApiKeyCreateRequest",
+    "type": "object"
+   },
+   "ApiKeyCreatedResponse": {
+    "description": "Creation response \u2014 carries the plaintext key exactly once.",
+    "properties": {
+     "allowed_organizations": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Allowed Organizations"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "created_by": {
+      "title": "Created By",
+      "type": "string"
+     },
+     "expires_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expires At"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "key": {
+      "title": "Key",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "prefix": {
+      "title": "Prefix",
+      "type": "string"
+     },
+     "revoked": {
+      "title": "Revoked",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "label",
+     "prefix",
+     "created_by",
+     "created_at",
+     "expires_at",
+     "revoked",
+     "key"
+    ],
+    "title": "ApiKeyCreatedResponse",
+    "type": "object"
+   },
+   "ApiKeyResponse": {
+    "description": "Key metadata \u2014 never includes the plaintext secret or its hash.",
+    "properties": {
+     "allowed_organizations": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Allowed Organizations"
+     },
+     "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+     },
+     "created_by": {
+      "title": "Created By",
+      "type": "string"
+     },
+     "expires_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expires At"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "label": {
+      "title": "Label",
+      "type": "string"
+     },
+     "prefix": {
+      "title": "Prefix",
+      "type": "string"
+     },
+     "revoked": {
+      "title": "Revoked",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "id",
+     "label",
+     "prefix",
+     "created_by",
+     "created_at",
+     "expires_at",
+     "revoked"
+    ],
+    "title": "ApiKeyResponse",
+    "type": "object"
+   },
+   "AppConnectRequest": {
+    "properties": {
+     "app_id": {
+      "minLength": 1,
+      "title": "App Id",
+      "type": "string"
+     },
+     "installation_id": {
+      "minLength": 1,
+      "title": "Installation Id",
+      "type": "string"
+     },
+     "private_key": {
+      "description": "App private key PEM",
+      "minLength": 40,
+      "title": "Private Key",
+      "type": "string"
+     },
+     "webhook_secret": {
+      "minLength": 1,
+      "title": "Webhook Secret",
+      "type": "string"
+     }
+    },
+    "required": [
+     "app_id",
+     "installation_id",
+     "private_key",
+     "webhook_secret"
+    ],
+    "title": "AppConnectRequest",
+    "type": "object"
+   },
+   "AskRequest": {
+    "properties": {
+     "question": {
+      "maxLength": 2000,
+      "minLength": 3,
+      "title": "Question",
+      "type": "string"
+     }
+    },
+    "required": [
+     "question"
+    ],
+    "title": "AskRequest",
+    "type": "object"
+   },
+   "AskResponse": {
+    "properties": {
+     "answer": {
+      "title": "Answer",
+      "type": "string"
+     },
+     "grounded": {
+      "title": "Grounded",
+      "type": "boolean"
+     },
+     "sources": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Sources",
+      "type": "array"
+     }
+    },
+    "required": [
+     "answer",
+     "sources",
+     "grounded"
+    ],
+    "title": "AskResponse",
+    "type": "object"
+   },
+   "CodeChunkMatchResponse": {
+    "properties": {
+     "chunk_type": {
+      "title": "Chunk Type",
+      "type": "string"
+     },
+     "end_line": {
+      "title": "End Line",
+      "type": "integer"
+     },
+     "excerpt": {
+      "title": "Excerpt",
+      "type": "string"
+     },
+     "path": {
+      "title": "Path",
+      "type": "string"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     },
+     "start_line": {
+      "title": "Start Line",
+      "type": "integer"
+     },
+     "symbol_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Symbol Name"
+     }
+    },
+    "required": [
+     "path",
+     "symbol_name",
+     "chunk_type",
+     "start_line",
+     "end_line",
+     "excerpt",
+     "score"
+    ],
+    "title": "CodeChunkMatchResponse",
+    "type": "object"
+   },
+   "CodeSearchRequest": {
+    "properties": {
+     "limit": {
+      "default": 8,
+      "maximum": 25.0,
+      "minimum": 1.0,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "query": {
+      "maxLength": 1000,
+      "minLength": 2,
+      "title": "Query",
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "title": "CodeSearchRequest",
+    "type": "object"
+   },
+   "CompareRequest": {
+    "properties": {
+     "repository_ids": {
+      "items": {
+       "format": "uuid",
+       "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Repository Ids",
+      "type": "array"
+     }
+    },
+    "required": [
+     "repository_ids"
+    ],
+    "title": "CompareRequest",
+    "type": "object"
+   },
+   "ConnectRequest": {
+    "properties": {
+     "token": {
+      "description": "Fine-grained GitHub PAT (read-only)",
+      "minLength": 8,
+      "title": "Token",
+      "type": "string"
+     }
+    },
+    "required": [
+     "token"
+    ],
+    "title": "ConnectRequest",
+    "type": "object"
+   },
+   "ConnectionDeleteResponse": {
+    "properties": {
+     "repository_count": {
+      "title": "Repository Count",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "repository_count"
+    ],
+    "title": "ConnectionDeleteResponse",
+    "type": "object"
+   },
+   "ConnectionResponse": {
+    "properties": {
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "installation_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Installation Id"
+     },
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "owner": {
+      "title": "Owner",
+      "type": "string"
+     },
+     "owner_type": {
+      "title": "Owner Type",
+      "type": "string"
+     },
+     "permissions": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Permissions",
+      "type": "array"
+     },
+     "repository_count": {
+      "default": 0,
+      "title": "Repository Count",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "token_hint": {
+      "title": "Token Hint",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "owner",
+     "owner_type",
+     "kind",
+     "token_hint",
+     "permissions",
+     "status"
+    ],
+    "title": "ConnectionResponse",
+    "type": "object"
+   },
+   "ConnectionTestResponse": {
+    "properties": {
+     "ok": {
+      "title": "Ok",
+      "type": "boolean"
+     },
+     "permissions": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Permissions"
+     },
+     "rate_limit": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "integer"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rate Limit"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "ok",
+     "status"
+    ],
+    "title": "ConnectionTestResponse",
+    "type": "object"
+   },
+   "ContextPackRequest": {
+    "properties": {
+     "query": {
+      "maxLength": 2000,
+      "minLength": 3,
+      "title": "Query",
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "title": "ContextPackRequest",
+    "type": "object"
+   },
+   "ContextPackResponse": {
+    "properties": {
+     "created_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Created At"
+     },
+     "excluded_categories": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Excluded Categories",
+      "type": "array"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "mode": {
+      "title": "Mode",
+      "type": "string"
+     },
+     "query": {
+      "title": "Query",
+      "type": "string"
+     },
+     "relevant_docs": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Relevant Docs",
+      "type": "array"
+     },
+     "relevant_files": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Relevant Files",
+      "type": "array"
+     },
+     "relevant_issues": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Relevant Issues",
+      "type": "array"
+     },
+     "relevant_openspec_changes": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Relevant Openspec Changes",
+      "type": "array"
+     },
+     "relevant_pull_requests": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Relevant Pull Requests",
+      "type": "array"
+     },
+     "repository_id": {
+      "format": "uuid",
+      "title": "Repository Id",
+      "type": "string"
+     },
+     "repository_summary": {
+      "title": "Repository Summary",
+      "type": "string"
+     },
+     "risks": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Risks",
+      "type": "array"
+     },
+     "source_chunks": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Source Chunks",
+      "type": "array"
+     },
+     "suggested_next_steps": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Suggested Next Steps",
+      "type": "array"
+     },
+     "sync_timestamp": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sync Timestamp"
+     }
+    },
+    "required": [
+     "id",
+     "repository_id",
+     "query",
+     "mode",
+     "repository_summary",
+     "relevant_docs",
+     "relevant_openspec_changes",
+     "relevant_issues",
+     "relevant_pull_requests",
+     "relevant_files",
+     "source_chunks",
+     "risks",
+     "suggested_next_steps",
+     "excluded_categories",
+     "sync_timestamp",
+     "created_at"
+    ],
+    "title": "ContextPackResponse",
+    "type": "object"
+   },
+   "FileContentResponse": {
+    "properties": {
+     "content": {
+      "title": "Content",
+      "type": "string"
+     },
+     "language": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Language"
+     },
+     "path": {
+      "title": "Path",
+      "type": "string"
+     },
+     "size_bytes": {
+      "title": "Size Bytes",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "path",
+     "language",
+     "size_bytes",
+     "content"
+    ],
+    "title": "FileContentResponse",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "MemoryCreateRequest": {
+    "properties": {
+     "content": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Content",
+      "type": "string"
+     },
+     "kind": {
+      "default": "note",
+      "maxLength": 32,
+      "title": "Kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "content"
+    ],
+    "title": "MemoryCreateRequest",
+    "type": "object"
+   },
+   "OrganizationResponse": {
+    "properties": {
+     "enabled_repos": {
+      "title": "Enabled Repos",
+      "type": "integer"
+     },
+     "login": {
+      "title": "Login",
+      "type": "string"
+     },
+     "sync_enabled": {
+      "title": "Sync Enabled",
+      "type": "boolean"
+     },
+     "total_repos": {
+      "title": "Total Repos",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "login",
+     "sync_enabled",
+     "total_repos",
+     "enabled_repos"
+    ],
+    "title": "OrganizationResponse",
+    "type": "object"
+   },
+   "OrganizationUpdateRequest": {
+    "properties": {
+     "sync_enabled": {
+      "title": "Sync Enabled",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "sync_enabled"
+    ],
+    "title": "OrganizationUpdateRequest",
+    "type": "object"
+   },
+   "Page_RepositoryResponse_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/RepositoryResponse"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "next_page": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Next Page"
+     },
+     "page": {
+      "title": "Page",
+      "type": "integer"
+     },
+     "page_size": {
+      "title": "Page Size",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "items",
+     "page",
+     "page_size",
+     "next_page"
+    ],
+    "title": "Page[RepositoryResponse]",
+    "type": "object"
+   },
+   "RepositoryResponse": {
+    "properties": {
+     "archived": {
+      "title": "Archived",
+      "type": "boolean"
+     },
+     "default_branch": {
+      "title": "Default Branch",
+      "type": "string"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "full_name": {
+      "title": "Full Name",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "indexing_mode": {
+      "title": "Indexing Mode",
+      "type": "string"
+     },
+     "last_synced_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Synced At"
+     },
+     "primary_language": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Primary Language"
+     },
+     "visibility": {
+      "title": "Visibility",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "full_name",
+     "description",
+     "visibility",
+     "default_branch",
+     "primary_language",
+     "archived",
+     "enabled",
+     "indexing_mode",
+     "last_synced_at"
+    ],
+    "title": "RepositoryResponse",
+    "type": "object"
+   },
+   "RepositorySelectionBulkRequest": {
+    "properties": {
+     "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "indexing_mode": {
+      "anyOf": [
+       {
+        "pattern": "^(docs_only|project_intelligence|code_metadata|code_context|full_context)$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Indexing Mode"
+     },
+     "organization": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Organization"
+     },
+     "repository_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "format": "uuid",
+         "type": "string"
+        },
+        "maxItems": 1000,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Repository Ids"
+     }
+    },
+    "required": [
+     "enabled"
+    ],
+    "title": "RepositorySelectionBulkRequest",
+    "type": "object"
+   },
+   "RepositorySelectionRequest": {
+    "properties": {
+     "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+     },
+     "indexing_mode": {
+      "anyOf": [
+       {
+        "pattern": "^(docs_only|project_intelligence|code_metadata|code_context|full_context)$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Indexing Mode"
+     }
+    },
+    "required": [
+     "enabled"
+    ],
+    "title": "RepositorySelectionRequest",
+    "type": "object"
+   },
+   "SearchMatchResponse": {
+    "properties": {
+     "doc_type": {
+      "title": "Doc Type",
+      "type": "string"
+     },
+     "excerpt": {
+      "title": "Excerpt",
+      "type": "string"
+     },
+     "path": {
+      "title": "Path",
+      "type": "string"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     },
+     "title": {
+      "title": "Title",
+      "type": "string"
+     }
+    },
+    "required": [
+     "path",
+     "title",
+     "doc_type",
+     "excerpt",
+     "score"
+    ],
+    "title": "SearchMatchResponse",
+    "type": "object"
+   },
+   "SearchRequest": {
+    "properties": {
+     "limit": {
+      "default": 8,
+      "maximum": 25.0,
+      "minimum": 1.0,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "query": {
+      "maxLength": 1000,
+      "minLength": 2,
+      "title": "Query",
+      "type": "string"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "title": "SearchRequest",
+    "type": "object"
+   },
+   "SyncJobResponse": {
+    "properties": {
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "mode": {
+      "title": "Mode",
+      "type": "string"
+     },
+     "repository_id": {
+      "format": "uuid",
+      "title": "Repository Id",
+      "type": "string"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/SyncStepResponse"
+      },
+      "title": "Steps",
+      "type": "array"
+     }
+    },
+    "required": [
+     "id",
+     "repository_id",
+     "mode",
+     "status",
+     "steps",
+     "started_at",
+     "finished_at"
+    ],
+    "title": "SyncJobResponse",
+    "type": "object"
+   },
+   "SyncJobSummaryResponse": {
+    "properties": {
+     "errors": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "mode": {
+      "title": "Mode",
+      "type": "string"
+     },
+     "repository_full_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Repository Full Name"
+     },
+     "repository_id": {
+      "format": "uuid",
+      "title": "Repository Id",
+      "type": "string"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "triggered_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Triggered By"
+     }
+    },
+    "required": [
+     "id",
+     "repository_id",
+     "repository_full_name",
+     "mode",
+     "status",
+     "triggered_by",
+     "started_at",
+     "finished_at",
+     "errors"
+    ],
+    "title": "SyncJobSummaryResponse",
+    "type": "object"
+   },
+   "SyncRunResponse": {
+    "properties": {
+     "discovered": {
+      "title": "Discovered",
+      "type": "integer"
+     },
+     "enqueued": {
+      "title": "Enqueued",
+      "type": "integer"
+     },
+     "failed": {
+      "title": "Failed",
+      "type": "integer"
+     },
+     "finished_at": {
+      "format": "date-time",
+      "title": "Finished At",
+      "type": "string"
+     },
+     "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+     },
+     "newly_enabled": {
+      "title": "Newly Enabled",
+      "type": "integer"
+     },
+     "skipped": {
+      "title": "Skipped",
+      "type": "integer"
+     },
+     "skipped_archived": {
+      "title": "Skipped Archived",
+      "type": "integer"
+     },
+     "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+     },
+     "trigger": {
+      "title": "Trigger",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "trigger",
+     "started_at",
+     "finished_at",
+     "discovered",
+     "newly_enabled",
+     "skipped_archived",
+     "enqueued",
+     "skipped",
+     "failed"
+    ],
+    "title": "SyncRunResponse",
+    "type": "object"
+   },
+   "SyncStepResponse": {
+    "properties": {
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "items_processed": {
+      "title": "Items Processed",
+      "type": "integer"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     },
+     "step": {
+      "title": "Step",
+      "type": "string"
+     }
+    },
+    "required": [
+     "step",
+     "status",
+     "error",
+     "items_processed"
+    ],
+    "title": "SyncStepResponse",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   },
+   "WebhookDeliveryResponse": {
+    "properties": {
+     "action": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Action"
+     },
+     "delivery_id": {
+      "title": "Delivery Id",
+      "type": "string"
+     },
+     "event": {
+      "title": "Event",
+      "type": "string"
+     },
+     "outcome": {
+      "title": "Outcome",
+      "type": "string"
+     },
+     "received_at": {
+      "format": "date-time",
+      "title": "Received At",
+      "type": "string"
+     },
+     "repository_full_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Repository Full Name"
+     }
+    },
+    "required": [
+     "delivery_id",
+     "event",
+     "action",
+     "repository_full_name",
+     "outcome",
+     "received_at"
+    ],
+    "title": "WebhookDeliveryResponse",
+    "type": "object"
+   }
+  },
+  "securitySchemes": {
+   "HTTPBearer": {
+    "scheme": "bearer",
+    "type": "http"
+   }
+  }
+ },
+ "info": {
+  "description": "GitHub context & memory layer for AI agents and humans.",
+  "title": "Mnemosyne",
+  "version": "0.1.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/admin/health": {
+   "get": {
+    "operationId": "admin_health_api_v1_admin_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Admin Health Api V1 Admin Health Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Admin Health",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/sync-jobs": {
+   "get": {
+    "operationId": "sync_jobs_api_v1_admin_sync_jobs_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SyncJobSummaryResponse"
+         },
+         "title": "Response Sync Jobs Api V1 Admin Sync Jobs Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Sync Jobs",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/sync-runs": {
+   "get": {
+    "operationId": "sync_runs_api_v1_admin_sync_runs_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SyncRunResponse"
+         },
+         "title": "Response Sync Runs Api V1 Admin Sync Runs Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Sync Runs",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/admin/webhook-deliveries": {
+   "get": {
+    "operationId": "webhook_deliveries_api_v1_admin_webhook_deliveries_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/WebhookDeliveryResponse"
+         },
+         "title": "Response Webhook Deliveries Api V1 Admin Webhook Deliveries Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Webhook Deliveries",
+    "tags": [
+     "admin"
+    ]
+   }
+  },
+  "/api/v1/api-keys": {
+   "get": {
+    "operationId": "list_api_keys_api_v1_api_keys_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ApiKeyResponse"
+         },
+         "title": "Response List Api Keys Api V1 Api Keys Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Api Keys",
+    "tags": [
+     "api-keys"
+    ]
+   },
+   "post": {
+    "operationId": "create_api_key_api_v1_api_keys_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ApiKeyCreateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ApiKeyCreatedResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Create Api Key",
+    "tags": [
+     "api-keys"
+    ]
+   }
+  },
+  "/api/v1/api-keys/{key_id}": {
+   "delete": {
+    "description": "Permanently remove a key from the store.",
+    "operationId": "delete_api_key_api_v1_api_keys__key_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Key Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delete Api Key",
+    "tags": [
+     "api-keys"
+    ]
+   }
+  },
+  "/api/v1/api-keys/{key_id}/revoke": {
+   "post": {
+    "description": "Invalidate a key while keeping its record (audit trail).",
+    "operationId": "revoke_api_key_api_v1_api_keys__key_id__revoke_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "key_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Key Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Revoke Api Key",
+    "tags": [
+     "api-keys"
+    ]
+   }
+  },
+  "/api/v1/github/app/connect": {
+   "post": {
+    "operationId": "connect_app_api_v1_github_app_connect_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AppConnectRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConnectionResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Connect App",
+    "tags": [
+     "github"
+    ]
+   }
+  },
+  "/api/v1/github/app/installations/{connection_id}/repos": {
+   "post": {
+    "operationId": "discover_app_repositories_api_v1_github_app_installations__connection_id__repos_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "connection_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Connection Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Discover App Repositories Api V1 Github App Installations  Connection Id  Repos Post",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Discover App Repositories",
+    "tags": [
+     "github"
+    ]
+   }
+  },
+  "/api/v1/github/app/manifest": {
+   "get": {
+    "description": "Return the GitHub App manifest + POST URL + signed state to start creation.",
+    "operationId": "app_manifest_api_v1_github_app_manifest_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "organization",
+      "required": true,
+      "schema": {
+       "title": "Organization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response App Manifest Api V1 Github App Manifest Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "App Manifest",
+    "tags": [
+     "github"
+    ]
+   }
+  },
+  "/api/v1/github/app/manifest-callback": {
+   "get": {
+    "description": "GitHub redirect after App creation: convert code \u2192 creds, then send to install.",
+    "operationId": "app_manifest_callback_api_v1_github_app_manifest_callback_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "code",
+      "required": true,
+      "schema": {
+       "title": "Code",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "state",
+      "required": true,
+      "schema": {
+       "title": "State",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response App Manifest Callback Api V1 Github App Manifest Callback Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "App Manifest Callback",
+    "tags": [
+     "github"
+    ]
+   }
+  },
+  "/api/v1/github/app/setup": {
+   "get": {
+    "description": "GitHub redirect after install: attach installation, validate, return to dashboard.",
+    "operationId": "app_setup_api_v1_github_app_setup_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "installation_id",
+      "required": true,
+      "schema": {
+       "title": "Installation Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "state",
+      "required": true,
+      "schema": {
+       "title": "State",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "setup_action",
+      "required": false,
+      "schema": {
+       "default": "install",
+       "title": "Setup Action",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response App Setup Api V1 Github App Setup Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "App Setup",
+    "tags": [
+     "github"
+    ]
+   }
+  },
+  "/api/v1/github/connect": {
+   "post": {
+    "operationId": "connect_api_v1_github_connect_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConnectRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConnectionResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Connect",
+    "tags": [
+     "github"
+    ]
+   }
+  },
+  "/api/v1/github/connections": {
+   "get": {
+    "operationId": "list_connections_api_v1_github_connections_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ConnectionResponse"
+         },
+         "title": "Response List Connections Api V1 Github Connections Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Connections",
+    "tags": [
+     "github"
+    ]
+   }
+  },
+  "/api/v1/github/connections/{connection_id}": {
+   "delete": {
+    "operationId": "delete_connection_api_v1_github_connections__connection_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "connection_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Connection Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConnectionDeleteResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delete Connection",
+    "tags": [
+     "github"
+    ]
+   }
+  },
+  "/api/v1/github/connections/{connection_id}/test": {
+   "post": {
+    "operationId": "test_connection_api_v1_github_connections__connection_id__test_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "connection_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Connection Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConnectionTestResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Test Connection",
+    "tags": [
+     "github"
+    ]
+   }
+  },
+  "/api/v1/github/organizations": {
+   "get": {
+    "operationId": "list_organizations_api_v1_github_organizations_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/OrganizationResponse"
+         },
+         "title": "Response List Organizations Api V1 Github Organizations Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Organizations",
+    "tags": [
+     "github"
+    ]
+   }
+  },
+  "/api/v1/github/organizations/{login}": {
+   "patch": {
+    "operationId": "set_organization_sync_api_v1_github_organizations__login__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "login",
+      "required": true,
+      "schema": {
+       "title": "Login",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrganizationUpdateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OrganizationResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Set Organization Sync",
+    "tags": [
+     "github"
+    ]
+   }
+  },
+  "/api/v1/health": {
+   "get": {
+    "operationId": "health_api_v1_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "title": "Response Health Api V1 Health Get",
+         "type": "object"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health",
+    "tags": [
+     "health"
+    ]
+   }
+  },
+  "/api/v1/intelligence/compare": {
+   "post": {
+    "operationId": "compare_api_v1_intelligence_compare_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CompareRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Compare Api V1 Intelligence Compare Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Compare",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/delivery-scorecard": {
+   "get": {
+    "operationId": "delivery_scorecard_api_v1_intelligence_delivery_scorecard_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "organization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Organization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Delivery Scorecard Api V1 Intelligence Delivery Scorecard Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delivery Scorecard",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/organizations/{organization}/capabilities": {
+   "get": {
+    "description": "What the org can do right now: union of capabilities + per-project briefs.",
+    "operationId": "organization_capabilities_api_v1_intelligence_organizations__organization__capabilities_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization",
+      "required": true,
+      "schema": {
+       "title": "Organization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Organization Capabilities Api V1 Intelligence Organizations  Organization  Capabilities Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Organization Capabilities",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/organizations/{organization}/digest": {
+   "get": {
+    "description": "Attention digest: readiness regressions + stale issues/PRs + at-risk milestones.",
+    "operationId": "organization_digest_api_v1_intelligence_organizations__organization__digest_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization",
+      "required": true,
+      "schema": {
+       "title": "Organization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Organization Digest Api V1 Intelligence Organizations  Organization  Digest Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Organization Digest",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/organizations/{organization}/intelligence": {
+   "get": {
+    "operationId": "organization_intelligence_api_v1_intelligence_organizations__organization__intelligence_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization",
+      "required": true,
+      "schema": {
+       "title": "Organization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Organization Intelligence Api V1 Intelligence Organizations  Organization  Intelligence Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Organization Intelligence",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/organizations/{organization}/memories": {
+   "get": {
+    "description": "List the organization's memories, newest first.",
+    "operationId": "list_organization_memories_api_v1_intelligence_organizations__organization__memories_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization",
+      "required": true,
+      "schema": {
+       "title": "Organization",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Query"
+      }
+     },
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response List Organization Memories Api V1 Intelligence Organizations  Organization  Memories Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Organization Memories",
+    "tags": [
+     "intelligence"
+    ]
+   },
+   "post": {
+    "description": "Record a durable memory scoped to the organization.",
+    "operationId": "create_organization_memory_api_v1_intelligence_organizations__organization__memories_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization",
+      "required": true,
+      "schema": {
+       "title": "Organization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MemoryCreateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Create Organization Memory Api V1 Intelligence Organizations  Organization  Memories Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Create Organization Memory",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/organizations/{organization}/openspec-coverage": {
+   "get": {
+    "description": "Repositories in the org partitioned into with / without OpenSpec + coverage ratio.",
+    "operationId": "organization_openspec_coverage_api_v1_intelligence_organizations__organization__openspec_coverage_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization",
+      "required": true,
+      "schema": {
+       "title": "Organization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Organization Openspec Coverage Api V1 Intelligence Organizations  Organization  Openspec Coverage Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Organization Openspec Coverage",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/organizations/{organization}/readiness": {
+   "get": {
+    "description": "MVP/READY/DONE distribution for the org + each repo's gate and gaps.",
+    "operationId": "organization_readiness_api_v1_intelligence_organizations__organization__readiness_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization",
+      "required": true,
+      "schema": {
+       "title": "Organization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Organization Readiness Api V1 Intelligence Organizations  Organization  Readiness Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Organization Readiness",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/organizations/{organization}/readiness-regressions": {
+   "get": {
+    "description": "Repositories whose latest readiness gate dropped below the previous one.",
+    "operationId": "organization_readiness_regressions_api_v1_intelligence_organizations__organization__readiness_regressions_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization",
+      "required": true,
+      "schema": {
+       "title": "Organization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Organization Readiness Regressions Api V1 Intelligence Organizations  Organization  Readiness Regressions Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Organization Readiness Regressions",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/organizations/{organization}/vulnerabilities": {
+   "get": {
+    "description": "Repositories with open critical/high Dependabot alerts, most-critical first.",
+    "operationId": "organization_vulnerabilities_api_v1_intelligence_organizations__organization__vulnerabilities_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "organization",
+      "required": true,
+      "schema": {
+       "title": "Organization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Organization Vulnerabilities Api V1 Intelligence Organizations  Organization  Vulnerabilities Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Organization Vulnerabilities",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/portfolio": {
+   "get": {
+    "operationId": "portfolio_api_v1_intelligence_portfolio_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "organization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Organization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Portfolio Api V1 Intelligence Portfolio Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Portfolio",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/recent-activity": {
+   "get": {
+    "operationId": "recent_activity_api_v1_intelligence_recent_activity_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "organization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Organization"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 15,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Recent Activity Api V1 Intelligence Recent Activity Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Recent Activity",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/repositories/{repo_id}/backlog": {
+   "get": {
+    "operationId": "backlog_api_v1_intelligence_repositories__repo_id__backlog_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Backlog Api V1 Intelligence Repositories  Repo Id  Backlog Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Backlog",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/repositories/{repo_id}/delivery": {
+   "get": {
+    "operationId": "delivery_api_v1_intelligence_repositories__repo_id__delivery_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Delivery Api V1 Intelligence Repositories  Repo Id  Delivery Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delivery",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/repositories/{repo_id}/flow": {
+   "get": {
+    "operationId": "flow_api_v1_intelligence_repositories__repo_id__flow_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Flow Api V1 Intelligence Repositories  Repo Id  Flow Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Flow",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/repositories/{repo_id}/forecast": {
+   "get": {
+    "operationId": "forecast_api_v1_intelligence_repositories__repo_id__forecast_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Forecast Api V1 Intelligence Repositories  Repo Id  Forecast Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Forecast",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/repositories/{repo_id}/health": {
+   "get": {
+    "operationId": "health_api_v1_intelligence_repositories__repo_id__health_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Health Api V1 Intelligence Repositories  Repo Id  Health Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Health",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/repositories/{repo_id}/maintenance-risk": {
+   "get": {
+    "operationId": "maintenance_risk_api_v1_intelligence_repositories__repo_id__maintenance_risk_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Maintenance Risk Api V1 Intelligence Repositories  Repo Id  Maintenance Risk Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Maintenance Risk",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/repositories/{repo_id}/milestones": {
+   "get": {
+    "operationId": "milestones_api_v1_intelligence_repositories__repo_id__milestones_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Milestones Api V1 Intelligence Repositories  Repo Id  Milestones Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Milestones",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/repositories/{repo_id}/onboarding": {
+   "get": {
+    "operationId": "onboarding_api_v1_intelligence_repositories__repo_id__onboarding_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Onboarding Api V1 Intelligence Repositories  Repo Id  Onboarding Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Onboarding",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/repositories/{repo_id}/quality": {
+   "get": {
+    "operationId": "quality_api_v1_intelligence_repositories__repo_id__quality_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Quality Api V1 Intelligence Repositories  Repo Id  Quality Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Quality",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/repositories/{repo_id}/review-bottlenecks": {
+   "get": {
+    "operationId": "review_bottlenecks_api_v1_intelligence_repositories__repo_id__review_bottlenecks_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Review Bottlenecks Api V1 Intelligence Repositories  Repo Id  Review Bottlenecks Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Review Bottlenecks",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/repositories/{repo_id}/team-load": {
+   "get": {
+    "operationId": "team_load_api_v1_intelligence_repositories__repo_id__team_load_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Team Load Api V1 Intelligence Repositories  Repo Id  Team Load Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Team Load",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/repositories/{repo_id}/throughput": {
+   "get": {
+    "operationId": "throughput_api_v1_intelligence_repositories__repo_id__throughput_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Throughput Api V1 Intelligence Repositories  Repo Id  Throughput Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Throughput",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/repositories/{repo_id}/work-mix": {
+   "get": {
+    "operationId": "work_mix_api_v1_intelligence_repositories__repo_id__work_mix_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Work Mix Api V1 Intelligence Repositories  Repo Id  Work Mix Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Work Mix",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/search": {
+   "get": {
+    "operationId": "search_api_v1_intelligence_search_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "query",
+      "required": true,
+      "schema": {
+       "title": "Query",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "default": "docs",
+       "pattern": "^(docs|code|issues)$",
+       "title": "Kind",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "organization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Organization"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 8,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Search Api V1 Intelligence Search Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Search",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/stale-issues": {
+   "get": {
+    "operationId": "stale_issues_api_v1_intelligence_stale_issues_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "organization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Organization"
+      }
+     },
+     {
+      "in": "query",
+      "name": "threshold_days",
+      "required": false,
+      "schema": {
+       "default": 30,
+       "title": "Threshold Days",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Stale Issues Api V1 Intelligence Stale Issues Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Stale Issues",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/intelligence/stale-prs": {
+   "get": {
+    "operationId": "stale_prs_api_v1_intelligence_stale_prs_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "organization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Organization"
+      }
+     },
+     {
+      "in": "query",
+      "name": "threshold_days",
+      "required": false,
+      "schema": {
+       "default": 30,
+       "title": "Threshold Days",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Stale Prs Api V1 Intelligence Stale Prs Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Stale Prs",
+    "tags": [
+     "intelligence"
+    ]
+   }
+  },
+  "/api/v1/repos": {
+   "get": {
+    "operationId": "list_repositories_api_v1_repos_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "enabled_only",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Enabled Only",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "organization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 200,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Organization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_RepositoryResponse_"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Repositories",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/discover/{connection_id}": {
+   "post": {
+    "operationId": "discover_api_v1_repos_discover__connection_id__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "connection_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Connection Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/RepositoryResponse"
+         },
+         "title": "Response Discover Api V1 Repos Discover  Connection Id  Post",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Discover",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/find": {
+   "get": {
+    "description": "Fuzzy-resolve a vague name into matching indexed repositories.",
+    "operationId": "find_repositories_api_v1_repos_find_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "query",
+      "required": true,
+      "schema": {
+       "title": "Query",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 10,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Find Repositories Api V1 Repos Find Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Find Repositories",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/selection": {
+   "post": {
+    "operationId": "bulk_update_selection_api_v1_repos_selection_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RepositorySelectionBulkRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Bulk Update Selection Api V1 Repos Selection Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Bulk Update Selection",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/sync-all": {
+   "post": {
+    "description": "Enqueue a sync for every enabled repository (optionally one org). Admin only.",
+    "operationId": "trigger_sync_all_api_v1_repos_sync_all_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "organization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Organization"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Trigger Sync All Api V1 Repos Sync All Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Trigger Sync All",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}": {
+   "patch": {
+    "operationId": "update_selection_api_v1_repos__repo_id__patch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RepositorySelectionRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RepositoryResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Update Selection",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/ask": {
+   "post": {
+    "operationId": "ask_api_v1_repos__repo_id__ask_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AskRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AskResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Ask",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/capabilities": {
+   "get": {
+    "description": "One-call project overview: capabilities, doc topics, bug count, issue/PR counts.",
+    "operationId": "capabilities_api_v1_repos__repo_id__capabilities_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Capabilities Api V1 Repos  Repo Id  Capabilities Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Capabilities",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/code-search": {
+   "post": {
+    "operationId": "code_search_api_v1_repos__repo_id__code_search_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CodeSearchRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/CodeChunkMatchResponse"
+         },
+         "title": "Response Code Search Api V1 Repos  Repo Id  Code Search Post",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Code Search",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/context-pack": {
+   "post": {
+    "operationId": "build_context_pack_api_v1_repos__repo_id__context_pack_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ContextPackRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ContextPackResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Build Context Pack",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/docs": {
+   "get": {
+    "operationId": "list_docs_api_v1_repos__repo_id__docs_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response List Docs Api V1 Repos  Repo Id  Docs Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Docs",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/docs/{doc_id}": {
+   "get": {
+    "operationId": "get_doc_api_v1_repos__repo_id__docs__doc_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "doc_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Doc Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Get Doc Api V1 Repos  Repo Id  Docs  Doc Id  Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Doc",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/feature-document": {
+   "post": {
+    "description": "Generate a grounded Markdown features document for the repository.",
+    "operationId": "feature_document_api_v1_repos__repo_id__feature_document_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Feature Document Api V1 Repos  Repo Id  Feature Document Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Feature Document",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/files": {
+   "get": {
+    "operationId": "list_files_api_v1_repos__repo_id__files_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 100,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response List Files Api V1 Repos  Repo Id  Files Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Files",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/files/{file_id}/content": {
+   "get": {
+    "operationId": "file_content_api_v1_repos__repo_id__files__file_id__content_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "file_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "File Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FileContentResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "File Content",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/files/{file_id}/related": {
+   "get": {
+    "operationId": "related_files_api_v1_repos__repo_id__files__file_id__related_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "file_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "File Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Related Files Api V1 Repos  Repo Id  Files  File Id  Related Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Related Files",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/issues": {
+   "get": {
+    "operationId": "list_issues_api_v1_repos__repo_id__issues_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "state",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^(open|closed)$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "State"
+      }
+     },
+     {
+      "in": "query",
+      "name": "label",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Label"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response List Issues Api V1 Repos  Repo Id  Issues Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Issues",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/memories": {
+   "get": {
+    "description": "List the repository's memories, newest first, with optional query/kind filters.",
+    "operationId": "list_memories_api_v1_repos__repo_id__memories_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Query"
+      }
+     },
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response List Memories Api V1 Repos  Repo Id  Memories Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Memories",
+    "tags": [
+     "repositories"
+    ]
+   },
+   "post": {
+    "description": "Record a durable memory for the repository (agent-writable, Mnemosyne-only).",
+    "operationId": "create_memory_api_v1_repos__repo_id__memories_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MemoryCreateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Create Memory Api V1 Repos  Repo Id  Memories Post"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Create Memory",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/memories/{memory_id}": {
+   "delete": {
+    "description": "Delete a memory by id.",
+    "operationId": "delete_memory_api_v1_repos__repo_id__memories__memory_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "memory_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Memory Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Delete Memory",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/metrics": {
+   "get": {
+    "operationId": "get_metrics_api_v1_repos__repo_id__metrics_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Get Metrics Api V1 Repos  Repo Id  Metrics Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Get Metrics",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/openspec": {
+   "get": {
+    "operationId": "list_openspec_api_v1_repos__repo_id__openspec_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response List Openspec Api V1 Repos  Repo Id  Openspec Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Openspec",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/pull-requests": {
+   "get": {
+    "operationId": "list_pull_requests_api_v1_repos__repo_id__pull_requests_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "state",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^(open|closed|merged)$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "State"
+      }
+     },
+     {
+      "in": "query",
+      "name": "author",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Author"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "required": false,
+      "schema": {
+       "default": 1,
+       "minimum": 1,
+       "title": "Page",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Page Size",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response List Pull Requests Api V1 Repos  Repo Id  Pull Requests Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Pull Requests",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/readiness": {
+   "get": {
+    "description": "Classify the repository as MVP / READY / DONE with a per-check breakdown.",
+    "operationId": "readiness_api_v1_repos__repo_id__readiness_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Readiness Api V1 Repos  Repo Id  Readiness Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Readiness",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/readiness-history": {
+   "get": {
+    "description": "The repository's dated readiness-gate trend.",
+    "operationId": "readiness_history_api_v1_repos__repo_id__readiness_history_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Readiness History Api V1 Repos  Repo Id  Readiness History Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Readiness History",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/search": {
+   "post": {
+    "operationId": "search_docs_api_v1_repos__repo_id__search_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SearchRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/SearchMatchResponse"
+         },
+         "title": "Response Search Docs Api V1 Repos  Repo Id  Search Post",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Search Docs",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/summary": {
+   "get": {
+    "operationId": "summary_api_v1_repos__repo_id__summary_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response Summary Api V1 Repos  Repo Id  Summary Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Summary",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/symbols": {
+   "get": {
+    "operationId": "list_symbols_api_v1_repos__repo_id__symbols_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "name",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Name"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "Response List Symbols Api V1 Repos  Repo Id  Symbols Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "List Symbols",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/sync": {
+   "post": {
+    "operationId": "trigger_sync_api_v1_repos__repo_id__sync_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SyncJobResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Trigger Sync",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/repos/{repo_id}/sync-status": {
+   "get": {
+    "operationId": "sync_status_api_v1_repos__repo_id__sync_status_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "repo_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Repo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "anyOf": [
+          {
+           "$ref": "#/components/schemas/SyncJobResponse"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Response Sync Status Api V1 Repos  Repo Id  Sync Status Get"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "summary": "Sync Status",
+    "tags": [
+     "repositories"
+    ]
+   }
+  },
+  "/api/v1/webhooks/github": {
+   "post": {
+    "operationId": "github_webhook_api_v1_webhooks_github_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Github Webhook",
+    "tags": [
+     "webhooks"
+    ]
+   }
+  }
+ }
+}

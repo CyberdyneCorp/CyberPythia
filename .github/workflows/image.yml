@@ -1,11 +1,11 @@
 name: Publish image
 
 # Builds the server image and pushes it to GHCR, tagged with the commit. The summary of the run
-# prints the value of MNEMOSYNE_IMAGE for Coolify. Nothing is deployed.
-
-# The Dockerfile is only on the branch of the Rust server so far: start this by hand for that branch.
+# prints the value of MNEMOSYNE_IMAGE for Coolify (docs/deploy-coolify.md). Nothing is deployed.
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

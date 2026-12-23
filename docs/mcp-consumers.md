@@ -25,11 +25,25 @@ Claude Code: `claude mcp add --transport http mnemosyne https://mnemosyne-mcp.<d
 
 When the server has OAuth enabled (see deploy doc), DCR-capable clients connect
 by pasting just the URL `https://mnemosyne-mcp.<domain>/mcp` — the client
-registers itself, runs a browser login against CyberdyneAuth, and stores the
-resulting token. No `--header` and no API key needed. The signed-in user must
+registers itself, a page asks you to allow it, you log in at CyberdyneAuth, and the
+client stores the resulting token. No `--header` and no API key needed. The signed-in user must
 hold the `mnemosyne` entitlement. Header-based clients (Claude Code, OpenAI,
 `mcp-remote`) can keep using an API key or bearer against the same server — both
 auth paths are live simultaneously.
+
+Claude Code can use the login too: add the server without `--header`, then run `/mcp`,
+select `mnemosyne` and choose to authenticate.
+
+#### Reconnect once after the move to the Rust server
+
+Logins made with the Python release are not taken over. Each client that used the
+one-click login must connect again once:
+
+- **claude.ai / Claude Desktop**: Settings → Connectors → Mnemosyne → Connect. If it
+  still fails, remove the connector and add the same URL again.
+- **Claude Code**: `/mcp` → `mnemosyne` → clear the authentication, then authenticate.
+
+API keys and bearer tokens in a header need no change.
 
 ## Tools
 
@@ -91,7 +105,7 @@ Repositories are addressed by full name (`owner/name`).
 | `mnemosyne_get_readiness_regressions` | org repos whose latest gate dropped below the previous (from/to gate + date) |
 | `mnemosyne_get_organization_digest` | one-call attention digest: readiness regressions + stale issues/PRs + at-risk milestones + summary (also delivered daily to a configured webhook) |
 | `mnemosyne_get_organization_vulnerabilities` | org repos with open critical/high Dependabot alerts, most-critical first (captured during sync, best-effort) |
-| `mnemosyne_remember` | persist a durable memory (note/decision/gotcha/convention/todo) scoped to a repo or org — **the one write tool**; writes to Mnemosyne, never GitHub |
+| `mnemosyne_remember` | persist a durable memory (note/decision/gotcha/convention/todo) scoped to a repo or org — writes to Mnemosyne, never GitHub |
 | `mnemosyne_recall` | recall a repo's or org's memories, newest first, optional query/kind filter |
 | `mnemosyne_forget` | delete a memory by id |
 
@@ -108,7 +122,9 @@ Codes: `unknown_repository`, `repository_not_synced`, `mode_excludes_content`
 `content_unavailable` (quarantined/uncaptured file), `not_found`,
 `application_error`. Authentication failures raise MCP tool
 errors prefixed `unauthenticated:` / `missing_entitlement:` /
-`auth_unavailable:`.
+`auth_unavailable:` / `forbidden:` (a read-only credential called
+`mnemosyne_remember` or `mnemosyne_forget`). With OAuth enabled, a missing or
+invalid token answers HTTP 401 instead, which makes clients start the login.
 
 ## Recommended agent flow
 

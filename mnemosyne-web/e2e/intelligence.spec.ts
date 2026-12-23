@@ -22,7 +22,7 @@ test.describe('engineering intelligence', () => {
     await page.goto('/repos/02573958-e1bb-4f6a-adc2-4528bab2ceaf');
     await expect(page.getByRole('heading', { name: 'Health' })).toBeVisible({ timeout: 20_000 });
     // component breakdown renders (documentation is always present once synced)
-    await expect(page.getByText('documentation')).toBeVisible();
+    await expect(page.getByText('documentation', { exact: true })).toBeVisible();
   });
 
   test('dashboard shows the PM/PO delivery scorecard', async ({ page }) => {

@@ -1,0 +1,50 @@
+[
+ {
+  "value": "a/b",
+  "valid": true
+ },
+ {
+  "value": "A-b/c.d_e-f",
+  "valid": true
+ },
+ {
+  "value": "-a/b",
+  "valid": false
+ },
+ {
+  "value": "a-/b",
+  "valid": false
+ },
+ {
+  "value": "a/b/c",
+  "valid": false
+ },
+ {
+  "value": "a",
+  "valid": false
+ },
+ {
+  "value": "",
+  "valid": false
+ },
+ {
+  "value": "a/",
+  "valid": false
+ },
+ {
+  "value": "é/b",
+  "valid": false
+ },
+ {
+  "value": "a/é",
+  "valid": false
+ },
+ {
+  "value": "a/b\n",
+  "valid": true
+ },
+ {
+  "value": "a/..",
+  "valid": true
+ }
+]
