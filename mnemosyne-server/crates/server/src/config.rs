@@ -176,6 +176,10 @@ pub struct RateLimits {
 #[derive(Clone, PartialEq)]
 pub struct Mcp {
     pub port: u16,
+    /// Besides loopback addresses.
+    pub allowed_hosts: Vec<String>,
+    /// Origins of browser requests.
+    pub allowed_origins: Vec<String>,
     pub oauth_enabled: bool,
     pub public_base_url: String,
     pub client_id: String,
@@ -398,6 +402,8 @@ impl Mcp {
         let scopes = env.text("MCP_OAUTH_SCOPES", "openid profile email offline_access");
         Ok(Self {
             port: env.parse("MCP_PORT", "8100")?,
+            allowed_hosts: env.list("FASTMCP_HTTP_ALLOWED_HOSTS")?,
+            allowed_origins: env.list("FASTMCP_HTTP_ALLOWED_ORIGINS")?,
             oauth_enabled: env.flag("MCP_OAUTH_ENABLED", false)?,
             public_base_url: env.text("MCP_OAUTH_PUBLIC_BASE_URL", ""),
             client_id: env.text("MCP_OAUTH_CLIENT_ID", ""),
@@ -502,6 +508,15 @@ impl Values {
 
     fn seconds(&self, name: &'static str, default: &str) -> Result<Duration, ConfigError> {
         self.parse(name, default).map(Duration::from_secs)
+    }
+
+    /// A JSON list of texts.
+    fn list(&self, name: &'static str) -> Result<Vec<String>, ConfigError> {
+        let text = self.text(name, "");
+        if text.trim().is_empty() {
+            return Ok(Vec::new());
+        }
+        serde_json::from_str(&text).map_err(|error| invalid(name, error))
     }
 
     fn flag(&self, name: &'static str, default: bool) -> Result<bool, ConfigError> {

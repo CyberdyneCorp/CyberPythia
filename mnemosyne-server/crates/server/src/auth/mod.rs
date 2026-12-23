@@ -7,6 +7,7 @@ mod introspection;
 mod jwks;
 
 use async_trait::async_trait;
+use axum::http::{HeaderMap, header};
 use mnemosyne_core::domain::identity::CallerIdentity;
 use mnemosyne_core::ports::{AuthError, Authenticator};
 
@@ -57,4 +58,11 @@ impl Authenticator for TokenAuthenticator {
 
 fn unavailable(what: &str, error: reqwest::Error) -> AuthError {
     AuthError::Unavailable(format!("{what}: {}", error.without_url()))
+}
+
+/// The credential of an `Authorization: Bearer` header.
+pub fn bearer_token(headers: &HeaderMap) -> Option<&str> {
+    let (scheme, token) = headers.get(header::AUTHORIZATION)?.to_str().ok()?.split_once(' ')?;
+    let token = token.trim();
+    (scheme.eq_ignore_ascii_case("bearer") && !token.is_empty()).then_some(token)
 }

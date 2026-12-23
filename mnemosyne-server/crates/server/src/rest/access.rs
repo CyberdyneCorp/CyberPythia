@@ -4,7 +4,6 @@ use std::sync::Arc;
 
 use axum::extract::{Request, State};
 use axum::http::request::Parts;
-use axum::http::{HeaderMap, header};
 use axum::middleware::{Next, from_fn_with_state};
 use axum::response::Response;
 use mnemosyne_core::domain::identity::CallerIdentity;
@@ -17,6 +16,7 @@ use super::error::{ApiError, ApiResult};
 use super::openapi::{BEARER, operations};
 use super::rate_limit::Bucket;
 use super::{ApiState, Routes};
+use crate::auth::bearer_token;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Access {
@@ -143,11 +143,4 @@ impl Guard {
         let operation = format!("{operation}.{} {}", request.method, request.uri.path());
         Ok(self.api.app.record_denied(caller, &operation, None).await?)
     }
-}
-
-/// The credential of an `Authorization: Bearer` header.
-fn bearer_token(headers: &HeaderMap) -> Option<&str> {
-    let (scheme, token) = headers.get(header::AUTHORIZATION)?.to_str().ok()?.split_once(' ')?;
-    let token = token.trim();
-    (scheme.eq_ignore_ascii_case("bearer") && !token.is_empty()).then_some(token)
 }

@@ -41,6 +41,19 @@ variables of the Python release. This page lists what is different on purpose.
 - `Page_RepositoryResponse_` and similar names have no trailing underscore.
 - The two GitHub App callbacks are described as 303, which is what they always answered.
 
+## MCP
+
+The names, descriptions, arguments and results of the tools are the same.
+
+- Every request is answered on its own, with JSON. There is no `mcp-session-id`, and `GET /mcp`
+  answers 405 because there is no event stream to open.
+- A request for a host that is not allowed answers 403 instead of 421. An origin must be listed in
+  `FASTMCP_HTTP_ALLOWED_ORIGINS`, even when it is the address of the server itself.
+- An empty list is the text `[]`. It used to have no text at all.
+- Optional arguments are described as `"type": ["string", "null"]` instead of `anyOf`.
+- Messages about invalid arguments have a new wording.
+- An internal failure is reported without its cause, which is only in the log.
+
 ## Behavior
 
 - When GitHub still limits requests after three waits, the sync step fails as rate limited.

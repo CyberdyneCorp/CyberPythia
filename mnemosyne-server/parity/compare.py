@@ -113,6 +113,9 @@ def accepted(request: str, status: int, body: Json) -> Json:
         body["error"]["message"] = "(validation messages have a new wording)"
     if "context-pack" in request or "build_context_pack" in request:
         body = without(body, VOLATILE_IN_PACKS)
+    if body and isinstance(body, dict) and body.get("content") == []:
+        # An empty list had no text at all.
+        body["content"] = [{"type": "text", "text": []}]
     if "/admin/health" in request:
         body = {"status": body.get("status")}
     return body
@@ -338,14 +341,9 @@ WRITING = {"mnemosyne_remember", "mnemosyne_forget"}
 
 
 async def compare_mcp(clients: list[Client], known: Known, report: Report) -> None:
-    listed = [
-        {
-            tool.name: tool.model_dump(mode="json", exclude_none=True)
-            for tool in await c.list_tools()
-        }
-        for c in clients
-    ]
-    report.add("tools/list", *listed)
+    # The definitions are compared with the snapshot in the tests of the server.
+    listed = [{tool.name: tool for tool in await client.list_tools()} for client in clients]
+    report.add("tools/list", *({"names": sorted(tools)} for tools in listed))
     for client in clients:
         await client.call_tool_mcp("mnemosyne_list_organizations", {})  # Loads the signing keys.
 
@@ -367,7 +365,7 @@ async def compare_mcp(clients: list[Client], known: Known, report: Report) -> No
     for name, tool in listed[0].items():
         if name in WRITING:
             continue
-        schema = tool["inputSchema"]
+        schema = tool.inputSchema
         required = schema.get("required", [])
         optional = [p for p in schema.get("properties", {}) if p not in required]
         checks += [check(name, arguments) for arguments in calls(required, optional, known)]

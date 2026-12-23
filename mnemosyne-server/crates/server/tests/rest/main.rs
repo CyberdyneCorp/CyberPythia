@@ -9,7 +9,11 @@ mod rate_limits;
 mod repositories;
 mod webhooks;
 
-use std::collections::BTreeSet;
+#[path = "../common/schemas.rs"]
+mod schemas;
+#[path = "../common/tokens.rs"]
+mod tokens;
+
 use std::sync::Arc;
 
 use async_trait::async_trait;
@@ -17,8 +21,6 @@ use axum::Router;
 use axum::body::{Body, to_bytes};
 use axum::http::{HeaderMap, Method, Request, StatusCode};
 use mnemosyne_core::domain::entities::Repository;
-use mnemosyne_core::domain::identity::CallerIdentity;
-use mnemosyne_core::ports::{AuthError, Authenticator};
 use mnemosyne_core::testing::TestApp;
 use mnemosyne_server::auth::ApiKeyAuthenticator;
 use mnemosyne_server::config::Settings;
@@ -26,48 +28,11 @@ use mnemosyne_server::rest::{self, Component, Probe};
 use serde_json::Value;
 use tower::ServiceExt;
 
+use self::tokens::Tokens;
+
 const ADMIN: &str = "admin";
 const USER: &str = "user";
 const NO_TOKEN: &str = "";
-
-/// Knows one token per kind of caller.
-struct Tokens;
-
-#[async_trait]
-impl Authenticator for Tokens {
-    async fn verify(
-        &self,
-        token: &str,
-        force_introspection: bool,
-    ) -> Result<CallerIdentity, AuthError> {
-        let entitled = |entitlement: &str| CallerIdentity {
-            subject: format!("{token}-1"),
-            entitlements: [entitlement.to_owned()].into(),
-            ..CallerIdentity::default()
-        };
-        let user = entitled("mnemosyne");
-        match token {
-            USER | "other-user" => Ok(user),
-            ADMIN => Ok(CallerIdentity { is_admin: true, ..user }),
-            "scope-admin" => {
-                Ok(CallerIdentity { scopes: ["mnemosyne:admin".to_owned()].into(), ..user })
-            }
-            "revoked-admin" if !force_introspection => {
-                Ok(CallerIdentity { is_admin: true, ..user })
-            }
-            "agent" => Ok(CallerIdentity {
-                entitlements: BTreeSet::new(),
-                audiences: ["mnemosyne".to_owned()].into(),
-                ..user
-            }),
-            "read-only" => Ok(CallerIdentity { is_read_only: true, ..user }),
-            "cyberdyne-only" => Ok(entitled("mnemosyne:cyberdyne")),
-            "unentitled" => Ok(entitled("other")),
-            "auth-down" => Err(AuthError::Unavailable("identity provider at 10.0.0.1".to_owned())),
-            _ => Err(AuthError::InvalidToken("unknown token".to_owned())),
-        }
-    }
-}
 
 struct Works;
 

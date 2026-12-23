@@ -6,6 +6,7 @@ pub mod composition;
 pub mod config;
 pub mod github;
 pub mod http;
+pub mod mcp;
 pub mod notifier;
 pub mod object_storage;
 pub mod openai;

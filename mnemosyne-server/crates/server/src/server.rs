@@ -12,7 +12,7 @@ use tokio_util::sync::CancellationToken;
 
 use crate::composition;
 use crate::config::Settings;
-use crate::rest;
+use crate::{mcp, rest};
 
 /// How long open requests may take to finish. Docker kills the process 10 s after asking.
 const SHUTDOWN_TIMEOUT: Duration = Duration::from_secs(8);
@@ -21,6 +21,8 @@ const SHUTDOWN_TIMEOUT: Duration = Duration::from_secs(8);
 pub enum Role {
     /// The REST API.
     Api,
+    /// The tools for agents.
+    Mcp,
 }
 
 /// Run `roles` until `stop` is cancelled or one of them fails.
@@ -40,6 +42,10 @@ pub async fn run(
             settings.clone(),
         );
         tasks.spawn(serve(router, settings.rest.port, stop.clone()));
+    }
+    if roles.contains(&Role::Mcp) {
+        let router = mcp::router(services.app, services.authenticator, &settings);
+        tasks.spawn(serve(router, settings.mcp.port, stop.clone()));
     }
     let result = first_failure(&mut tasks).await;
     stop.cancel();
