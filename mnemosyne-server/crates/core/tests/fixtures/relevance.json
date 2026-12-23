@@ -1,0 +1,1232 @@
+[
+ {
+  "query": "",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "the a of",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": null,
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": null,
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.5
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.6666666666666666
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": null,
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.75
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.6666666666666666
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": null,
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": null,
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "GPU backend",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "backend",
+   "gpu"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": null,
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": null,
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": null,
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.16666666666666666
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.2222222222222222
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": null,
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.3333333333333333
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.2222222222222222
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": null,
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "how to add gpu-backend_v2 c++",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "add",
+   "c++",
+   "gpu-backend_v2"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": null,
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "ação é",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [],
+  "score": 0.0
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": null,
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   null,
+   null
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": null,
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   "GPU backend",
+   ""
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": null,
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   "Add GPU",
+   "backend for gpu backend"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": null,
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   "ação",
+   "gpu-backend_v2 and c++"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.0
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": null,
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.5
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": [
+   2.0,
+   1.0
+  ],
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.5
+ },
+ {
+  "query": "İstanbul x1",
+  "fields": [
+   "i̇stanbul",
+   "x1"
+  ],
+  "weights": [
+   0.0,
+   0.0
+  ],
+  "tokens": [
+   "stanbul",
+   "x1"
+  ],
+  "score": 0.0
+ }
+]

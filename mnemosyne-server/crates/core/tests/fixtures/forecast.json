@@ -1,0 +1,140 @@
+[
+ {
+  "open": 0,
+  "deltas": [],
+  "forecast": {
+   "projected_days": null,
+   "close_rate_per_day": null,
+   "reason": "insufficient history"
+  }
+ },
+ {
+  "open": 0,
+  "deltas": [
+   1
+  ],
+  "forecast": {
+   "projected_days": null,
+   "close_rate_per_day": null,
+   "reason": "insufficient history"
+  }
+ },
+ {
+  "open": 0,
+  "deltas": [
+   1,
+   2
+  ],
+  "forecast": {
+   "projected_days": 0.0,
+   "close_rate_per_day": 1.5,
+   "reason": null
+  }
+ },
+ {
+  "open": 0,
+  "deltas": [
+   0,
+   0
+  ],
+  "forecast": {
+   "projected_days": null,
+   "close_rate_per_day": 0.0,
+   "reason": "backlog not shrinking"
+  }
+ },
+ {
+  "open": 0,
+  "deltas": [
+   -1,
+   0
+  ],
+  "forecast": {
+   "projected_days": null,
+   "close_rate_per_day": 0.0,
+   "reason": "backlog not shrinking"
+  }
+ },
+ {
+  "open": 0,
+  "deltas": [
+   3,
+   4,
+   4
+  ],
+  "forecast": {
+   "projected_days": 0.0,
+   "close_rate_per_day": 3.6666666666666665,
+   "reason": null
+  }
+ },
+ {
+  "open": 7,
+  "deltas": [],
+  "forecast": {
+   "projected_days": null,
+   "close_rate_per_day": null,
+   "reason": "insufficient history"
+  }
+ },
+ {
+  "open": 7,
+  "deltas": [
+   1
+  ],
+  "forecast": {
+   "projected_days": null,
+   "close_rate_per_day": null,
+   "reason": "insufficient history"
+  }
+ },
+ {
+  "open": 7,
+  "deltas": [
+   1,
+   2
+  ],
+  "forecast": {
+   "projected_days": 4.666666666666667,
+   "close_rate_per_day": 1.5,
+   "reason": null
+  }
+ },
+ {
+  "open": 7,
+  "deltas": [
+   0,
+   0
+  ],
+  "forecast": {
+   "projected_days": null,
+   "close_rate_per_day": 0.0,
+   "reason": "backlog not shrinking"
+  }
+ },
+ {
+  "open": 7,
+  "deltas": [
+   -1,
+   0
+  ],
+  "forecast": {
+   "projected_days": null,
+   "close_rate_per_day": 0.0,
+   "reason": "backlog not shrinking"
+  }
+ },
+ {
+  "open": 7,
+  "deltas": [
+   3,
+   4,
+   4
+  ],
+  "forecast": {
+   "projected_days": 1.9090909090909092,
+   "close_rate_per_day": 3.6666666666666665,
+   "reason": null
+  }
+ }
+]

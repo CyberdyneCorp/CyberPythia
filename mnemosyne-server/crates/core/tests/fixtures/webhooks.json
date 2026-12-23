@@ -1,0 +1,138 @@
+[
+ {
+  "event": "push",
+  "payload": {},
+  "intent": "sync_repository",
+  "issue_number": null,
+  "pull_request_number": null
+ },
+ {
+  "event": "issues",
+  "payload": {
+   "issue": {
+    "number": 3
+   }
+  },
+  "intent": "sync_issue",
+  "issue_number": 3,
+  "pull_request_number": 3
+ },
+ {
+  "event": "issues",
+  "payload": {},
+  "intent": "ignore",
+  "issue_number": null,
+  "pull_request_number": null
+ },
+ {
+  "event": "issues",
+  "payload": {
+   "issue": {
+    "number": 0
+   }
+  },
+  "intent": "ignore",
+  "issue_number": 0,
+  "pull_request_number": 0
+ },
+ {
+  "event": "issue_comment",
+  "payload": {
+   "issue": {
+    "number": 4,
+    "pull_request": {}
+   }
+  },
+  "intent": "sync_pull_request",
+  "issue_number": 4,
+  "pull_request_number": 4
+ },
+ {
+  "event": "issue_comment",
+  "payload": {
+   "issue": {
+    "number": 4
+   }
+  },
+  "intent": "sync_issue",
+  "issue_number": 4,
+  "pull_request_number": 4
+ },
+ {
+  "event": "pull_request",
+  "payload": {
+   "pull_request": {
+    "number": 9
+   }
+  },
+  "intent": "sync_pull_request",
+  "issue_number": null,
+  "pull_request_number": 9
+ },
+ {
+  "event": "pull_request_review",
+  "payload": {
+   "issue": {
+    "number": 5
+   }
+  },
+  "intent": "sync_pull_request",
+  "issue_number": 5,
+  "pull_request_number": 5
+ },
+ {
+  "event": "pull_request",
+  "payload": {
+   "pull_request": 1
+  },
+  "intent": "ignore",
+  "issue_number": null,
+  "pull_request_number": null
+ },
+ {
+  "event": "repository",
+  "payload": {
+   "action": "deleted"
+  },
+  "intent": "remove_repository",
+  "issue_number": null,
+  "pull_request_number": null
+ },
+ {
+  "event": "repository",
+  "payload": {
+   "action": "renamed"
+  },
+  "intent": "update_repository",
+  "issue_number": null,
+  "pull_request_number": null
+ },
+ {
+  "event": "repository",
+  "payload": {},
+  "intent": "update_repository",
+  "issue_number": null,
+  "pull_request_number": null
+ },
+ {
+  "event": "installation",
+  "payload": {},
+  "intent": "reconcile_installation",
+  "issue_number": null,
+  "pull_request_number": null
+ },
+ {
+  "event": "installation_repositories",
+  "payload": {},
+  "intent": "reconcile_installation",
+  "issue_number": null,
+  "pull_request_number": null
+ },
+ {
+  "event": "star",
+  "payload": {},
+  "intent": "ignore",
+  "issue_number": null,
+  "pull_request_number": null
+ }
+]

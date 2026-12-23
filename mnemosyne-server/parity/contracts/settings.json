@@ -1,0 +1,278 @@
+{
+ "ADMIN_SCOPE": {
+  "default": "mnemosyne:admin",
+  "type": "<class 'str'>"
+ },
+ "ALERT_DIGEST_ENABLED": {
+  "default": true,
+  "type": "<class 'bool'>"
+ },
+ "ALERT_WEBHOOK_URL": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "APP_ENV": {
+  "default": "dev",
+  "type": "typing.Literal['dev', 'test', 'staging', 'production']"
+ },
+ "APP_NAME": {
+  "default": "Mnemosyne",
+  "type": "<class 'str'>"
+ },
+ "AUTH_FORCE_INTROSPECT_ADMIN": {
+  "default": true,
+  "type": "<class 'bool'>"
+ },
+ "AUTH_JWKS_CACHE_TTL_SECONDS": {
+  "default": 3600,
+  "type": "<class 'int'>"
+ },
+ "AUTH_JWKS_MIN_REFRESH_SECONDS": {
+  "default": 30,
+  "type": "<class 'int'>"
+ },
+ "AUTH_VALIDATION_MODE": {
+  "default": "jwks",
+  "type": "typing.Literal['jwks', 'introspect']"
+ },
+ "AUTO_ENABLE_ARCHIVED": {
+  "default": false,
+  "type": "<class 'bool'>"
+ },
+ "AUTO_ENABLE_MODE": {
+  "default": "project_intelligence",
+  "type": "<class 'str'>"
+ },
+ "AUTO_ENABLE_NEW_REPOS": {
+  "default": true,
+  "type": "<class 'bool'>"
+ },
+ "CODE_WINDOW_LINES": {
+  "default": 80,
+  "type": "<class 'int'>"
+ },
+ "CODE_WINDOW_OVERLAP": {
+  "default": 10,
+  "type": "<class 'int'>"
+ },
+ "CORS_ALLOWED_ORIGINS": {
+  "default": "https://mnemosyne.coolify.cyberdynecorp.ai,http://localhost:5173,http://localhost:3000",
+  "type": "<class 'str'>"
+ },
+ "CYBERDYNEAUTH_CLIENT_ID": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "CYBERDYNEAUTH_CLIENT_SECRET": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "CYBERDYNEAUTH_ISSUER": {
+  "default": "https://auth.backend.coolify.cyberdynecorp.ai",
+  "type": "<class 'str'>"
+ },
+ "CYBERDYNEAUTH_JWKS_URL": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "CYBERDYNEAUTH_TOKEN_ISSUER": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "DATABASE_URL": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "DEFAULT_ORG_SYNC_ENABLED": {
+  "default": true,
+  "type": "<class 'bool'>"
+ },
+ "EMBEDDING_DIMENSIONS": {
+  "default": 1536,
+  "type": "<class 'int'>"
+ },
+ "EMBEDDING_MAX_INPUT_CHARS": {
+  "default": 16000,
+  "type": "<class 'int'>"
+ },
+ "EMBEDDING_MODEL": {
+  "default": "text-embedding-3-small",
+  "type": "<class 'str'>"
+ },
+ "GITHUB_API_BASE_URL": {
+  "default": "https://api.github.com",
+  "type": "<class 'str'>"
+ },
+ "GITHUB_RATE_LIMIT_MAX_WAIT_SECONDS": {
+  "default": 60,
+  "type": "<class 'int'>"
+ },
+ "GITHUB_WEB_BASE_URL": {
+  "default": "https://github.com",
+  "type": "<class 'str'>"
+ },
+ "HISTORY_RETENTION_DAYS": {
+  "default": 365,
+  "type": "<class 'int'>"
+ },
+ "MCP_OAUTH_AUTHORIZE_URL": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "MCP_OAUTH_CLIENT_ID": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "MCP_OAUTH_CLIENT_SECRET": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "MCP_OAUTH_ENABLED": {
+  "default": false,
+  "type": "<class 'bool'>"
+ },
+ "MCP_OAUTH_PUBLIC_BASE_URL": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "MCP_OAUTH_REDIRECT_PATH": {
+  "default": "/auth/callback",
+  "type": "<class 'str'>"
+ },
+ "MCP_OAUTH_SCOPES": {
+  "default": "openid profile email offline_access",
+  "type": "<class 'str'>"
+ },
+ "MCP_OAUTH_STORAGE_DIR": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "MCP_OAUTH_TOKEN_URL": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "MCP_PORT": {
+  "default": 8100,
+  "type": "<class 'int'>"
+ },
+ "MINIO_ACCESS_KEY": {
+  "default": "mnemosyne",
+  "type": "<class 'str'>"
+ },
+ "MINIO_BUCKET": {
+  "default": "mnemosyne-artifacts",
+  "type": "<class 'str'>"
+ },
+ "MINIO_ENDPOINT": {
+  "default": "localhost:9000",
+  "type": "<class 'str'>"
+ },
+ "MINIO_SECRET_KEY": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "MINIO_SECURE": {
+  "default": false,
+  "type": "<class 'bool'>"
+ },
+ "OPENAI_API_KEY": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "PUBLIC_API_BASE_URL": {
+  "default": "https://mnemosyne.backend.coolify.cyberdynecorp.ai",
+  "type": "<class 'str'>"
+ },
+ "PUBLIC_WEB_BASE_URL": {
+  "default": "https://mnemosyne.coolify.cyberdynecorp.ai",
+  "type": "<class 'str'>"
+ },
+ "RATE_LIMIT_DEFAULT": {
+  "default": "120/minute",
+  "type": "<class 'str'>"
+ },
+ "RATE_LIMIT_ENABLED": {
+  "default": true,
+  "type": "<class 'bool'>"
+ },
+ "RATE_LIMIT_HEALTH": {
+  "default": "120/minute",
+  "type": "<class 'str'>"
+ },
+ "RATE_LIMIT_LLM": {
+  "default": "20/minute",
+  "type": "<class 'str'>"
+ },
+ "RATE_LIMIT_TRUSTED_PROXY_HOPS": {
+  "default": 1,
+  "type": "<class 'int'>"
+ },
+ "RATE_LIMIT_WEBHOOK": {
+  "default": "60/minute",
+  "type": "<class 'str'>"
+ },
+ "REDIS_URL": {
+  "default": "redis://localhost:6379/0",
+  "type": "<class 'str'>"
+ },
+ "REQUIRED_ENTITLEMENT": {
+  "default": "mnemosyne",
+  "type": "<class 'str'>"
+ },
+ "RUN_MIGRATIONS_ON_BOOT": {
+  "default": true,
+  "type": "<class 'bool'>"
+ },
+ "SCHEDULED_DISCOVERY_ENABLED": {
+  "default": true,
+  "type": "<class 'bool'>"
+ },
+ "SCHEDULED_SYNC_ENABLED": {
+  "default": true,
+  "type": "<class 'bool'>"
+ },
+ "SCHEDULED_SYNC_HOUR": {
+  "default": 3,
+  "type": "<class 'int'>"
+ },
+ "SCHEDULED_SYNC_MAX_REPOS_PER_RUN": {
+  "default": 0,
+  "type": "<class 'int'>"
+ },
+ "SCHEDULED_SYNC_MINUTE": {
+  "default": 0,
+  "type": "<class 'int'>"
+ },
+ "SCHEDULED_SYNC_STAGGER_SECONDS": {
+  "default": 5.0,
+  "type": "<class 'float'>"
+ },
+ "SERVICE_AUDIENCE": {
+  "default": "mnemosyne",
+  "type": "<class 'str'>"
+ },
+ "SOURCE_SIZE_CAP_BYTES": {
+  "default": 524288,
+  "type": "<class 'int'>"
+ },
+ "STALE_ISSUE_DAYS": {
+  "default": 30,
+  "type": "<class 'int'>"
+ },
+ "STALE_PR_DAYS": {
+  "default": 30,
+  "type": "<class 'int'>"
+ },
+ "SYNC_LOCK_TTL_SECONDS": {
+  "default": 3600,
+  "type": "<class 'int'>"
+ },
+ "TOKEN_ENCRYPTION_KEY": {
+  "default": "",
+  "type": "<class 'str'>"
+ },
+ "WEBHOOK_MAX_BODY_BYTES": {
+  "default": 1048576,
+  "type": "<class 'int'>"
+ }
+}

@@ -1,0 +1,100 @@
+[
+ {
+  "paths": [
+   "openspec/changes/add-x/proposal.md",
+   "openspec/changes/add-x/specs/auth/spec.md",
+   "openspec/changes/add-x/specs/readme.md",
+   "openspec/changes/add-x/specs/api/spec.md",
+   "openspec/changes/archive/2026-01-02-old/tasks.md",
+   "openspec/changes/archive",
+   "openspec/changes/archive/loose.md",
+   "openspec/changes/loose.md",
+   "changes/2026-02-03-y/a",
+   "changes/z/design.md",
+   "openspec/changes//odd",
+   "other/changes/n/proposal.md"
+  ],
+  "contents": {
+   "openspec/changes/add-x/proposal.md": "# P é",
+   "changes/z/design.md": "",
+   "openspec/changes/archive/2026-01-02-old/tasks.md": "- [ ] t"
+  },
+  "folders": [
+   [
+    "openspec/changes/add-x",
+    "add-x"
+   ],
+   [
+    "openspec/changes/archive/2026-01-02-old",
+    "2026-01-02-old"
+   ],
+   [
+    "openspec/changes/archive/loose.md",
+    "loose.md"
+   ],
+   [
+    "changes/2026-02-03-y",
+    "2026-02-03-y"
+   ],
+   [
+    "changes/z",
+    "z"
+   ]
+  ],
+  "changes": [
+   {
+    "change_id": "add-x",
+    "path": "openspec/changes/add-x",
+    "status": "active",
+    "proposal": "# P é",
+    "design": null,
+    "tasks": null,
+    "affected_specs": [
+     "api",
+     "auth"
+    ],
+    "content_hash": "26ae1565007125dd252ab8937bf985556dab8760253df4b1ddb2f85762e9cb97"
+   },
+   {
+    "change_id": "old",
+    "path": "openspec/changes/archive/2026-01-02-old",
+    "status": "archived",
+    "proposal": null,
+    "design": null,
+    "tasks": "- [ ] t",
+    "affected_specs": [],
+    "content_hash": "8931323e9d282ba0ef40c12798e7e1c2f9101d34cc9c26d00638c47756da54e2"
+   },
+   {
+    "change_id": "loose.md",
+    "path": "openspec/changes/archive/loose.md",
+    "status": "archived",
+    "proposal": null,
+    "design": null,
+    "tasks": null,
+    "affected_specs": [],
+    "content_hash": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+   },
+   {
+    "change_id": "y",
+    "path": "changes/2026-02-03-y",
+    "status": "archived",
+    "proposal": null,
+    "design": null,
+    "tasks": null,
+    "affected_specs": [],
+    "content_hash": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+   },
+   {
+    "change_id": "z",
+    "path": "changes/z",
+    "status": "active",
+    "proposal": null,
+    "design": "",
+    "tasks": null,
+    "affected_specs": [],
+    "content_hash": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1429 @@
+[
+ {
+  "inputs": {
+   "has_readme": null,
+   "has_guide_doc": null,
+   "has_adr": null,
+   "has_security_doc": null,
+   "has_openspec": null,
+   "has_ci": null,
+   "has_tests": null,
+   "has_dependency_manifest": null,
+   "has_dependabot": null,
+   "has_security_scanning": null,
+   "has_releases": null,
+   "open_critical_vulns": null,
+   "closed_issues": 0,
+   "merged_prs": 0,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "MVP",
+   "ready_checks": {
+    "ci": "unknown",
+    "tests": "unknown",
+    "documented_design": "unknown",
+    "closed_issues": "missing",
+    "merged_prs": "missing",
+    "readme": "unknown",
+    "guide_docs": "unknown"
+   },
+   "done_checks": {
+    "dependency_manifest": "unknown",
+    "monitoring": "unknown",
+    "security_doc": "unknown",
+    "low_bug_ratio": "met",
+    "releases": "unknown",
+    "no_critical_vulns": "unknown"
+   },
+   "missing_for_ready": [
+    "ci",
+    "tests",
+    "documented_design",
+    "closed_issues",
+    "merged_prs",
+    "readme",
+    "guide_docs"
+   ],
+   "missing_for_done": [
+    "ci",
+    "tests",
+    "documented_design",
+    "closed_issues",
+    "merged_prs",
+    "readme",
+    "guide_docs",
+    "dependency_manifest",
+    "monitoring",
+    "security_doc",
+    "releases",
+    "no_critical_vulns"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "DONE",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": []
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 2,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "READY",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "missing"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": [
+    "no_critical_vulns"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": null,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "READY",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "unknown"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": [
+    "no_critical_vulns"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": false,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "MVP",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "missing",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [
+    "readme"
+   ],
+   "missing_for_done": [
+    "readme"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": null,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "MVP",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "unknown",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [
+    "readme"
+   ],
+   "missing_for_done": [
+    "readme"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": false,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "MVP",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "missing"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [
+    "guide_docs"
+   ],
+   "missing_for_done": [
+    "guide_docs"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": null,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "MVP",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "unknown"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [
+    "guide_docs"
+   ],
+   "missing_for_done": [
+    "guide_docs"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": false,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "DONE",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": []
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": null,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "DONE",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": []
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": false,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "READY",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "missing",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": [
+    "security_doc"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": null,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "READY",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "unknown",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": [
+    "security_doc"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": false,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "DONE",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": []
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": null,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "DONE",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": []
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": false,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "MVP",
+   "ready_checks": {
+    "ci": "missing",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [
+    "ci"
+   ],
+   "missing_for_done": [
+    "ci"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": null,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "MVP",
+   "ready_checks": {
+    "ci": "unknown",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [
+    "ci"
+   ],
+   "missing_for_done": [
+    "ci"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": false,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "MVP",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "missing",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [
+    "tests"
+   ],
+   "missing_for_done": [
+    "tests"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": null,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "MVP",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "unknown",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [
+    "tests"
+   ],
+   "missing_for_done": [
+    "tests"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": false,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "READY",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "missing",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": [
+    "dependency_manifest"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": null,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "READY",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "unknown",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": [
+    "dependency_manifest"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": false,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "DONE",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": []
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": null,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "DONE",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": []
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": false,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "DONE",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": []
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": null,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "DONE",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": []
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": false,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "READY",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "missing",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": [
+    "releases"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": null,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "READY",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "unknown",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": [
+    "releases"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": null,
+   "has_security_doc": true,
+   "has_openspec": null,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "MVP",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "unknown",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [
+    "documented_design"
+   ],
+   "missing_for_done": [
+    "documented_design"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": false,
+   "has_security_doc": true,
+   "has_openspec": null,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "MVP",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "missing",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [
+    "documented_design"
+   ],
+   "missing_for_done": [
+    "documented_design"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": null,
+   "has_security_scanning": null,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "READY",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "unknown",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": [
+    "monitoring"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": false,
+   "has_security_scanning": null,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 0,
+   "open_bugs": 0
+  },
+  "result": {
+   "gate": "READY",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "missing",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": [
+    "monitoring"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 4,
+   "open_bugs": 1
+  },
+  "result": {
+   "gate": "READY",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "missing",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": [
+    "low_bug_ratio"
+   ]
+  }
+ },
+ {
+  "inputs": {
+   "has_readme": true,
+   "has_guide_doc": true,
+   "has_adr": true,
+   "has_security_doc": true,
+   "has_openspec": true,
+   "has_ci": true,
+   "has_tests": true,
+   "has_dependency_manifest": true,
+   "has_dependabot": true,
+   "has_security_scanning": true,
+   "has_releases": true,
+   "open_critical_vulns": 0,
+   "closed_issues": 1,
+   "merged_prs": 1,
+   "open_issues": 5,
+   "open_bugs": 1
+  },
+  "result": {
+   "gate": "DONE",
+   "ready_checks": {
+    "ci": "met",
+    "tests": "met",
+    "documented_design": "met",
+    "closed_issues": "met",
+    "merged_prs": "met",
+    "readme": "met",
+    "guide_docs": "met"
+   },
+   "done_checks": {
+    "dependency_manifest": "met",
+    "monitoring": "met",
+    "security_doc": "met",
+    "low_bug_ratio": "met",
+    "releases": "met",
+    "no_critical_vulns": "met"
+   },
+   "missing_for_ready": [],
+   "missing_for_done": []
+  }
+ }
+]

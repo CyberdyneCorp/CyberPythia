@@ -2,8 +2,8 @@
 
 ## 1. Parity baseline from the Python release
 
-- [ ] 1.1 Save `/openapi.json`, the MCP `tools/list` result and an inventory of environment variables as snapshots; verify a second run gives identical files
-- [ ] 1.2 Write the fixture exporter for the domain services (chunker, classifier, importance, path policy, secret scan, OpenSpec parser, metrics, health, readiness, delivery, signed state, key hashing, fallback embedding); verify every service has normal, empty and non-ASCII cases
+- [x] 1.1 Save `/openapi.json`, the MCP `tools/list` result and an inventory of environment variables as snapshots; verify a second run gives identical files
+- [x] 1.2 Write the fixture exporter for the domain services (chunker, classifier, importance, path policy, secret scan, OpenSpec parser, metrics, health, readiness, delivery, signed state, key hashing, fallback embedding); verify every service has normal, empty and non-ASCII cases
 - [ ] 1.3 Add a `--server-binary` option to the BDD suite; verify the suite still passes against Python
 - [ ] 1.4 Write the comparison tool for REST and MCP; verify Python against Python reports no differences and an injected change is reported
 
