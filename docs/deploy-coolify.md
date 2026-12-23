@@ -166,6 +166,10 @@ same time, because both would sync.
 With auto-deploy, merging a change of `compose.coolify.yaml` deploys it at once: set
 `MNEMOSYNE_IMAGE` and take the backup before.
 
+Coolify accepts domains only for services it has already read from the compose file. On the first
+deployment with the new file it drops the three old domains. Set them on `mnemosyne` after that, and
+deploy again; the server is not reachable in between.
+
 Object storage starts empty. The next full sync fills it; nothing reads the old files. Do not
 delete the volumes `redis_data`, `minio_data` and `mcp_oauth_data` until you no longer want to roll
 back.
