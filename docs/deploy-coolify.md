@@ -163,6 +163,9 @@ same time, because both would sync.
 5. Check: `/api/v1/health`, a sign-in on the web app, an API key, an MCP call and one sync. OAuth
    connectors such as claude.ai must [connect again once](mcp-consumers.md).
 
+With auto-deploy, merging a change of `compose.coolify.yaml` deploys it at once: set
+`MNEMOSYNE_IMAGE` and take the backup before.
+
 Object storage starts empty. The next full sync fills it; nothing reads the old files. Do not
 delete the volumes `redis_data`, `minio_data` and `mcp_oauth_data` until you no longer want to roll
 back.

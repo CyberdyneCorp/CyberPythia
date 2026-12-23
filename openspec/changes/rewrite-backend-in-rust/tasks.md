@@ -11,7 +11,7 @@
 
 - [x] 2.1 Create the `mnemosyne-server/` workspace with the three crates, pinned toolchain and lint settings; verify `cargo clippy -- -D warnings` and `cargo test` pass
 - [x] 2.2 Port the configuration with the same variable names, defaults and production checks; verify tests cover each missing secret and unsafe URL
-- [ ] 2.3 Add Rust jobs to CI (format, clippy, tests with PostgreSQL, `cargo audit`, 90% line coverage); verify they pass on the branch
+- [x] 2.3 Add Rust jobs to CI (format, clippy, tests with PostgreSQL, `cargo audit`, 90% line coverage); verify they pass on the branch
 
 ## 3. Domain and use cases
 
@@ -63,7 +63,7 @@
 
 ## 10. Cutover (each production step needs the owner's approval)
 
-- [ ] 10.1 Rehearse on a copy of the production database; verify adoption, comparison, a full sync and the memory limits
+- [x] 10.1 Rehearse on a copy of the production database; verify adoption, comparison, a full sync and the memory limits
 - [ ] 10.2 Take a production dump and restore it elsewhere; verify row counts match
 - [ ] 10.3 Deploy and map the domains; verify health, web sign-in, API key, MCP call, one sync and a claude.ai connector
 - [ ] 10.4 After a week with daily syncs, record memory before and after, then delete `mnemosyne-backend/` and the unused volumes; verify CI passes without Python

@@ -94,6 +94,7 @@ The names, descriptions, arguments and results of the tools are the same.
 
 ## Behavior
 
+- Symbols found by name are sorted by line. Python returned them in no particular order.
 - When GitHub still limits requests after three waits, the sync step fails as rate limited.
 - A sync that cannot be started marks its job as failed instead of leaving it pending.
 - Syncs that run when the server stops start over after the restart. They used to stay `running` and

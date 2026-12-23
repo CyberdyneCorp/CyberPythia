@@ -335,7 +335,8 @@ async def run(options: argparse.Namespace, github: GitHub) -> int:
         token = github.mint_token("parity-admin", is_admin=True)
         url = "http://127.0.0.1:{}".format
         mcp = [] if options.rest_only else [url(OLD_MCP), url(NEW_MCP)]
-        report = await compare([url(OLD_API), url(NEW_API)], mcp, token, repositories=25)
+        rest = [url(OLD_API), url(NEW_API)]
+        report = await compare(rest, mcp, token, options.repositories)
     report.print(options.show)
     return 1 if report.different else 0
 
@@ -345,6 +346,7 @@ def main() -> None:
     parser.add_argument("other", choices=["python", "rust", "sync"])
     parser.add_argument("--rest-only", action="store_true")
     parser.add_argument("--keep-seed", action="store_true", help="do not synchronize again")
+    parser.add_argument("--repositories", type=int, default=25, help="how many to ask about")
     parser.add_argument("--change", help="SQL to run on the second copy, to see it reported")
     parser.add_argument("--show", type=int, default=40, help="how many differences to print")
     options = parser.parse_args()
