@@ -24,7 +24,7 @@ from app.interfaces.mcp.server import build_mcp
 from tests.unit.interfaces.test_api_endpoints import build_fake_container
 from tests.unit.interfaces.test_mcp_server import entitled_caller, payload
 
-NOW = datetime(2026, 7, 9, tzinfo=UTC)
+NOW = datetime.now(UTC)  # the tools compare with the current time
 
 
 def _repo(owner, name, *, synced=True, desc="d", lang="Python") -> Repository:
