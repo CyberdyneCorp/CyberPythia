@@ -374,12 +374,14 @@ async fn nothing_is_served_when_it_is_disabled() {
 #[test]
 fn incomplete_settings_are_refused_at_startup() {
     let complete = [
-        ("APP_ENV", "staging"),
         ("MCP_OAUTH_ENABLED", "true"),
         ("MCP_OAUTH_PUBLIC_BASE_URL", BASE),
         ("MCP_OAUTH_CLIENT_ID", "id"),
         ("MCP_OAUTH_CLIENT_SECRET", "secret"),
         ("TOKEN_ENCRYPTION_KEY", KEY),
+        ("APP_ENV", "staging"),
+        // An address, because some CI runners resolve the name to a proxy on loopback.
+        ("GITHUB_API_BASE_URL", "https://140.82.112.6"),
     ];
     let validate = |changed: &str, value: &str| {
         let values = complete.iter().map(|(name, original)| {
@@ -388,7 +390,7 @@ fn incomplete_settings_are_refused_at_startup() {
         Settings::from_values(values.collect()).unwrap().validate()
     };
     validate("", "").unwrap();
-    for (name, _) in &complete[2..] {
+    for (name, _) in &complete[1..5] {
         assert!(validate(name, " ").unwrap_err().to_string().contains(name), "{name}");
     }
     assert!(validate("MCP_OAUTH_PUBLIC_BASE_URL", "http://mcp.example.ai").is_err());
