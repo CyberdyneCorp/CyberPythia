@@ -36,8 +36,8 @@
 
 ## 6. REST API
 
-- [ ] 6.1 Port authentication extractors, the error format and rate limiting; verify tests for each caller type and for forwarded client addresses
-- [ ] 6.2 Port all routes; verify the OpenAPI document matches the snapshot apart from documented differences
+- [x] 6.1 Port authentication extractors, the error format and rate limiting; verify tests for each caller type and for forwarded client addresses
+- [x] 6.2 Port all routes; verify the OpenAPI document matches the snapshot apart from documented differences
 - [ ] 6.3 Run the comparison tool on REST; verify no undocumented difference and record accepted ones in `docs/compatibility.md`
 
 ## 7. MCP server

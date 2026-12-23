@@ -1,0 +1,56 @@
+# Differences from the Python release
+
+The Rust server keeps the paths, parameters, successful responses, database and environment
+variables of the Python release. This page lists what is different on purpose.
+
+## REST
+
+### Errors
+
+- Unknown paths (404), wrong methods (405) and unexpected failures (500) use the same error
+  format as all other errors: `{"error": {"code", "message", "correlation_id"}}`.
+- Validation messages (422) are sentences such as `token: must have at least 8 characters`. They
+  no longer repeat the submitted value, which could be a credential.
+- A failed request to GitHub answers 503 `upstream_unavailable` instead of 500.
+- If the API key store cannot be reached, the answer is 503 instead of 500.
+
+### Requests
+
+- JSON types are strict: `"5"` is not a number and `"yes"` is not a boolean.
+- A query parameter that is given twice is refused with 422.
+- A path with an additional trailing slash answers 404 instead of redirecting.
+- `kind: null` is accepted when recording a memory and means `note`.
+
+### Rate limits
+
+- Requests with a valid token count for that caller, not for the network address. Requests that
+  are refused count for the address.
+
+### Health
+
+- `GET /api/v1/admin/health` reports `ok` or `error` for each component. The type of the error is
+  only in the log.
+- The components are `database`, `queue` and `object_storage`. The queue is in PostgreSQL, so there
+  is no `redis`.
+
+### API description
+
+- `/docs` and `/redoc` are gone. `/openapi.json` remains.
+- Reports that had no schema now have one, and the error format is described.
+- Response fields that can be `null` are still always sent, but are not listed as `required`.
+- `Page_RepositoryResponse_` and similar names have no trailing underscore.
+- The two GitHub App callbacks are described as 303, which is what they always answered.
+
+## Behavior
+
+- When GitHub still limits requests after three waits, the sync step fails as rate limited.
+- A sync that cannot be started marks its job as failed instead of leaving it pending.
+- Only the JSON value `true` makes `is_admin` true in a token.
+- Audit entries write `true` and `false` in lower case, and `mode=unchanged` when a selection does
+  not change the mode. Entries that are too long for the database are shortened instead of lost.
+
+## Environment variables
+
+These variables are ignored: `REDIS_URL`, `SYNC_LOCK_TTL_SECONDS`, `STALE_ISSUE_DAYS`,
+`STALE_PR_DAYS`, `APP_NAME`, `MCP_OAUTH_STORAGE_DIR` and `FORWARDED_ALLOW_IPS`.
+`RATE_LIMIT_TRUSTED_PROXY_HOPS` decides which forwarded address is trusted.

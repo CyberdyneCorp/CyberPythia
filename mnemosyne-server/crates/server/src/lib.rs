@@ -2,10 +2,13 @@
 
 pub mod auth;
 pub mod cipher;
+pub mod composition;
 pub mod config;
 pub mod github;
 pub mod http;
 pub mod notifier;
 pub mod object_storage;
 pub mod openai;
+pub mod rest;
+pub mod server;
 pub mod url_guard;

@@ -93,6 +93,15 @@ async fn audit_records_the_caller() {
 }
 
 #[tokio::test]
+async fn long_audit_entries_are_shortened_to_fit_the_database() {
+    let t = TestApp::default();
+    t.app.record_audit(None, &"é".repeat(201), Some(&"é".repeat(501))).await.unwrap();
+    let audit = &t.store.tables().audit;
+    assert_eq!(audit[0].operation, "é".repeat(200));
+    assert_eq!(audit[0].target, Some("é".repeat(500)));
+}
+
+#[tokio::test]
 async fn searches_are_limited_to_the_callers_organizations() {
     let t = TestApp::default();
     let own = add(&t, repository("acme/a"));

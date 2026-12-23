@@ -22,7 +22,7 @@ mod webhooks;
 
 pub use api_keys::{CreatedApiKey, NewApiKey};
 pub use connections::{AppManifest, ConnectionHealth, ConnectionView};
-pub use context::{Answer, FEATURE_DOCUMENT_PROMPT};
+pub use context::{Answer, Citation, FEATURE_DOCUMENT_PROMPT};
 pub use cross_repo::SearchKind;
 pub use daily::{DailySummary, DiscoverySummary, EnqueueSummary};
 pub use delivery::{

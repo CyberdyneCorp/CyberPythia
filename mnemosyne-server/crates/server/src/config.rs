@@ -154,6 +154,7 @@ pub struct Auth {
 
 #[derive(Clone, PartialEq)]
 pub struct Rest {
+    pub port: u16,
     pub cors_allowed_origins: Vec<String>,
     pub public_api_base_url: String,
     pub public_web_base_url: String,
@@ -367,6 +368,7 @@ impl Rest {
             "https://mnemosyne.coolify.cyberdynecorp.ai,http://localhost:5173,http://localhost:3000",
         );
         Ok(Self {
+            port: env.parse("API_PORT", "8000")?,
             cors_allowed_origins: origins
                 .split(',')
                 .map(str::trim)
