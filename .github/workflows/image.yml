@@ -1,0 +1,43 @@
+name: Publish image
+
+# Builds the server image and pushes it to GHCR, tagged with the commit. The summary of the run
+# prints the value of MNEMOSYNE_IMAGE for Coolify. Nothing is deployed.
+
+# The Dockerfile is only on the branch of the Rust server so far: start this by hand for that branch.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: image-${{ github.ref }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      IMAGE: ghcr.io/cyberdynecorp/mnemosyne
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Sign in to GHCR
+        env:
+          TOKEN: ${{ github.token }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Build and push
+        id: image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          tags: ${{ env.IMAGE }}:${{ github.sha }}
+          push: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Summary
+        env:
+          DIGEST: ${{ steps.image.outputs.digest }}
+        run: echo "\`MNEMOSYNE_IMAGE=$IMAGE:$GITHUB_SHA@$DIGEST\`" >> "$GITHUB_STEP_SUMMARY"
