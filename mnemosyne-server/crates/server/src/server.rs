@@ -12,6 +12,7 @@ use tokio_util::sync::CancellationToken;
 
 use crate::composition;
 use crate::config::Settings;
+use crate::worker::{self, Worker};
 use crate::{mcp, rest};
 
 /// How long open requests may take to finish. Docker kills the process 10 s after asking.
@@ -23,6 +24,8 @@ pub enum Role {
     Api,
     /// The tools for agents.
     Mcp,
+    /// Syncs and other background jobs.
+    Worker,
 }
 
 /// Run `roles` until `stop` is cancelled or one of them fails.
@@ -44,9 +47,22 @@ pub async fn run(
         tasks.spawn(serve(router, settings.rest.port, stop.clone()));
     }
     if roles.contains(&Role::Mcp) {
-        let router =
-            mcp::router(services.app, services.authenticator, services.oauth.as_ref(), &settings);
+        let router = mcp::router(
+            services.app.clone(),
+            services.authenticator,
+            services.oauth.as_ref(),
+            &settings,
+        );
         tasks.spawn(serve(router, settings.mcp.port, stop.clone()));
+    }
+    if roles.contains(&Role::Worker) {
+        let worker = Worker::new(services.app.clone(), services.queue.clone());
+        tasks.spawn(worker.run(stop.clone()));
+        if settings.schedule.sync_enabled {
+            let schedule = settings.schedule.clone();
+            let daily = worker::run_daily(services.app, services.queue, schedule, stop.clone());
+            tasks.spawn(daily);
+        }
     }
     let result = first_failure(&mut tasks).await;
     stop.cancel();

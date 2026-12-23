@@ -5,6 +5,7 @@ Run from `mnemosyne-backend/`:
     uv run python ../mnemosyne-server/parity/stack.py python            # Python with itself
     uv run python ../mnemosyne-server/parity/stack.py rust              # REST and MCP
     uv run python ../mnemosyne-server/parity/stack.py rust --rest-only
+    uv run python ../mnemosyne-server/parity/stack.py sync              # what both workers store
 
 The repositories of `world.py` are synchronized once by the Python worker. PostgreSQL and
 the object storage must be running, at `PARITY_POSTGRES` and `PARITY_OBJECT_STORAGE`. Redis is
@@ -26,6 +27,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 from uuid import uuid4
 
 import asyncpg
@@ -36,11 +38,13 @@ BACKEND = ROOT / "mnemosyne-backend"
 BINARY = ROOT / "mnemosyne-server/target/debug/mnemosyne"
 sys.path[:0] = [str(BACKEND), str(Path(__file__).parent)]
 
-from compare import compare  # noqa: E402
+from compare import Report, compare  # noqa: E402
 from fastapi import FastAPI, Response  # noqa: E402
+from minio import Minio  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 from sqlalchemy.ext.asyncio import create_async_engine  # noqa: E402
-from world import World  # noqa: E402
+from stored import stored  # noqa: E402
+from world import World, changed  # noqa: E402
 
 from app.infrastructure.persistence.models import Base  # noqa: E402
 from tests.bdd.mock_services import MockServices  # noqa: E402
@@ -65,6 +69,10 @@ class GitHub(MockServices):
         return app
 
 
+def bucket(database: str) -> str:
+    return database.replace("_", "-")
+
+
 def environment(github: GitHub, database: str, api: int, mcp: int) -> dict[str, str]:
     return {
         "PATH": os.environ["PATH"],
@@ -75,7 +83,7 @@ def environment(github: GitHub, database: str, api: int, mcp: int) -> dict[str, 
         "MINIO_ENDPOINT": OBJECT_STORAGE,
         "MINIO_ACCESS_KEY": "mnemosyne",
         "MINIO_SECRET_KEY": "mnemosyne-secret",
-        "MINIO_BUCKET": "parity",
+        "MINIO_BUCKET": bucket(database),
         "CYBERDYNEAUTH_ISSUER": github.issuer,
         "CYBERDYNEAUTH_TOKEN_ISSUER": github.issuer,
         "AUTH_FORCE_INTROSPECT_ADMIN": "false",
@@ -140,6 +148,11 @@ def python_mcp(variables: dict[str, str]) -> tuple[list[str], dict[str, str], in
     )
 
 
+def python_worker(variables: dict[str, str]) -> tuple[list[str], dict[str, str], None]:
+    worker = "app.infrastructure.queue.worker.WorkerSettings"
+    return [sys.executable, "-m", "arq", worker], variables, None
+
+
 def rust(variables: dict[str, str], roles: str) -> tuple[list[str], dict[str, str], int]:
     port = "API_PORT" if "api" in roles else "MCP_PORT"
     return [str(BINARY), "serve", "--role", roles], variables, int(variables[port])
@@ -165,26 +178,25 @@ async def create(database: str, template: str = "template1") -> None:
     )
 
 
-async def create_python_schema() -> None:
+async def create_python_schema(database: str) -> None:
     """The Python migrations fail on an empty database, because the first one creates all tables."""
-    engine = create_async_engine(f"postgresql+asyncpg://{POSTGRES}/{SEED}")
+    engine = create_async_engine(f"postgresql+asyncpg://{POSTGRES}/{database}")
     async with engine.begin() as connection:
         await connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         await connection.run_sync(Base.metadata.create_all)
     await engine.dispose()
     await execute(
-        SEED,
+        database,
         "CREATE TABLE alembic_version (version_num varchar(32) PRIMARY KEY)",
         "INSERT INTO alembic_version VALUES ('0010')",
     )
 
 
-async def synchronize(github: GitHub) -> None:
+async def synchronize(github: GitHub, port: int, worlds: list[dict[str, Any]]) -> None:
     """Connect, select and sync every repository of the world through the API."""
-    worlds = World().repositories()
     github.fixture.update(owner="acme", repos=[w["repo"] for w in worlds])
     headers = {"Authorization": f"Bearer {github.mint_token('parity-admin', is_admin=True)}"}
-    base = f"http://127.0.0.1:{OLD_API}/api/v1"
+    base = f"http://127.0.0.1:{port}/api/v1"
     async with httpx.AsyncClient(base_url=base, headers=headers, timeout=60) as api:
 
         async def call(method: str, path: str, body: object = None) -> object:
@@ -199,9 +211,9 @@ async def synchronize(github: GitHub) -> None:
             root = f"/repos/{ids[world['repo']['full_name']]}"
             await call("PATCH", root, {"enabled": True, "indexing_mode": world["mode"]})
             github.fixture.update(world)
-            await call("POST", f"{root}/sync")
-            job = {"status": "pending"}
-            while job["status"] in {"pending", "running"}:
+            queued = job = await call("POST", f"{root}/sync")
+            # Until the sync starts, the status is that of the one before.
+            while job["id"] != queued["id"] or job["status"] in {"pending", "running"}:
                 await asyncio.sleep(0.2)
                 job = await call("GET", f"{root}/sync-status")
             print(f"{world['repo']['full_name']}: {job['status']}", flush=True)
@@ -264,18 +276,46 @@ async def add_history() -> None:
 
 async def build_seed(github: GitHub) -> None:
     await create(SEED)
-    await create_python_schema()
+    await create_python_schema(SEED)
     variables = environment(github, SEED, OLD_API, OLD_MCP)
-    worker = [sys.executable, "-m", "arq", "app.infrastructure.queue.worker.WorkerSettings"]
-    with running(python_api(variables), (worker, variables, None)):
-        await synchronize(github)
+    with running(python_api(variables), python_worker(variables)):
+        await synchronize(github, OLD_API, World().repositories())
     await add_history()
+
+
+async def compare_syncs(github: GitHub) -> Report:
+    """Sync the same repositories twice with each release, and compare what is stored."""
+    first = World().repositories()
+    contents = []
+    for database, port in ((OLD, OLD_API), (NEW, NEW_API)):
+        await create(database)
+        variables = environment(github, database, port, port + 100)
+        if database == OLD:
+            await create_python_schema(OLD)
+            servers = [python_api(variables), python_worker(variables)]
+        else:
+            servers = [rust(variables, "api,worker")]
+        with running(*servers):
+            await synchronize(github, port, first)
+            await synchronize(github, port, [changed(world) for world in first])
+        url = f"postgresql://{POSTGRES}/{database}"
+        storage = Minio(OBJECT_STORAGE, "mnemosyne", "mnemosyne-secret", secure=False)
+        contents.append(await stored(url, storage, bucket(database)))
+    report = Report()
+    for name, old in contents[0].items():
+        report.add(name, {"rows": old}, {"rows": contents[1][name]})
+    print({name: len(rows) for name, rows in contents[0].items() if rows})
+    return report
 
 
 # -- command --
 
 
 async def run(options: argparse.Namespace, github: GitHub) -> int:
+    if options.other == "sync":
+        report = await compare_syncs(github)
+        report.print(options.show)
+        return 1 if report.different else 0
     if not options.keep_seed:
         await build_seed(github)
     await create(OLD, SEED)
@@ -302,7 +342,7 @@ async def run(options: argparse.Namespace, github: GitHub) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.partition("\n")[0])
-    parser.add_argument("other", choices=["python", "rust"])
+    parser.add_argument("other", choices=["python", "rust", "sync"])
     parser.add_argument("--rest-only", action="store_true")
     parser.add_argument("--keep-seed", action="store_true", help="do not synchronize again")
     parser.add_argument("--change", help="SQL to run on the second copy, to see it reported")

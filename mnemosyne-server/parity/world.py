@@ -228,5 +228,25 @@ class World:
         }
 
 
+def changed(world: dict[str, Any]) -> dict[str, Any]:
+    """The repository some time later: files, issues and pull requests came, changed and went."""
+    files = dict(world["files"])
+    tree = [dict(entry) for entry in world["tree"]]
+    issues = [dict(issue) for issue in world["issues"]]
+    if "docs/architecture.md" in files:
+        del files["docs/architecture.md"]
+        files["src/queue.py"] = PYTHON.replace("def run", "def drain")
+        files["docs/new.md"] = "# New\n\nA document that was added.\n"
+        tree = [entry for entry in tree if entry["path"] != "docs/architecture.md"]
+        for entry in tree:
+            if entry["path"] == "src/queue.py":
+                entry["sha"] += "-changed"
+        tree.append({"type": "blob", "path": "docs/new.md", "sha": "new", "size": 40})
+    if issues:
+        issues[0] |= {"title": "Renamed", "state": "open", "closed_at": None}
+        issues.append(issues[0] | {"id": issues[0]["id"] + 500, "number": 9000, "title": "Added"})
+    return world | {"files": files, "tree": tree, "issues": issues, "pulls": world["pulls"][:-1]}
+
+
 def iso(moment: datetime) -> str:
     return moment.strftime("%Y-%m-%dT%H:%M:%SZ")

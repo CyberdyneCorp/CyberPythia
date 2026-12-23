@@ -31,6 +31,8 @@ VOLATILE = {"correlation_id"}
 VOLATILE_IN_PACKS = {"id", "created_at"}
 # The health score falls a little every second after the last activity.
 CLOCK_TOLERANCE = 1e-4
+# `stack.py sync` syncs with one server after the other, and ages are stored.
+SECONDS_BETWEEN_SYNCS = 120
 
 Json = Any
 Parameters = dict[str, Json]
@@ -62,8 +64,11 @@ def differences(old: Json, new: Json, path: str = "$") -> Iterator[str]:
 
 def is_same(old: Json, new: Json, path: str) -> bool:
     if isinstance(old, float):
-        depends_on_time = re.search(r"\.components\[\d+\]\.score$", path)
-        tolerance = CLOCK_TOLERANCE if depends_on_time else 1e-12
+        tolerance = 1e-12
+        if re.search(r"\.components\[\d+\]\.score$", path):
+            tolerance = CLOCK_TOLERANCE
+        elif re.search(r"^\$\.rows\[\d+\]\.issue_metrics\.open_age_seconds_avg$", path):
+            tolerance = SECONDS_BETWEEN_SYNCS
         return math.isclose(old, new, rel_tol=1e-12, abs_tol=tolerance)
     return old == new
 

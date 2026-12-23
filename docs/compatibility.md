@@ -74,6 +74,11 @@ The names, descriptions, arguments and results of the tools are the same.
 
 - When GitHub still limits requests after three waits, the sync step fails as rate limited.
 - A sync that cannot be started marks its job as failed instead of leaving it pending.
+- Syncs that run when the server stops start over after the restart. They used to stay `running` and
+  block later syncs of their repository.
+- A sync that crashes or takes over an hour is recorded as `failed`. A job that has stopped the
+  whole process five times is given up.
+- The daily run happens once a day, even with several workers.
 - Only the JSON value `true` makes `is_admin` true in a token.
 - Audit entries write `true` and `false` in lower case, and `mode=unchanged` when a selection does
   not change the mode. Entries that are too long for the database are shortened instead of lost.

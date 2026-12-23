@@ -31,6 +31,11 @@ test-integration:
 test-bdd-local server_url="http://localhost:8000":
     cd {{backend}} && uv run pytest tests/bdd -m bdd --server-url={{server_url}}
 
+# Behavior tests against the Rust server
+test-bdd-rust:
+    cd mnemosyne-server && cargo build
+    cd {{backend}} && uv run pytest tests/bdd -m bdd --server-binary ../mnemosyne-server/target/debug/mnemosyne
+
 test-bdd-staging:
     cd {{backend}} && uv run pytest tests/bdd -m bdd --server-url=$STAGING_SERVER_URL
 
@@ -57,7 +62,8 @@ docker-down:
 docker-logs service="":
     docker compose logs -f {{service}}
 
-# Compare the Python release with the Rust server (needs PostgreSQL and object storage, see stack.py)
+# Compare the Python release with the Rust server: `rust` compares answers, `sync` what is stored
+# (needs PostgreSQL and object storage, see stack.py)
 parity *options="rust":
     cd mnemosyne-server && cargo build
     cd {{backend}} && uv run python ../mnemosyne-server/parity/stack.py {{options}}

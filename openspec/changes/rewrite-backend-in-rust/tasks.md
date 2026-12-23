@@ -4,7 +4,7 @@
 
 - [x] 1.1 Save `/openapi.json`, the MCP `tools/list` result and an inventory of environment variables as snapshots; verify a second run gives identical files
 - [x] 1.2 Write the fixture exporter for the domain services (chunker, classifier, importance, path policy, secret scan, OpenSpec parser, metrics, health, readiness, delivery, signed state, key hashing, fallback embedding); verify every service has normal, empty and non-ASCII cases
-- [ ] 1.3 Add a `--server-binary` option to the BDD suite; verify the suite still passes against Python
+- [x] 1.3 Add a `--server-binary` option to the BDD suite; verify the suite still passes against Python
 - [x] 1.4 Write the comparison tool for REST and MCP; verify Python against Python reports no differences and an injected change is reported
 
 ## 2. Workspace and CI
@@ -49,7 +49,7 @@
 
 ## 8. Worker and web app
 
-- [ ] 8.1 Port sync, webhook, discovery, daily run, digest and retention jobs; verify the ported tests and the BDD sync feature pass
+- [x] 8.1 Port sync, webhook, discovery, daily run, digest and retention jobs; verify the ported tests and the BDD sync feature pass
 - [ ] 8.2 Switch the web app to `adapter-static` and serve it with runtime settings and security headers; verify the Playwright suite passes against the binary and the CSP has no `'unsafe-inline'` in `script-src`
 
 ## 9. Packaging and full checks

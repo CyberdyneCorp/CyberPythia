@@ -34,6 +34,10 @@ impl PgJobQueue {
         Self { pool, lease }
     }
 
+    pub fn lease(&self) -> Duration {
+        self.lease
+    }
+
     /// Take the next due job. Syncs of a repository that is being synced are left waiting.
     pub async fn claim(&self) -> PortResult<Option<ClaimedJob>> {
         let row = sqlx::query(

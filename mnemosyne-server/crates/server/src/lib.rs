@@ -13,3 +13,4 @@ pub mod openai;
 pub mod rest;
 pub mod server;
 pub mod url_guard;
+pub mod worker;
