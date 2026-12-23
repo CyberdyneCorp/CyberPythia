@@ -44,8 +44,8 @@
 
 - [x] 7.1 Port the tools behind one authentication layer with host and origin checks; verify `tools/list` matches the snapshot and an unauthenticated call to every tool is refused
 - [x] 7.2 Port the OAuth proxy with PostgreSQL state; verify tests for redirect matching, PKCE, consent, single-use codes, refresh rotation, revocation and the disabled flag
-- [ ] 7.3 Run the comparison tool on every tool, and connect Claude Code and the MCP Inspector; verify both connect and no undocumented difference remains
-- [ ] 7.4 Update `docs/mcp-consumers.md` with the one-time reconnect; verify its connection commands work as written
+- [x] 7.3 Run the comparison tool on every tool, and connect Claude Code and the MCP Inspector; verify both connect and no undocumented difference remains
+- [x] 7.4 Update `docs/mcp-consumers.md` with the one-time reconnect; verify its connection commands work as written
 
 ## 8. Worker and web app
 
