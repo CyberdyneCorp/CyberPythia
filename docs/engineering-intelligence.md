@@ -85,7 +85,7 @@ POST /api/v1/intelligence/compare        # { "repository_ids": [...] }
 
 ## Web UI
 
-- **Intelligence** dashboard (`/intelligence`): the portfolio health leaderboard plus
+- **Intelligence** dashboard (`/intelligence`): one sortable table with the health and delivery of every repository, plus
   most-active, abandoned, and bug-heavy groupings.
 - **Health panel** on each repository detail page: overall score, grade, the component
   breakdown (with *n/a* for components the mode can't score), and findings.

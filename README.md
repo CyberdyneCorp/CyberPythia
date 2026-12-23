@@ -97,8 +97,11 @@ repositories, choose indexing modes
 modes additionally capture source-code content, chunk it by symbol, and
 build a semantic **code search** index (Phase 3).
 
+Repositories are listed with health, sync state and filters. **⌘K / Ctrl+K** opens any
+repository or starts a search, and every view has its own address to share.
+
 The **Intelligence** dashboard scores each repository's **health** (0–100 + grade
-+ findings) and rolls the org up into a portfolio view — leaderboard, most-active,
++ findings) and rolls the org up into a portfolio view — one sortable table, most-active,
 abandoned, and bug-heavy repositories — plus delivery/backlog/bottleneck/maintenance
 analytics over MCP and REST (Phase 5). For project managers and POs, Phase 5.1 adds
 **delivery intelligence** — cycle/lead-time percentiles, aging WIP, throughput and backlog
@@ -107,7 +110,7 @@ on a forward-only metrics time-series; see
 [docs/engineering-intelligence.md](docs/engineering-intelligence.md).
 
 The dashboard also filters intelligence **by organization** (server-scoped
-leaderboard/scorecard plus an org overview, recent-activity, and stale-triage panels),
+key figures and table, recent-activity, and stale-triage panels),
 surfaces per-repository **Capabilities** with a grounded **feature-document**
 generator, classifies each repository into an observable **readiness** gate
 (**MVP → READY → DONE**, decided purely from GitHub-observable signals — CI, tests,
